@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klantenplanner Rijexamens</title>
+<style>
+  :root {
+    --bg: #f5f6f8; --card: #ffffff; --text: #1d2330; --muted: #667085;
+    --line: #e3e6eb; --accent: #2b6cb0; --accent-soft: #e6f0fa;
+    --ok: #2f855a; --ok-soft: #e6f4ec; --warn: #b7791f; --warn-soft: #fdf3e1; --danger: #c53030;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #14171c; --card: #1d2128; --text: #e7e9ee; --muted: #9aa3b2;
+      --line: #2e343e; --accent: #63a4e8; --accent-soft: #1e2d40;
+      --ok: #68c391; --ok-soft: #1b3226; --warn: #e0b057; --warn-soft: #3a2f19; --danger: #f07171; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { padding: 18px 16px 8px; max-width: 1100px; margin: 0 auto; }
+  header h1 { margin: 0; font-size: 22px; }
+  header p { margin: 4px 0 0; color: var(--muted); }
+  main { max-width: 1100px; margin: 0 auto; padding: 8px 16px 40px;
+    display: grid; grid-template-columns: 1fr 380px; gap: 16px; align-items: start; }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  .card h2 { margin: 0 0 12px; font-size: 17px; }
+  .stack > * + * { margin-top: 16px; }
+  label { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; }
+  input, textarea, select { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 7px;
+    background: var(--bg); color: var(--text); font: inherit; }
+  textarea { min-height: 80px; resize: vertical; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  button { font: inherit; border: 1px solid var(--line); background: var(--card); color: var(--text);
+    padding: 7px 12px; border-radius: 7px; cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.danger { color: var(--danger); }
+  button.small { padding: 3px 8px; font-size: 13px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .client { border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px; display: grid;
+    grid-template-columns: 34px 1fr auto; gap: 10px; align-items: start; }
+  .client + .client { margin-top: 8px; }
+  .prio { width: 30px; height: 30px; border-radius: 50%; background: var(--accent-soft); color: var(--accent);
+    display: grid; place-items: center; font-weight: 700; }
+  .client .name { font-weight: 600; }
+  .meta { color: var(--muted); font-size: 13px; }
+  .note { white-space: pre-wrap; font-size: 13px; margin-top: 6px; padding: 6px 8px; background: var(--bg);
+    border-radius: 6px; }
+  .tag { display: inline-block; font-size: 12px; padding: 1px 7px; border-radius: 99px; margin-right: 4px; }
+  .tag.ok { background: var(--ok-soft); color: var(--ok); }
+  .tag.wait { background: var(--warn-soft); color: var(--warn); }
+  .ctl { display: flex; flex-direction: column; gap: 4px; }
+  .ctl-row { display: flex; gap: 4px; }
+  .empty { color: var(--muted); text-align: center; padding: 20px; }
+  .step { border-left: 3px solid var(--accent); padding: 6px 10px; margin-top: 8px; background: var(--accent-soft);
+    border-radius: 0 6px 6px 0; }
+  .step.none { border-color: var(--warn); background: var(--warn-soft); }
+  .hint { font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Klantenplanner rijexamens</h1>
+  <p>Klanten, notities en prioriteit bijhouden. Vul een vrijgekomen plek in en zie wie hem krijgt. Boeken doe je zelf.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Klanten op prioriteit</h2>
+    <div id="list"></div>
+  </section>
+
+  <div class="stack">
+    <section class="card">
+      <h2 id="form-title">Klant toevoegen</h2>
+      <form id="form">
+        <input type="hidden" id="f-id">
+        <label for="f-name">Naam</label>
+        <input id="f-name" required>
+        <div class="row">
+          <div><label for="f-phone">Telefoon</label><input id="f-phone"></div>
+          <div><label for="f-start">Kan rijden vanaf</label><input id="f-start" type="date" required></div>
+        </div>
+        <label for="f-locs">Examenlocaties (komma's, leeg = alles)</label>
+        <input id="f-locs" placeholder="bijv. Utrecht, Amersfoort">
+        <div class="row">
+          <div><label for="f-resdate">Huidige afspraak</label><input id="f-resdate" type="date"></div>
+          <div><label for="f-resloc">Locatie afspraak</label><input id="f-resloc"></div>
+        </div>
+        <label for="f-note">Notities</label>
+        <textarea id="f-note" placeholder="Geen wachtwoorden of inloggegevens hier opslaan."></textarea>
+        <div class="actions">
+          <button class="primary" type="submit">Opslaan</button>
+          <button type="button" id="f-cancel" hidden>Annuleren</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Vrije plek gevonden</h2>
+      <div class="row">
+        <div><label for="s-date">Datum</label><input id="s-date" type="date"></div>
+        <div><label for="s-loc">Locatie</label><input id="s-loc"></div>
+      </div>
+      <div class="actions"><button class="primary" id="s-check">Wie krijgt hem?</button></div>
+      <div id="result"></div>
+    </section>
+
+    <section class="card">
+      <h2>Back-up</h2>
+      <p class="hint">Gegevens staan alleen in deze browser. Maak af en toe een back-up.</p>
+      <div class="actions">
+        <button id="b-export">Exporteren</button>
+        <button id="b-import">Importeren</button>
+        <input type="file" id="b-file" accept="application/json" hidden>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+const KEY = 'klantenplanner.v1';
+let clients = load();
+let pendingPlan = null;
+
+function load() {
+  try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; }
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(clients)); } catch {}
+  render();
+}
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = d => d ? new Date(d + 'T00:00').toLocaleDateString('nl-NL', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) : '';
+const today = () => new Date().toISOString().slice(0, 10);
+const locList = s => String(s || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean);
+
+function render() {
+  const el = $('list');
+  if (!clients.length) { el.innerHTML = '<div class="empty">Nog geen klanten. Voeg er rechts een toe.</div>'; return; }
+  el.innerHTML = clients.map((c, i) => {
+    const ready = c.start <= today();
+    return `<div class="client">
+      <div class="prio">${i + 1}</div>
+      <div>
+        <div class="name">${esc(c.name)}</div>
+        <div class="meta">
+          <span class="tag ${ready ? 'ok' : 'wait'}">${ready ? 'Kan nu' : 'Vanaf ' + fmt(c.start)}</span>
+          ${c.phone ? esc(c.phone) + ' · ' : ''}${c.locs ? esc(c.locs) : 'Alle locaties'}
+        </div>
+        <div class="meta">Afspraak: ${c.resDate ? fmt(c.resDate) + (c.resLoc ? ' – ' + esc(c.resLoc) : '') : 'nog geen'}</div>
+        ${c.note ? `<div class="note">${esc(c.note)}</div>` : ''}
+      </div>
+      <div class="ctl">
+        <div class="ctl-row">
+          <button class="small" data-act="up" data-i="${i}" ${i === 0 ? 'disabled' : ''} title="Hoger">▲</button>
+          <button class="small" data-act="down" data-i="${i}" ${i === clients.length - 1 ? 'disabled' : ''} title="Lager">▼</button>
+        </div>
+        <button class="small" data-act="edit" data-i="${i}">Bewerken</button>
+        <button class="small danger" data-act="del" data-i="${i}">Verwijderen</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+$('list').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const i = +b.dataset.i, act = b.dataset.act;
+  if (act === 'up' && i > 0) [clients[i - 1], clients[i]] = [clients[i], clients[i - 1]];
+  if (act === 'down' && i < clients.length - 1) [clients[i + 1], clients[i]] = [clients[i], clients[i + 1]];
+  if (act === 'del' && confirm(`${clients[i].name} verwijderen?`)) clients.splice(i, 1);
+  if (act === 'edit') return fillForm(clients[i]);
+  save();
+});
+
+function fillForm(c) {
+  $('f-id').value = c?.id || '';
+  $('f-name').value = c?.name || '';
+  $('f-phone').value = c?.phone || '';
+  $('f-start').value = c?.start || today();
+  $('f-locs').value = c?.locs || '';
+  $('f-resdate').value = c?.resDate || '';
+  $('f-resloc').value = c?.resLoc || '';
+  $('f-note').value = c?.note || '';
+  $('form-title').textContent = c ? 'Klant bewerken' : 'Klant toevoegen';
+  $('f-cancel').hidden = !c;
+  if (c) $('f-name').focus();
+}
+
+$('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const data = {
+    id: $('f-id').value || crypto.randomUUID(),
+    name: $('f-name').value.trim(), phone: $('f-phone').value.trim(),
+    start: $('f-start').value, locs: $('f-locs').value.trim(),
+    resDate: $('f-resdate').value, resLoc: $('f-resloc').value.trim(),
+    note: $('f-note').value,
+  };
+  const i = clients.findIndex(c => c.id === data.id);
+  if (i >= 0) clients[i] = data; else clients.push(data);
+  fillForm(null); save();
+});
+$('f-cancel').addEventListener('click', () => fillForm(null));
+
+// Een plek gaat naar de eerste klant in de lijst die op die datum kan, de locatie
+// accepteert en nog geen eerdere afspraak heeft. Diens oude afspraak komt dan vrij
+// en wordt op dezelfde manier doorgegeven, tot niemand hem meer wil.
+function plan(slot) {
+  const moved = new Set(), steps = [];
+  let current = slot;
+  while (current) {
+    const winner = clients.find(c => {
+      if (moved.has(c.id) || !c.start || c.start > current.date) return false;
+      const locs = locList(c.locs);
+      if (locs.length && current.loc && !locs.includes(current.loc.toLowerCase())) return false;
+      return !c.resDate || c.resDate > current.date;
+    });
+    if (!winner) { steps.push({ slot: current, client: null }); break; }
+    moved.add(winner.id);
+    steps.push({ slot: current, client: winner, old: winner.resDate ? { date: winner.resDate, loc: winner.resLoc } : null });
+    current = winner.resDate ? { date: winner.resDate, loc: winner.resLoc } : null;
+  }
+  return steps;
+}
+
+$('s-check').addEventListener('click', () => {
+  const date = $('s-date').value, loc = $('s-loc').value.trim();
+  if (!date) { $('result').innerHTML = '<p class="hint">Vul eerst een datum in.</p>'; return; }
+  const steps = plan({ date, loc });
+  pendingPlan = steps.filter(s => s.client);
+  const slotTxt = s => fmt(s.date) + (s.loc ? ' – ' + esc(s.loc) : '');
+  $('result').innerHTML = steps.map((s, n) => s.client
+    ? `<div class="step"><b>${n + 1}.</b> ${slotTxt(s.slot)} → <b>${esc(s.client.name)}</b>
+        ${s.old ? `<div class="meta">Diens afspraak op ${slotTxt(s.old)} komt vrij.</div>` : ''}</div>`
+    : `<div class="step none"><b>${n + 1}.</b> ${slotTxt(s.slot)}: niemand in de lijst wil deze plek${n ? ' — laat hem vrij' : ''}.</div>`
+  ).join('') + (pendingPlan.length
+    ? `<p class="hint">Boek of verzet deze afspraken eerst zelf (of via de rijschool). Daarna:</p>
+       <div class="actions"><button class="primary" id="s-apply">Afspraken bijwerken in lijst</button></div>` : '');
+});
+
+$('result').addEventListener('click', e => {
+  if (e.target.id !== 's-apply' || !pendingPlan) return;
+  for (const s of pendingPlan) {
+    const c = clients.find(x => x.id === s.client.id);
+    if (c) { c.resDate = s.slot.date; c.resLoc = s.slot.loc; }
+  }
+  pendingPlan = null;
+  $('result').innerHTML = '<p class="hint">Bijgewerkt.</p>';
+  save();
+});
+
+$('b-export').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(clients, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `klanten-${today()}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+$('b-import').addEventListener('click', () => $('b-file').click());
+$('b-file').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const data = JSON.parse(await f.text());
+    if (!Array.isArray(data)) throw 0;
+    if (confirm(`${data.length} klanten importeren? De huidige lijst wordt vervangen.`)) { clients = data; save(); }
+  } catch { alert('Dit bestand kan niet worden gelezen.'); }
+  e.target.value = '';
+});
+
+fillForm(null);
+render();
+</script>
+</body>
+</html>
