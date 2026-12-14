@@ -1,0 +1,18 @@
+QR-CODE TOEVOEGEN – Video_Project_2_bewerkt.mp4 (1920x1080, 72,5 s)
+
+Het witte QR-vak staat op exact dezelfde plek in het laatste stuk van de video
+(vanaf 0:62,6 bij "help ons groeien door deze QR-code te scannen") en op de eindkaart.
+Je hoeft je QR-code dus maar één keer te plaatsen.
+
+  Wit vak (buitenrand):         x = 1380, y = 250, 440 x 440 px
+  QR-code zelf (binnen rode hoeken): x = 1430, y = 300, 340 x 340 px   <- aanbevolen
+
+  Laat de QR-code verschijnen vanaf 0:63,2 (dan staat het vak stil) tot het einde (1:12,5).
+
+In je montageprogramma: zet de QR-afbeelding als bovenste laag, positie
+links-boven op (1430, 300), grootte 340 x 340.
+
+Bestanden:
+  Video_Project_2_bewerkt.mp4  – de bewerkte video
+  eindkaart_QR.png             – stilstaand beeld van de eindkaart (handig voor posters/slides)
+  ondertitels.srt              – ondertitels als los bestand (zitten ook al in de video)
