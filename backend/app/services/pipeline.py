@@ -19,7 +19,7 @@ from ..models import (AIAnalysis, ComplianceFinding, ComplianceRule, Contract, E
                       Vehicle, VehicleDocument)
 from . import rule_extractor
 from .ai_extractor import AIRefused, AIUnavailable, extract_with_claude
-from .compliance_engine import ComplianceContext, evaluate_rules
+from .compliance_engine import ComplianceContext, evaluate_rules, unidentified_doc_ids
 from .crosscheck import DocInfo, FieldInfo, run_crosscheck
 from .events import audit, notify, record_error, usage
 from .normalize import normalize_field, normalize_text, parse_date, parse_mileage
@@ -223,7 +223,8 @@ def run_vehicle_analysis(db: Session, analysis: AIAnalysis) -> None:
         rules = db.scalars(select(ComplianceRule).where(ComplianceRule.is_current.is_(True))).all()
         contract = db.scalars(select(Contract).where(Contract.vehicle_id == vehicle.id, Contract.status != "void")
                               .order_by(Contract.created_at.desc())).first()
-        ctx = ComplianceContext(vdict, org_dict(org), doc_types, fields, contract=contract.data if contract else None)
+        ctx = ComplianceContext(vdict, org_dict(org), doc_types, fields, contract=contract.data if contract else None,
+                                unidentified_doc_ids=unidentified_doc_ids(docs))
         compliance_pairs = evaluate_rules(rules, ctx, {"vehicle_file", "contract"})
 
     db.execute(update(ComplianceFinding).where(ComplianceFinding.vehicle_id == vehicle.id,

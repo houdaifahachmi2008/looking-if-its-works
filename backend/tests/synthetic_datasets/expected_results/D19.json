@@ -1,0 +1,168 @@
+{
+  "dossier_id": "D19",
+  "scenario": [
+    "poor_quality_scans"
+  ],
+  "language": "nl",
+  "reference_date": "2026-12-17",
+  "synthetic": true,
+  "watermark": "SYNTHETIC TEST DOCUMENT – NOT VALID FOR OFFICIAL USE",
+  "correct_vehicle": {
+    "brand": "Mazda",
+    "model": "CX-30",
+    "version": "2.0 Skyactiv-G Skydrive",
+    "vin": "JMZ3GPHJ3LT037140",
+    "registration_number": "1-TMC-115",
+    "first_registration_date": "2020-03-18",
+    "fuel_type": "petrol",
+    "transmission": "manual",
+    "engine_power_kw": 90,
+    "mileage_km_at_sale": 58900,
+    "sale_price_eur": 21300,
+    "carpass_records": [
+      [
+        "2021-11-05",
+        14270
+      ],
+      [
+        "2023-10-22",
+        31370
+      ],
+      [
+        "2025-06-10",
+        45640
+      ],
+      [
+        "2026-07-21",
+        55340
+      ]
+    ],
+    "inspection": {
+      "date": "2026-12-05",
+      "valid_until": "2027-12-05",
+      "mileage_km": 58610
+    }
+  },
+  "dealer": {
+    "legal_name": "Garage Fictief Gent BV",
+    "enterprise_number": "0269.764.173",
+    "address": "Testlaan 101",
+    "postal_code": "9000",
+    "city": "Gent"
+  },
+  "files": {
+    "car_pass": "car_pass_scan.jpg",
+    "registration": "registration_scan.jpg",
+    "inspection": "inspection_scan.jpg",
+    "advertisement": "advertisement_scan.jpg",
+    "sales_contract": "sales_contract_scan.jpg"
+  },
+  "upload_order": [
+    "car_pass_scan.jpg",
+    "registration_scan.jpg",
+    "inspection_scan.jpg",
+    "sales_contract_scan.jpg"
+  ],
+  "advertisement_file": "advertisement_scan.jpg",
+  "printed_values": {
+    "car_pass": {
+      "vin": "JMZ3GPHJ3LT037140",
+      "first_registration_date": "2020-03-18",
+      "mileage_records": [
+        [
+          "2021-11-05",
+          14270
+        ],
+        [
+          "2023-10-22",
+          31370
+        ],
+        [
+          "2025-06-10",
+          45640
+        ],
+        [
+          "2026-07-21",
+          55340
+        ]
+      ],
+      "document_date": "2026-12-04"
+    },
+    "registration": {
+      "vin": "JMZ3GPHJ3LT037140",
+      "registration_number": "1-TMC-115",
+      "first_registration_date": "2020-03-18",
+      "fuel_type": "petrol",
+      "engine_power_kw": 90
+    },
+    "inspection": {
+      "vin": "JMZ3GPHJ3LT037140",
+      "registration_number": "1-TMC-115",
+      "inspection_date": "2026-12-05",
+      "inspection_valid_until": "2027-12-05",
+      "mileage_km": 58610,
+      "fuel_type": "petrol",
+      "first_registration_date": "2020-03-18"
+    },
+    "sales_contract": {
+      "vin": "JMZ3GPHJ3LT037140",
+      "registration_number": "1-TMC-115",
+      "first_registration_date": "2020-03-18",
+      "mileage_km": 58900,
+      "fuel_type": "petrol",
+      "document_date": "2026-12-14"
+    },
+    "advertisement": {
+      "price": 21300,
+      "mileage_km": 58900,
+      "fuel_type": "petrol",
+      "first_registration": "03/2020"
+    }
+  },
+  "errors": [
+    {
+      "id": "E1",
+      "type": "poor_quality_scan",
+      "document": "car_pass",
+      "field": null,
+      "value_in_document": "illegible photo",
+      "correct_value": "legible copy",
+      "expected_finding": {
+        "codes": [
+          "document_unreadable",
+          "low_confidence_fields"
+        ]
+      },
+      "expected_severity": "warning",
+      "expected_status": "unverifiable",
+      "description": "The Car-Pass is an illegible photo; its readings cannot be verified (and must not be reported as missing)."
+    },
+    {
+      "id": "E2",
+      "type": "poor_quality_scan",
+      "document": "registration",
+      "field": null,
+      "value_in_document": "illegible photo",
+      "correct_value": "legible copy",
+      "expected_finding": {
+        "codes": [
+          "document_unreadable",
+          "low_confidence_fields"
+        ]
+      },
+      "expected_severity": "warning",
+      "expected_status": "unverifiable",
+      "description": "The registration certificate is an illegible photo."
+    }
+  ],
+  "expected_compliance": {
+    "BE-CARPASS-PRESENT": "cannot_verify",
+    "BE-INSPECTION-SALE": "met",
+    "BE-VEHICLE-MAIN-CHARACTERISTICS": "met",
+    "BE-PRICE-TOTAL": "met",
+    "BE-BUSINESS-IDENTIFICATION": "met",
+    "BE-ADVERT-NOT-MISLEADING": "met",
+    "BE-ADVERT-PRICE": "met"
+  },
+  "notes": "Vehicle record is entered by the dealer from the car itself (true values). Severity/status are the reviewer's expectation, written before running the application."
+}

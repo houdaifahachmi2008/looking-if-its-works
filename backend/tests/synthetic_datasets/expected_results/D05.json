@@ -1,0 +1,154 @@
+{
+  "dossier_id": "D05",
+  "scenario": [
+    "incorrect_vin"
+  ],
+  "language": "fr",
+  "reference_date": "2026-12-17",
+  "synthetic": true,
+  "watermark": "SYNTHETIC TEST DOCUMENT – NOT VALID FOR OFFICIAL USE",
+  "correct_vehicle": {
+    "brand": "Toyota",
+    "model": "Yaris",
+    "version": "1.5 Hybrid Dynamic",
+    "vin": "VNK9VMHV8KH164818",
+    "registration_number": "2-JMY-775",
+    "first_registration_date": "2021-02-15",
+    "fuel_type": "hybrid",
+    "transmission": "automatic",
+    "engine_power_kw": 85,
+    "mileage_km_at_sale": 36400,
+    "sale_price_eur": 18750,
+    "carpass_records": [
+      [
+        "2022-07-13",
+        8760
+      ],
+      [
+        "2024-03-20",
+        19280
+      ],
+      [
+        "2025-08-16",
+        28060
+      ],
+      [
+        "2026-07-31",
+        34030
+      ]
+    ],
+    "inspection": {
+      "date": "2026-12-04",
+      "valid_until": "2027-12-04",
+      "mileage_km": 36180
+    }
+  },
+  "dealer": {
+    "legal_name": "Auto Imaginaire SRL",
+    "enterprise_number": "0476.636.151",
+    "address": "Rue Inventée 7",
+    "postal_code": "5000",
+    "city": "Namur"
+  },
+  "files": {
+    "car_pass": "car_pass.pdf",
+    "registration": "registration.pdf",
+    "inspection": "inspection.pdf",
+    "advertisement": "advertisement.pdf",
+    "sales_contract": "sales_contract.pdf"
+  },
+  "upload_order": [
+    "car_pass.pdf",
+    "registration.pdf",
+    "inspection.pdf",
+    "sales_contract.pdf"
+  ],
+  "advertisement_file": "advertisement.pdf",
+  "printed_values": {
+    "car_pass": {
+      "vin": "VNK9VMHV8KH164818",
+      "first_registration_date": "2021-02-15",
+      "mileage_records": [
+        [
+          "2022-07-13",
+          8760
+        ],
+        [
+          "2024-03-20",
+          19280
+        ],
+        [
+          "2025-08-16",
+          28060
+        ],
+        [
+          "2026-07-31",
+          34030
+        ]
+      ],
+      "document_date": "2026-12-08"
+    },
+    "registration": {
+      "vin": "VNK9VMHV8KH1O4818",
+      "registration_number": "2-JMY-775",
+      "first_registration_date": "2021-02-15",
+      "fuel_type": "hybrid",
+      "engine_power_kw": 85
+    },
+    "inspection": {
+      "vin": "VNK9VMHV8KH164818",
+      "registration_number": "2-JMY-775",
+      "inspection_date": "2026-12-04",
+      "inspection_valid_until": "2027-12-04",
+      "mileage_km": 36180,
+      "fuel_type": "hybrid",
+      "first_registration_date": "2021-02-15"
+    },
+    "sales_contract": {
+      "vin": "VNK9VMHV8KH164818",
+      "registration_number": "2-JMY-775",
+      "first_registration_date": "2021-02-15",
+      "mileage_km": 36400,
+      "fuel_type": "hybrid",
+      "document_date": "2026-12-16"
+    },
+    "advertisement": {
+      "price": 18750,
+      "mileage_km": 36400,
+      "fuel_type": "hybrid",
+      "first_registration": "02/2021"
+    }
+  },
+  "errors": [
+    {
+      "id": "E1",
+      "type": "incorrect_vin",
+      "document": "registration",
+      "field": "vin",
+      "value_in_document": "VNK9VMHV8KH1O4818",
+      "correct_value": "VNK9VMHV8KH164818",
+      "expected_finding": {
+        "codes": [
+          "vin_invalid",
+          "field_conflict"
+        ],
+        "on_field": "vin"
+      },
+      "expected_severity": "critical",
+      "expected_status": "confirmed",
+      "description": "The registration certificate shows a VIN containing the letter O (invalid in a VIN) instead of 0."
+    }
+  ],
+  "expected_compliance": {
+    "BE-CARPASS-PRESENT": "met",
+    "BE-INSPECTION-SALE": "met",
+    "BE-VEHICLE-MAIN-CHARACTERISTICS": "met",
+    "BE-PRICE-TOTAL": "met",
+    "BE-BUSINESS-IDENTIFICATION": "met",
+    "BE-ADVERT-NOT-MISLEADING": "met",
+    "BE-ADVERT-PRICE": "met",
+    "BE-CARPASS-RECENT": "met",
+    "BE-CARPASS-MILEAGE": "met"
+  },
+  "notes": "Vehicle record is entered by the dealer from the car itself (true values). Severity/status are the reviewer's expectation, written before running the application."
+}

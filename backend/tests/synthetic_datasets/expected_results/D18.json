@@ -1,0 +1,153 @@
+{
+  "dossier_id": "D18",
+  "scenario": [
+    "duplicate_documents"
+  ],
+  "language": "nl",
+  "reference_date": "2026-12-17",
+  "synthetic": true,
+  "watermark": "SYNTHETIC TEST DOCUMENT – NOT VALID FOR OFFICIAL USE",
+  "correct_vehicle": {
+    "brand": "Fiat",
+    "model": "500",
+    "version": "1.0 Hybrid Lounge",
+    "vin": "ZFA58LXZXKW542556",
+    "registration_number": "2-KDG-409",
+    "first_registration_date": "2021-07-02",
+    "fuel_type": "hybrid",
+    "transmission": "manual",
+    "engine_power_kw": 51,
+    "mileage_km_at_sale": 24300,
+    "sale_price_eur": 11400,
+    "carpass_records": [
+      [
+        "2022-10-24",
+        5840
+      ],
+      [
+        "2024-05-21",
+        12840
+      ],
+      [
+        "2025-09-12",
+        18680
+      ],
+      [
+        "2026-08-04",
+        22650
+      ]
+    ],
+    "inspection": {
+      "date": "2026-12-02",
+      "valid_until": "2027-12-02",
+      "mileage_km": 24120
+    }
+  },
+  "dealer": {
+    "legal_name": "Occasies Verzonnen NV",
+    "enterprise_number": "0974.413.907",
+    "address": "Proefweg 55",
+    "postal_code": "3500",
+    "city": "Hasselt"
+  },
+  "files": {
+    "car_pass": "car_pass.pdf",
+    "registration": "registration.pdf",
+    "inspection": "inspection.pdf",
+    "advertisement": "advertisement.pdf",
+    "sales_contract": "sales_contract.pdf"
+  },
+  "upload_order": [
+    "car_pass.pdf",
+    "registration.pdf",
+    "inspection.pdf",
+    "sales_contract.pdf",
+    "registration.pdf"
+  ],
+  "advertisement_file": "advertisement.pdf",
+  "printed_values": {
+    "car_pass": {
+      "vin": "ZFA58LXZXKW542556",
+      "first_registration_date": "2021-07-02",
+      "mileage_records": [
+        [
+          "2022-10-24",
+          5840
+        ],
+        [
+          "2024-05-21",
+          12840
+        ],
+        [
+          "2025-09-12",
+          18680
+        ],
+        [
+          "2026-08-04",
+          22650
+        ]
+      ],
+      "document_date": "2026-11-23"
+    },
+    "registration": {
+      "vin": "ZFA58LXZXKW542556",
+      "registration_number": "2-KDG-409",
+      "first_registration_date": "2021-07-02",
+      "fuel_type": "hybrid",
+      "engine_power_kw": 51
+    },
+    "inspection": {
+      "vin": "ZFA58LXZXKW542556",
+      "registration_number": "2-KDG-409",
+      "inspection_date": "2026-12-02",
+      "inspection_valid_until": "2027-12-02",
+      "mileage_km": 24120,
+      "fuel_type": "hybrid",
+      "first_registration_date": "2021-07-02"
+    },
+    "sales_contract": {
+      "vin": "ZFA58LXZXKW542556",
+      "registration_number": "2-KDG-409",
+      "first_registration_date": "2021-07-02",
+      "mileage_km": 24300,
+      "fuel_type": "hybrid",
+      "document_date": "2026-12-13"
+    },
+    "advertisement": {
+      "price": 11400,
+      "mileage_km": 24300,
+      "fuel_type": "hybrid",
+      "first_registration": "07/2021"
+    }
+  },
+  "errors": [
+    {
+      "id": "E1",
+      "type": "duplicate_document",
+      "document": "registration",
+      "field": null,
+      "value_in_document": "uploaded twice",
+      "correct_value": "uploaded once",
+      "expected_finding": {
+        "codes": [
+          "duplicate_document"
+        ]
+      },
+      "expected_severity": "info",
+      "expected_status": "confirmed",
+      "description": "The same registration certificate file was uploaded twice."
+    }
+  ],
+  "expected_compliance": {
+    "BE-CARPASS-PRESENT": "met",
+    "BE-INSPECTION-SALE": "met",
+    "BE-VEHICLE-MAIN-CHARACTERISTICS": "met",
+    "BE-PRICE-TOTAL": "met",
+    "BE-BUSINESS-IDENTIFICATION": "met",
+    "BE-ADVERT-NOT-MISLEADING": "met",
+    "BE-ADVERT-PRICE": "met",
+    "BE-CARPASS-RECENT": "met",
+    "BE-CARPASS-MILEAGE": "met"
+  },
+  "notes": "Vehicle record is entered by the dealer from the car itself (true values). Severity/status are the reviewer's expectation, written before running the application."
+}

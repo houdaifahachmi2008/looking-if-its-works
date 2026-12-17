@@ -1,0 +1,187 @@
+{
+  "dossier_id": "D16",
+  "scenario": [
+    "missing_information",
+    "multiple_errors"
+  ],
+  "language": "nl",
+  "reference_date": "2026-12-17",
+  "synthetic": true,
+  "watermark": "SYNTHETIC TEST DOCUMENT – NOT VALID FOR OFFICIAL USE",
+  "correct_vehicle": {
+    "brand": "Dacia",
+    "model": "Sandero",
+    "version": "TCe 90 Stepway",
+    "vin": "UU1UMXEB8PT935492",
+    "registration_number": "2-MWH-537",
+    "first_registration_date": "2021-04-09",
+    "fuel_type": "petrol",
+    "transmission": "manual",
+    "engine_power_kw": 66,
+    "mileage_km_at_sale": 29800,
+    "sale_price_eur": 12900,
+    "carpass_records": [
+      [
+        "2022-08-22",
+        7170
+      ],
+      [
+        "2024-04-13",
+        15770
+      ],
+      [
+        "2025-08-26",
+        22950
+      ],
+      [
+        "2026-08-01",
+        27820
+      ]
+    ],
+    "inspection": {
+      "date": "2026-12-03",
+      "valid_until": "2027-12-03",
+      "mileage_km": 29600
+    }
+  },
+  "dealer": {
+    "legal_name": "Garage Fictief Gent BV",
+    "enterprise_number": "0269.764.173",
+    "address": "Testlaan 101",
+    "postal_code": "9000",
+    "city": "Gent"
+  },
+  "files": {
+    "car_pass": "car_pass.pdf",
+    "registration": "registration.pdf",
+    "inspection": "inspection.pdf",
+    "advertisement": "advertisement.pdf",
+    "sales_contract": "sales_contract.pdf"
+  },
+  "upload_order": [
+    "car_pass.pdf",
+    "registration.pdf",
+    "inspection.pdf",
+    "sales_contract.pdf"
+  ],
+  "advertisement_file": "advertisement.pdf",
+  "printed_values": {
+    "car_pass": {
+      "vin": "UU1UMXEB8PT935492",
+      "first_registration_date": "2021-04-09",
+      "mileage_records": [
+        [
+          "2022-08-22",
+          7170
+        ],
+        [
+          "2024-04-13",
+          15770
+        ],
+        [
+          "2025-08-26",
+          22950
+        ],
+        [
+          "2026-08-01",
+          27820
+        ]
+      ],
+      "document_date": "2026-12-12"
+    },
+    "registration": {
+      "vin": "UU1UMXEB8PT935492",
+      "registration_number": "2-MWH-537",
+      "first_registration_date": "2021-04-09",
+      "fuel_type": "petrol",
+      "engine_power_kw": 66
+    },
+    "inspection": {
+      "vin": "UU1UMXEB8PT935492",
+      "registration_number": "2-MWH-537",
+      "inspection_date": "2026-12-03",
+      "inspection_valid_until": null,
+      "mileage_km": 29600,
+      "fuel_type": "petrol",
+      "first_registration_date": "2021-04-09"
+    },
+    "sales_contract": {
+      "vin": "UU1UMXEB8PT935492",
+      "registration_number": "2-MWH-537",
+      "first_registration_date": "2021-04-09",
+      "mileage_km": 29800,
+      "fuel_type": "petrol",
+      "document_date": "2026-12-16"
+    },
+    "advertisement": {
+      "price": null,
+      "mileage_km": null,
+      "fuel_type": "petrol",
+      "first_registration": "04/2021"
+    }
+  },
+  "errors": [
+    {
+      "id": "E1",
+      "type": "missing_information",
+      "document": "inspection",
+      "field": "inspection_valid_until",
+      "value_in_document": null,
+      "correct_value": "03/12/2027",
+      "expected_finding": {
+        "codes": [
+          "rule:BE-INSPECTION-SALE:cannot_verify"
+        ]
+      },
+      "expected_severity": "warning",
+      "expected_status": "unverifiable",
+      "description": "The inspection certificate does not show its validity date; validity cannot be verified."
+    },
+    {
+      "id": "E2",
+      "type": "missing_information",
+      "document": "advertisement",
+      "field": "price",
+      "value_in_document": null,
+      "correct_value": "€ 12.900",
+      "expected_finding": {
+        "codes": [
+          "ad_missing_info"
+        ],
+        "item": "price"
+      },
+      "expected_severity": "warning",
+      "expected_status": "confirmed",
+      "description": "The advertisement does not state a price."
+    },
+    {
+      "id": "E3",
+      "type": "missing_information",
+      "document": "advertisement",
+      "field": "mileage_km",
+      "value_in_document": null,
+      "correct_value": "29.800 km",
+      "expected_finding": {
+        "codes": [
+          "ad_missing_info"
+        ],
+        "item": "mileage_km"
+      },
+      "expected_severity": "warning",
+      "expected_status": "confirmed",
+      "description": "The advertisement does not state the mileage."
+    }
+  ],
+  "expected_compliance": {
+    "BE-CARPASS-PRESENT": "met",
+    "BE-INSPECTION-SALE": "cannot_verify",
+    "BE-VEHICLE-MAIN-CHARACTERISTICS": "met",
+    "BE-PRICE-TOTAL": "met",
+    "BE-BUSINESS-IDENTIFICATION": "met",
+    "BE-ADVERT-NOT-MISLEADING": "met",
+    "BE-ADVERT-PRICE": "not_met",
+    "BE-CARPASS-RECENT": "met",
+    "BE-CARPASS-MILEAGE": "met"
+  },
+  "notes": "Vehicle record is entered by the dealer from the car itself (true values). Severity/status are the reviewer's expectation, written before running the application."
+}

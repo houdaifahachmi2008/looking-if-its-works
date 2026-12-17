@@ -16,6 +16,9 @@ class ComplianceContext:
     contract: dict | None = None
     advertisement: dict | None = None         # {"text":..., "stated": {...}, "issue_codes": [...]}
     today: date = field(default_factory=date.today)
+    # documents that could not be read or whose type is unknown: a required document may be among them (SYN-07)
+    unidentified_doc_ids: list[str] = field(default_factory=list)
+
 
 
 def _field_values(ctx: ComplianceContext, name: str, doc_ids: list[str] | None = None) -> list[FieldInfo]:
@@ -28,6 +31,9 @@ def evaluate_rule(rule, ctx: ComplianceContext) -> tuple[str, dict, list[str]]:
     ct, p = rule.check_type, rule.params or {}
     if ct == "document_present":
         ids = ctx.doc_types.get(p["doc_type"], [])
+        if not ids and ctx.unidentified_doc_ids:
+            # An unreadable scan may be exactly this document: "missing" would be a false, alarming statement.
+            return "cannot_verify", _unidentified(), ctx.unidentified_doc_ids
         if not ids:
             return "not_met", {}, []
         if p.get("valid_field"):
@@ -42,6 +48,8 @@ def evaluate_rule(rule, ctx: ComplianceContext) -> tuple[str, dict, list[str]]:
         return "met", {}, ids
     if ct == "document_recent":
         ids = ctx.doc_types.get(p["doc_type"], [])
+        if not ids and ctx.unidentified_doc_ids:
+            return "cannot_verify", _unidentified(), ctx.unidentified_doc_ids
         if not ids:
             return "cannot_verify", _d("Document not present.", "Document niet aanwezig.", "Document absent."), []
         dates = [date.fromisoformat(v.normalized) for v in _field_values(ctx, "document_date", ids)]
@@ -137,4 +145,20 @@ def evaluate_rules(rules, ctx: ComplianceContext, applies_to: set[str]) -> list[
                   "review_date": str(rule.review_date) if rule.review_date else None,
                   "legal_review_status": rule.legal_review_status, "outcome": outcome}
         out.append((rule, Finding(f"rule_{outcome}", severity, params, docs)))
+    return out
+
+
+def _unidentified() -> dict:
+    return _d("Not found among the readable documents, but some documents could not be read or identified. Check them manually.",
+              "Niet gevonden bij de leesbare documenten, maar sommige documenten konden niet gelezen of herkend worden. Controleer ze manueel.",
+              "Absent des documents lisibles, mais certains documents n'ont pas pu être lus ou identifiés. Vérifiez-les manuellement.")
+
+
+def unidentified_doc_ids(docs) -> list[str]:
+    """Documents that are unreadable, failed, or of unknown type ('other' with low confidence)."""
+    out = []
+    for d in docs:
+        if d.processing_status in ("unreadable", "failed") or (
+                d.processing_status == "done" and d.doc_type in (None, "other") and (d.doc_type_confidence or 0) < 0.5):
+            out.append(str(d.id))
     return out

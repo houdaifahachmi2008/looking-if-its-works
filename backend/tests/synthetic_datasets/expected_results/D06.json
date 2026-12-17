@@ -1,0 +1,172 @@
+{
+  "dossier_id": "D06",
+  "scenario": [
+    "incorrect_vin",
+    "incorrect_fuel",
+    "multiple_errors"
+  ],
+  "language": "nl",
+  "reference_date": "2026-12-17",
+  "synthetic": true,
+  "watermark": "SYNTHETIC TEST DOCUMENT – NOT VALID FOR OFFICIAL USE",
+  "correct_vehicle": {
+    "brand": "BMW",
+    "model": "318",
+    "version": "d Touring Business",
+    "vin": "WBA4K1YX4MM640808",
+    "registration_number": "1-HAP-694",
+    "first_registration_date": "2018-05-08",
+    "fuel_type": "diesel",
+    "transmission": "automatic",
+    "engine_power_kw": 110,
+    "mileage_km_at_sale": 141200,
+    "sale_price_eur": 19400,
+    "carpass_records": [
+      [
+        "2020-06-13",
+        34440
+      ],
+      [
+        "2022-12-20",
+        75740
+      ],
+      [
+        "2025-01-25",
+        110180
+      ],
+      [
+        "2026-06-30",
+        133570
+      ]
+    ],
+    "inspection": {
+      "date": "2026-12-04",
+      "valid_until": "2027-12-04",
+      "mileage_km": 140620
+    }
+  },
+  "dealer": {
+    "legal_name": "Occasies Verzonnen NV",
+    "enterprise_number": "0974.413.907",
+    "address": "Proefweg 55",
+    "postal_code": "3500",
+    "city": "Hasselt"
+  },
+  "files": {
+    "car_pass": "car_pass.pdf",
+    "registration": "registration.pdf",
+    "inspection": "inspection.pdf",
+    "advertisement": "advertisement.pdf",
+    "sales_contract": "sales_contract.pdf"
+  },
+  "upload_order": [
+    "car_pass.pdf",
+    "registration.pdf",
+    "inspection.pdf",
+    "sales_contract.pdf"
+  ],
+  "advertisement_file": "advertisement.pdf",
+  "printed_values": {
+    "car_pass": {
+      "vin": "WBA4K1YX4MM640808",
+      "first_registration_date": "2018-05-08",
+      "mileage_records": [
+        [
+          "2020-06-13",
+          34440
+        ],
+        [
+          "2022-12-20",
+          75740
+        ],
+        [
+          "2025-01-25",
+          110180
+        ],
+        [
+          "2026-06-30",
+          133570
+        ]
+      ],
+      "document_date": "2026-11-26"
+    },
+    "registration": {
+      "vin": "WBA4K1YX4MM640808",
+      "registration_number": "1-HAP-694",
+      "first_registration_date": "2018-05-08",
+      "fuel_type": "diesel",
+      "engine_power_kw": 110
+    },
+    "inspection": {
+      "vin": "WBA4K1YX4MM640808",
+      "registration_number": "1-HAP-694",
+      "inspection_date": "2026-12-04",
+      "inspection_valid_until": "2027-12-04",
+      "mileage_km": 140620,
+      "fuel_type": "diesel",
+      "first_registration_date": "2018-05-08"
+    },
+    "sales_contract": {
+      "vin": "WBA4K1YX4MM640108",
+      "registration_number": "1-HAP-694",
+      "first_registration_date": "2018-05-08",
+      "mileage_km": 141200,
+      "fuel_type": "diesel",
+      "document_date": "2026-12-14"
+    },
+    "advertisement": {
+      "price": 19400,
+      "mileage_km": 141200,
+      "fuel_type": "hybrid",
+      "first_registration": "05/2018"
+    }
+  },
+  "errors": [
+    {
+      "id": "E1",
+      "type": "incorrect_vin",
+      "document": "sales_contract",
+      "field": "vin",
+      "value_in_document": "WBA4K1YX4MM640108",
+      "correct_value": "WBA4K1YX4MM640808",
+      "expected_finding": {
+        "codes": [
+          "field_conflict"
+        ],
+        "on_field": "vin"
+      },
+      "expected_severity": "critical",
+      "expected_status": "confirmed",
+      "description": "One digit of the VIN in the sales contract differs from the registration certificate."
+    },
+    {
+      "id": "E2",
+      "type": "incorrect_fuel",
+      "document": "advertisement",
+      "field": "fuel_type",
+      "value_in_document": "hybrid",
+      "correct_value": "diesel",
+      "expected_finding": {
+        "codes": [
+          "ad_value_mismatch"
+        ],
+        "on_field": "fuel_type"
+      },
+      "expected_severity": "warning",
+      "expected_status": "confirmed",
+      "description": "The advertisement states a hybrid; the vehicle is a diesel."
+    }
+  ],
+  "expected_compliance": {
+    "BE-CARPASS-PRESENT": "met",
+    "BE-INSPECTION-SALE": "met",
+    "BE-VEHICLE-MAIN-CHARACTERISTICS": "met",
+    "BE-PRICE-TOTAL": "met",
+    "BE-BUSINESS-IDENTIFICATION": "met",
+    "BE-ADVERT-NOT-MISLEADING": "not_met",
+    "BE-ADVERT-PRICE": "met",
+    "BE-CARPASS-RECENT": "met",
+    "BE-CARPASS-MILEAGE": "met"
+  },
+  "notes": "Vehicle record is entered by the dealer from the car itself (true values). Severity/status are the reviewer's expectation, written before running the application."
+}

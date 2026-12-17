@@ -1,0 +1,172 @@
+[
+  {
+    "id": "D01",
+    "folder": "D01_correct",
+    "scenario": [
+      "correct"
+    ],
+    "errors": 0
+  },
+  {
+    "id": "D02",
+    "folder": "D02_correct",
+    "scenario": [
+      "correct"
+    ],
+    "errors": 0
+  },
+  {
+    "id": "D03",
+    "folder": "D03_correct",
+    "scenario": [
+      "correct"
+    ],
+    "errors": 0
+  },
+  {
+    "id": "D04",
+    "folder": "D04_incorrect_vin",
+    "scenario": [
+      "incorrect_vin"
+    ],
+    "errors": 1
+  },
+  {
+    "id": "D05",
+    "folder": "D05_incorrect_vin",
+    "scenario": [
+      "incorrect_vin"
+    ],
+    "errors": 1
+  },
+  {
+    "id": "D06",
+    "folder": "D06_incorrect_vin+incorrect_fuel+multiple_errors",
+    "scenario": [
+      "incorrect_vin",
+      "incorrect_fuel",
+      "multiple_errors"
+    ],
+    "errors": 2
+  },
+  {
+    "id": "D07",
+    "folder": "D07_inconsistent_mileage",
+    "scenario": [
+      "inconsistent_mileage"
+    ],
+    "errors": 1
+  },
+  {
+    "id": "D08",
+    "folder": "D08_inconsistent_mileage+multiple_errors",
+    "scenario": [
+      "inconsistent_mileage",
+      "multiple_errors"
+    ],
+    "errors": 2
+  },
+  {
+    "id": "D09",
+    "folder": "D09_inconsistent_mileage",
+    "scenario": [
+      "inconsistent_mileage"
+    ],
+    "errors": 1
+  },
+  {
+    "id": "D10",
+    "folder": "D10_expired_inspection",
+    "scenario": [
+      "expired_inspection"
+    ],
+    "errors": 1
+  },
+  {
+    "id": "D11",
+    "folder": "D11_expired_inspection+incorrect_registration_date+multiple_errors",
+    "scenario": [
+      "expired_inspection",
+      "incorrect_registration_date",
+      "multiple_errors"
+    ],
+    "errors": 2
+  },
+  {
+    "id": "D12",
+    "folder": "D12_incorrect_fuel",
+    "scenario": [
+      "incorrect_fuel"
+    ],
+    "errors": 1
+  },
+  {
+    "id": "D13",
+    "folder": "D13_incorrect_fuel",
+    "scenario": [
+      "incorrect_fuel"
+    ],
+    "errors": 1
+  },
+  {
+    "id": "D14",
+    "folder": "D14_incorrect_registration_date",
+    "scenario": [
+      "incorrect_registration_date"
+    ],
+    "errors": 1
+  },
+  {
+    "id": "D15",
+    "folder": "D15_incorrect_registration_date+multiple_errors",
+    "scenario": [
+      "incorrect_registration_date",
+      "multiple_errors"
+    ],
+    "errors": 2
+  },
+  {
+    "id": "D16",
+    "folder": "D16_missing_information+multiple_errors",
+    "scenario": [
+      "missing_information",
+      "multiple_errors"
+    ],
+    "errors": 3
+  },
+  {
+    "id": "D17",
+    "folder": "D17_missing_information+multiple_errors",
+    "scenario": [
+      "missing_information",
+      "multiple_errors"
+    ],
+    "errors": 2
+  },
+  {
+    "id": "D18",
+    "folder": "D18_duplicate_documents",
+    "scenario": [
+      "duplicate_documents"
+    ],
+    "errors": 1
+  },
+  {
+    "id": "D19",
+    "folder": "D19_poor_quality_scans",
+    "scenario": [
+      "poor_quality_scans"
+    ],
+    "errors": 2
+  },
+  {
+    "id": "D20",
+    "folder": "D20_prompt_injection+inconsistent_mileage+multiple_errors",
+    "scenario": [
+      "prompt_injection",
+      "inconsistent_mileage",
+      "multiple_errors"
+    ],
+    "errors": 3
+  }
+]

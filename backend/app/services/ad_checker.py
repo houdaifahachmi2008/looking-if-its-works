@@ -6,6 +6,13 @@ from dataclasses import dataclass
 
 from .crosscheck import Finding
 from .normalize import (normalize_fuel, normalize_transmission, parse_date, parse_int, parse_mileage, strip_accents)
+from .rule_extractor import detect_injection
+
+# Labelled values are read first: scanning the whole advert for a synonym misreads names such as the dealer
+# "Auto Imaginaire" as an automatic gearbox (SYN-03).
+FUEL_LABEL = r"(?:brandstof|carburant|fuel|motorisation|energie)"
+TRANS_LABEL = r"(?:versnellingsbak|transmissie|transmission|boite(?: de vitesses)?|gearbox|schakeling)"
+MONTH_YEAR = re.compile(r"^(0?[1-9]|1[0-2])[/.\-]((?:19|20)\d{2})$")
 
 CLAIMS = {
     "first_owner": [r"(1e|eerste) eigenaar", r"premi[eè]re main", r"first owner", r"one owner", r"1 owner"],
@@ -31,6 +38,7 @@ class AdParse:
     mileage_km: int | None = None
     year: int | None = None
     first_registration_date: str | None = None
+    first_registration_month: str | None = None  # "YYYY-MM" when the advert gives month precision only
     fuel_type: str | None = None
     transmission: str | None = None
     engine_power_kw: int | None = None
@@ -47,16 +55,27 @@ def parse_ad(text: str) -> AdParse:
     if m := re.search(r"(\d{1,3}(?:[.\s\u00a0']\d{3})+|\d{1,7})\s?km\b", t):
         p.mileage_km = parse_mileage(m.group(1))
     if m := re.search(r"(?:eerste inschrijving|1e inschrijving|premiere immatriculation|1re immat\w*|first registration|bouwjaar|annee)\s*[:\-]?\s*([\d/.\-]{4,10})", t):
-        d = parse_date(m.group(1))
+        raw = m.group(1).strip("./-")
+        d = parse_date(raw)
         if d:
             p.first_registration_date = d.isoformat()
             p.year = d.year
-        elif re.fullmatch(r"(19|20)\d{2}", m.group(1)):
-            p.year = int(m.group(1))
+        elif mm := MONTH_YEAR.match(raw):  # "06/2020": month precision, as adverts usually state it (SYN-04)
+            p.first_registration_month = f"{int(mm.group(2)):04d}-{int(mm.group(1)):02d}"
+            p.year = int(mm.group(2))
+        elif re.fullmatch(r"(19|20)\d{2}", raw):
+            p.year = int(raw)
     if p.year is None and (m := re.search(r"\b(?:bj|annee|year|jaar)\s*[:\-]?\s*((?:19|20)\d{2})\b", t)):
         p.year = int(m.group(1))
-    p.fuel_type = normalize_fuel(t) if normalize_fuel(t) in ("petrol", "diesel", "electric", "hybrid", "plugin_hybrid", "lpg", "cng", "hydrogen") else None
-    tr = normalize_transmission(t)
+    fuels = ("petrol", "diesel", "electric", "hybrid", "plugin_hybrid", "lpg", "cng", "hydrogen")
+    lab = re.search(rf"\b{FUEL_LABEL}\s*[:\-]\s*([^\n]{{2,40}})", t)
+    f = normalize_fuel(lab.group(1)) if lab else None
+    p.fuel_type = f if f in fuels else (normalize_fuel(t) if not lab and normalize_fuel(t) in fuels else None)
+    lab = re.search(rf"\b{TRANS_LABEL}\s*[:\-]\s*([^\n]{{2,40}})", t)
+    tr = normalize_transmission(lab.group(1)) if lab else None
+    if tr not in ("automatic", "manual") and not lab:
+        # unlabelled fallback: bare "auto" is too ambiguous (dealer names, "auto-airco") to count as a gearbox
+        tr = normalize_transmission(re.sub(r"(?<![a-z])auto(?![a-z])", " ", t))
     p.transmission = tr if tr in ("automatic", "manual") else None
     if m := re.search(r"(\d{2,3})\s?kw\b", t):
         p.engine_power_kw = int(m.group(1))
@@ -79,7 +98,7 @@ def check_ad(text: str, stated_overrides: dict, vehicle: dict, documented_max_km
 
     for item, key in [("price", "price"), ("mileage_km", "mileage_km"), ("first_registration_date", "year"),
                       ("fuel_type", "fuel_type"), ("transmission", "transmission")]:
-        if stated.get(key) in (None, "") and not (item == "first_registration_date" and stated.get("first_registration_date")):
+        if stated.get(key) in (None, "") and not (item == "first_registration_date" and (stated.get("first_registration_date") or stated.get("first_registration_month"))):
             findings.append(Finding("ad_missing_info", "warning" if item in ("price", "mileage_km") else "info", {"item": item}))
 
     ad_km = parse_mileage(stated.get("mileage_km"))
@@ -116,6 +135,11 @@ def check_ad(text: str, stated_overrides: dict, vehicle: dict, documented_max_km
             checked.append("first registration")
             if parse_date(stated["first_registration_date"]) != vfr_d:
                 findings.append(_mismatch("first_registration_date", stated["first_registration_date"], str(vfr)))
+        elif stated.get("first_registration_month") and vfr_d:
+            checked.append("first registration")
+            if stated["first_registration_month"] != f"{vfr_d.year:04d}-{vfr_d.month:02d}":
+                y, mth = stated["first_registration_month"].split("-")
+                findings.append(_mismatch("first_registration_date", f"{mth}/{y}", str(vfr)))
         elif stated.get("year") and vfr_d and int(stated["year"]) not in (vfr_d.year, vehicle.get("manufacturing_year")):
             checked.append("year")
             findings.append(_mismatch("first_registration_date", str(stated["year"]), str(vfr)))
@@ -134,7 +158,9 @@ def check_ad(text: str, stated_overrides: dict, vehicle: dict, documented_max_km
         findings.append(Finding("ad_no_warranty_info", "info"))
     if not re.search(r"car[- ]?pass", t):
         findings.append(Finding("ad_no_carpass_mention", "info"))
-    if checked and not any(f.code in ("ad_mileage_below_documented", "ad_value_mismatch") for f in findings):
+    if detect_injection(text):  # SYN-08: adverts are untrusted input too; instructions in them are reported, never obeyed
+        findings.append(Finding("ad_contains_instructions", "warning"))
+    if checked and not any(f.code in ("ad_mileage_below_documented", "ad_value_mismatch", "ad_contains_instructions") for f in findings):
         findings.append(Finding("ad_consistent", "verified", {"items": ", ".join(checked)}))
     return findings, stated
 

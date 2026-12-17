@@ -1,0 +1,152 @@
+{
+  "dossier_id": "D07",
+  "scenario": [
+    "inconsistent_mileage"
+  ],
+  "language": "nl",
+  "reference_date": "2026-12-17",
+  "synthetic": true,
+  "watermark": "SYNTHETIC TEST DOCUMENT – NOT VALID FOR OFFICIAL USE",
+  "correct_vehicle": {
+    "brand": "Ford",
+    "model": "Focus",
+    "version": "1.0 EcoBoost Titanium",
+    "vin": "WF0B58HD5PH355836",
+    "registration_number": "1-RKL-229",
+    "first_registration_date": "2019-07-19",
+    "fuel_type": "petrol",
+    "transmission": "manual",
+    "engine_power_kw": 92,
+    "mileage_km_at_sale": 67300,
+    "sale_price_eur": 14100,
+    "carpass_records": [
+      [
+        "2021-05-06",
+        16330
+      ],
+      [
+        "2023-07-05",
+        35960
+      ],
+      [
+        "2025-04-22",
+        52290
+      ],
+      [
+        "2026-07-14",
+        63420
+      ]
+    ],
+    "inspection": {
+      "date": "2026-11-27",
+      "valid_until": "2027-11-27",
+      "mileage_km": 66800
+    }
+  },
+  "dealer": {
+    "legal_name": "Garage Fictief Gent BV",
+    "enterprise_number": "0269.764.173",
+    "address": "Testlaan 101",
+    "postal_code": "9000",
+    "city": "Gent"
+  },
+  "files": {
+    "car_pass": "car_pass.pdf",
+    "registration": "registration.pdf",
+    "inspection": "inspection.pdf",
+    "advertisement": "advertisement.pdf",
+    "sales_contract": "sales_contract.pdf"
+  },
+  "upload_order": [
+    "car_pass.pdf",
+    "registration.pdf",
+    "inspection.pdf",
+    "sales_contract.pdf"
+  ],
+  "advertisement_file": "advertisement.pdf",
+  "printed_values": {
+    "car_pass": {
+      "vin": "WF0B58HD5PH355836",
+      "first_registration_date": "2019-07-19",
+      "mileage_records": [
+        [
+          "2021-05-06",
+          16330
+        ],
+        [
+          "2023-07-05",
+          35960
+        ],
+        [
+          "2025-04-22",
+          27810
+        ],
+        [
+          "2026-07-14",
+          63420
+        ]
+      ],
+      "document_date": "2026-11-29"
+    },
+    "registration": {
+      "vin": "WF0B58HD5PH355836",
+      "registration_number": "1-RKL-229",
+      "first_registration_date": "2019-07-19",
+      "fuel_type": "petrol",
+      "engine_power_kw": 92
+    },
+    "inspection": {
+      "vin": "WF0B58HD5PH355836",
+      "registration_number": "1-RKL-229",
+      "inspection_date": "2026-11-27",
+      "inspection_valid_until": "2027-11-27",
+      "mileage_km": 66800,
+      "fuel_type": "petrol",
+      "first_registration_date": "2019-07-19"
+    },
+    "sales_contract": {
+      "vin": "WF0B58HD5PH355836",
+      "registration_number": "1-RKL-229",
+      "first_registration_date": "2019-07-19",
+      "mileage_km": 67300,
+      "fuel_type": "petrol",
+      "document_date": "2026-12-15"
+    },
+    "advertisement": {
+      "price": 14100,
+      "mileage_km": 67300,
+      "fuel_type": "petrol",
+      "first_registration": "07/2019"
+    }
+  },
+  "errors": [
+    {
+      "id": "E1",
+      "type": "inconsistent_mileage",
+      "document": "car_pass",
+      "field": "mileage_record",
+      "value_in_document": "22/04/2025: 27.810 km",
+      "correct_value": "22/04/2025: 52.290 km",
+      "expected_finding": {
+        "codes": [
+          "mileage_decrease"
+        ]
+      },
+      "expected_severity": "critical",
+      "expected_status": "possible",
+      "description": "A Car-Pass reading is lower than the previous reading (possible odometer rollback or correction; not proof of fraud)."
+    }
+  ],
+  "expected_compliance": {
+    "BE-CARPASS-PRESENT": "met",
+    "BE-INSPECTION-SALE": "met",
+    "BE-VEHICLE-MAIN-CHARACTERISTICS": "met",
+    "BE-PRICE-TOTAL": "met",
+    "BE-BUSINESS-IDENTIFICATION": "met",
+    "BE-ADVERT-NOT-MISLEADING": "met",
+    "BE-ADVERT-PRICE": "met",
+    "BE-CARPASS-RECENT": "met",
+    "BE-CARPASS-MILEAGE": "met"
+  },
+  "notes": "Vehicle record is entered by the dealer from the car itself (true values). Severity/status are the reviewer's expectation, written before running the application."
+}

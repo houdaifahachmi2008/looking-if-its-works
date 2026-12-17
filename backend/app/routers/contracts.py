@@ -8,7 +8,7 @@ from sqlalchemy import func, or_, select
 from ..deps import OrgContext, require_feature
 from ..models import ComplianceRule, Contract, ContractTemplate, Vehicle
 from ..serializers import iso
-from ..services.compliance_engine import ComplianceContext, evaluate_rules
+from ..services.compliance_engine import ComplianceContext, evaluate_rules, unidentified_doc_ids
 from ..services.events import audit, usage
 from ..services.normalize import format_be_plate
 from ..services.pdf import contract_pdf, render_contract_text
@@ -46,10 +46,11 @@ def contract_out(c: Contract, tpl: ContractTemplate | None, issues: list | None 
 
 def _issues(ctx: OrgContext, c: Contract, lang: str) -> list:
     v = ctx.db.get(Vehicle, c.vehicle_id)
-    _, _, fields, doc_types = load_vehicle_inputs(ctx.db, v)
+    docs, _, fields, doc_types = load_vehicle_inputs(ctx.db, v)
     rules = ctx.db.scalars(select(ComplianceRule).where(ComplianceRule.is_current.is_(True))).all()
     out = []
-    for rule, f in evaluate_rules(rules, ComplianceContext(vehicle_dict(v), org_dict(ctx.org), doc_types, fields, contract=c.data), {"contract"}):
+    for rule, f in evaluate_rules(rules, ComplianceContext(vehicle_dict(v), org_dict(ctx.org), doc_types, fields, contract=c.data,
+                                                       unidentified_doc_ids=unidentified_doc_ids(docs)), {"contract"}):
         out.append({"severity": f.severity, **render_finding(f.code, f.params, lang), "rule_code": rule.code,
                     "legal_source": rule.legal_source, "legal_review_status": rule.legal_review_status})
     return out

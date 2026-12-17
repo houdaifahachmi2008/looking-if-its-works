@@ -1,0 +1,169 @@
+{
+  "dossier_id": "D08",
+  "scenario": [
+    "inconsistent_mileage",
+    "multiple_errors"
+  ],
+  "language": "fr",
+  "reference_date": "2026-12-17",
+  "synthetic": true,
+  "watermark": "SYNTHETIC TEST DOCUMENT – NOT VALID FOR OFFICIAL USE",
+  "correct_vehicle": {
+    "brand": "Kia",
+    "model": "Ceed",
+    "version": "1.6 CRDi Pulse",
+    "vin": "U5Y77Y1T8LR413045",
+    "registration_number": "2-ZYD-606",
+    "first_registration_date": "2018-04-03",
+    "fuel_type": "diesel",
+    "transmission": "manual",
+    "engine_power_kw": 85,
+    "mileage_km_at_sale": 98700,
+    "sale_price_eur": 12300,
+    "carpass_records": [
+      [
+        "2020-05-17",
+        24050
+      ],
+      [
+        "2022-12-04",
+        52950
+      ],
+      [
+        "2025-01-18",
+        77040
+      ],
+      [
+        "2026-06-29",
+        93390
+      ]
+    ],
+    "inspection": {
+      "date": "2026-11-29",
+      "valid_until": "2027-11-29",
+      "mileage_km": 98140
+    }
+  },
+  "dealer": {
+    "legal_name": "Auto Imaginaire SRL",
+    "enterprise_number": "0476.636.151",
+    "address": "Rue Inventée 7",
+    "postal_code": "5000",
+    "city": "Namur"
+  },
+  "files": {
+    "car_pass": "car_pass.pdf",
+    "registration": "registration.pdf",
+    "inspection": "inspection.pdf",
+    "advertisement": "advertisement.pdf",
+    "sales_contract": "sales_contract.pdf"
+  },
+  "upload_order": [
+    "car_pass.pdf",
+    "registration.pdf",
+    "inspection.pdf",
+    "sales_contract.pdf"
+  ],
+  "advertisement_file": "advertisement.pdf",
+  "printed_values": {
+    "car_pass": {
+      "vin": "U5Y77Y1T8LR413045",
+      "first_registration_date": "2018-04-03",
+      "mileage_records": [
+        [
+          "2020-05-17",
+          24050
+        ],
+        [
+          "2022-12-04",
+          52950
+        ],
+        [
+          "2025-01-18",
+          77040
+        ],
+        [
+          "2026-06-29",
+          93390
+        ]
+      ],
+      "document_date": "2026-11-23"
+    },
+    "registration": {
+      "vin": "U5Y77Y1T8LR413045",
+      "registration_number": "2-ZYD-606",
+      "first_registration_date": "2018-04-03",
+      "fuel_type": "diesel",
+      "engine_power_kw": 85
+    },
+    "inspection": {
+      "vin": "U5Y77Y1T8LR413045",
+      "registration_number": "2-ZYD-606",
+      "inspection_date": "2026-11-29",
+      "inspection_valid_until": "2027-11-29",
+      "mileage_km": 98140,
+      "fuel_type": "diesel",
+      "first_registration_date": "2018-04-03"
+    },
+    "sales_contract": {
+      "vin": "U5Y77Y1T8LR413045",
+      "registration_number": "2-ZYD-606",
+      "first_registration_date": "2018-04-03",
+      "mileage_km": 96640,
+      "fuel_type": "diesel",
+      "document_date": "2026-12-15"
+    },
+    "advertisement": {
+      "price": 12300,
+      "mileage_km": 77140,
+      "fuel_type": "diesel",
+      "first_registration": "04/2018"
+    }
+  },
+  "errors": [
+    {
+      "id": "E1",
+      "type": "inconsistent_mileage",
+      "document": "advertisement",
+      "field": "mileage_km",
+      "value_in_document": "77.140 km",
+      "correct_value": "98.700 km",
+      "expected_finding": {
+        "codes": [
+          "ad_mileage_below_documented"
+        ]
+      },
+      "expected_severity": "critical",
+      "expected_status": "confirmed",
+      "description": "The advertisement states a mileage far below the documented readings (misleading advertisement)."
+    },
+    {
+      "id": "E2",
+      "type": "inconsistent_mileage",
+      "document": "sales_contract",
+      "field": "mileage_km",
+      "value_in_document": "96.640 km",
+      "correct_value": "98.700 km",
+      "expected_finding": {
+        "codes": [
+          "mileage_decrease"
+        ]
+      },
+      "expected_severity": "critical",
+      "expected_status": "possible",
+      "description": "The sales contract (dated after the inspection) states a lower mileage than the inspection certificate."
+    }
+  ],
+  "expected_compliance": {
+    "BE-CARPASS-PRESENT": "met",
+    "BE-INSPECTION-SALE": "met",
+    "BE-VEHICLE-MAIN-CHARACTERISTICS": "met",
+    "BE-PRICE-TOTAL": "met",
+    "BE-BUSINESS-IDENTIFICATION": "met",
+    "BE-ADVERT-NOT-MISLEADING": "not_met",
+    "BE-ADVERT-PRICE": "met",
+    "BE-CARPASS-RECENT": "met",
+    "BE-CARPASS-MILEAGE": "met"
+  },
+  "notes": "Vehicle record is entered by the dealer from the car itself (true values). Severity/status are the reviewer's expectation, written before running the application."
+}

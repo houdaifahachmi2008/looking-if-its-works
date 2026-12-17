@@ -1,0 +1,171 @@
+{
+  "dossier_id": "D15",
+  "scenario": [
+    "incorrect_registration_date",
+    "multiple_errors"
+  ],
+  "language": "nl",
+  "reference_date": "2026-12-17",
+  "synthetic": true,
+  "watermark": "SYNTHETIC TEST DOCUMENT – NOT VALID FOR OFFICIAL USE",
+  "correct_vehicle": {
+    "brand": "Seat",
+    "model": "Leon",
+    "version": "1.5 TSI FR",
+    "vin": "VSS85C3M3LA421907",
+    "registration_number": "2-HED-647",
+    "first_registration_date": "2019-07-14",
+    "fuel_type": "petrol",
+    "transmission": "manual",
+    "engine_power_kw": 110,
+    "mileage_km_at_sale": 71400,
+    "sale_price_eur": 16450,
+    "carpass_records": [
+      [
+        "2021-05-03",
+        17340
+      ],
+      [
+        "2023-07-02",
+        38130
+      ],
+      [
+        "2025-04-21",
+        55480
+      ],
+      [
+        "2026-07-13",
+        67270
+      ]
+    ],
+    "inspection": {
+      "date": "2026-11-27",
+      "valid_until": "2027-11-27",
+      "mileage_km": 70870
+    }
+  },
+  "dealer": {
+    "legal_name": "Occasies Verzonnen NV",
+    "enterprise_number": "0974.413.907",
+    "address": "Proefweg 55",
+    "postal_code": "3500",
+    "city": "Hasselt"
+  },
+  "files": {
+    "car_pass": "car_pass.pdf",
+    "registration": "registration.pdf",
+    "inspection": "inspection.pdf",
+    "advertisement": "advertisement.pdf",
+    "sales_contract": "sales_contract.pdf"
+  },
+  "upload_order": [
+    "car_pass.pdf",
+    "registration.pdf",
+    "inspection.pdf",
+    "sales_contract.pdf"
+  ],
+  "advertisement_file": "advertisement.pdf",
+  "printed_values": {
+    "car_pass": {
+      "vin": "VSS85C3M3LA421907",
+      "first_registration_date": "2019-07-14",
+      "mileage_records": [
+        [
+          "2021-05-03",
+          17340
+        ],
+        [
+          "2023-07-02",
+          38130
+        ],
+        [
+          "2025-04-21",
+          55480
+        ],
+        [
+          "2026-07-13",
+          67270
+        ]
+      ],
+      "document_date": "2026-11-24"
+    },
+    "registration": {
+      "vin": "VSS85C3M3LA421907",
+      "registration_number": "2-HED-647",
+      "first_registration_date": "2019-07-14",
+      "fuel_type": "petrol",
+      "engine_power_kw": 110
+    },
+    "inspection": {
+      "vin": "VSS85C3M3LA421907",
+      "registration_number": "2-HED-647",
+      "inspection_date": "2026-11-27",
+      "inspection_valid_until": "2027-11-27",
+      "mileage_km": 70870,
+      "fuel_type": "petrol",
+      "first_registration_date": "2019-07-14"
+    },
+    "sales_contract": {
+      "vin": "VSS85C3M3LA421907",
+      "registration_number": "2-HED-647",
+      "first_registration_date": "2020-07-14",
+      "mileage_km": 71400,
+      "fuel_type": "petrol",
+      "document_date": "2026-12-15"
+    },
+    "advertisement": {
+      "price": 16450,
+      "mileage_km": 71400,
+      "fuel_type": "petrol",
+      "first_registration": "2020"
+    }
+  },
+  "errors": [
+    {
+      "id": "E1",
+      "type": "incorrect_registration_date",
+      "document": "sales_contract",
+      "field": "first_registration_date",
+      "value_in_document": "14/07/2020",
+      "correct_value": "14/07/2019",
+      "expected_finding": {
+        "codes": [
+          "field_conflict"
+        ],
+        "on_field": "first_registration_date"
+      },
+      "expected_severity": "critical",
+      "expected_status": "confirmed",
+      "description": "The contract's first-registration date differs from the registration certificate and the Car-Pass."
+    },
+    {
+      "id": "E2",
+      "type": "incorrect_registration_date",
+      "document": "advertisement",
+      "field": "first_registration_date",
+      "value_in_document": "2020",
+      "correct_value": "2019",
+      "expected_finding": {
+        "codes": [
+          "ad_value_mismatch"
+        ],
+        "on_field": "first_registration_date"
+      },
+      "expected_severity": "warning",
+      "expected_status": "confirmed",
+      "description": "The advertisement states the wrong year."
+    }
+  ],
+  "expected_compliance": {
+    "BE-CARPASS-PRESENT": "met",
+    "BE-INSPECTION-SALE": "met",
+    "BE-VEHICLE-MAIN-CHARACTERISTICS": "met",
+    "BE-PRICE-TOTAL": "met",
+    "BE-BUSINESS-IDENTIFICATION": "met",
+    "BE-ADVERT-NOT-MISLEADING": "not_met",
+    "BE-ADVERT-PRICE": "met",
+    "BE-CARPASS-RECENT": "met",
+    "BE-CARPASS-MILEAGE": "met"
+  },
+  "notes": "Vehicle record is entered by the dealer from the car itself (true values). Severity/status are the reviewer's expectation, written before running the application."
+}

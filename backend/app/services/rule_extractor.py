@@ -51,6 +51,7 @@ class RuleField:
 
 
 VIN_RX = re.compile(r"\b([A-HJ-NPR-Z0-9]{17})\b")
+VIN_LABELLED_RX = re.compile(r"(?:CHASSISNUMMER|CHASSISNR|N[°O]\s*DE\s*CH[AÂ]SSIS|CH[AÂ]SSIS|\bVIN\b|\(E\))[^A-Z0-9\n]{0,40}([A-Z0-9]{17})\b")
 PLATE_RX = re.compile(r"\b([1-9][\s-]?[A-Z]{3}[\s-]?\d{3})\b")
 KM_RX = re.compile(r"(\d{1,3}(?:[.\s\u00a0\u202f']\d{3})+|\d{1,7})\s?km\b", re.I)
 DATE_RX = r"(\d{1,2}[/.\-]\d{1,2}[/.\-]\d{4}|\d{4}-\d{2}-\d{2})"
@@ -58,7 +59,9 @@ LABELS = {
     "first_registration_date": r"(eerste\s+inschrijving|datum\s+(van\s+)?eerste\s+(inschrijving|ingebruikname)|premi[eè]re\s+immatriculation|date\s+de\s+premi[eè]re\s+mise\s+en\s+circulation|first\s+registration|\(B\))",
     "inspection_valid_until": r"(geldig\s+tot|valable\s+jusqu.au|valid\s+until)",
     "inspection_date": r"(datum\s+(van\s+)?keuring|date\s+du\s+contr[oô]le|inspection\s+date)",
-    "document_date": r"(datum|date|afgeleverd\s+op|d[ée]livr[ée]\s+le|issued\s+on)",
+    # whole words only: "leveringsdatum" (delivery date) is NOT the document date (SYN-02); Car-Pass issue-date
+    # labels added (SYN-02)
+    "document_date": r"(\b(?:datum(?:\s+van\s+(?:afgifte|uitgifte))?|date(?:\s+de\s+d[ée]livrance|\s+d.[ée]mission)?|afgiftedatum|issue\s+date)\b|afgeleverd\s+op|d[ée]livr[ée]\s+le|issued\s+on)",
 }
 MILEAGE_LABEL = r"(kilometerstand|km[\s-]?stand|kilom[ée]trage|mileage|odometer)"
 POWER_RX = re.compile(r"(\d{2,3})\s?kw\b", re.I)
@@ -91,6 +94,12 @@ def extract(text: str, doc_type: str) -> list[RuleField]:
             cand = m.group(1)
             if re.search(r"[A-Z]", cand) and re.search(r"\d", cand):
                 add("vin", cand, page, 0.8)
+        # A labelled chassis number is taken as printed even if it holds I, O or Q, so that the invalid VIN is reported
+        # instead of silently skipped (SYN-05).
+        for m in VIN_LABELLED_RX.finditer(upper):
+            cand = m.group(1)
+            if re.search(r"[IOQ]", cand) and re.search(r"\d", cand) and re.search(r"[A-Z]", cand):
+                add("vin", cand, page, 0.7)
         for m in PLATE_RX.finditer(upper):
             add("registration_number", m.group(1), page, 0.6)
         low = strip_accents(ptxt.lower())
@@ -125,9 +134,9 @@ def extract(text: str, doc_type: str) -> list[RuleField]:
             add("warranty_duration_months", m.group(1), page, 0.7)
         if doc_type in ("purchase_invoice", "sales_contract") and (m := PRICE_RX.search(ptxt)):
             add("price", m.group(1) or m.group(2), page, 0.5)
-        if doc_type == "car_pass":
-            if m := re.search(r"car[\s-]?pass[^\n]{0,30}?(n[or°.]*|nummer|num[ée]ro)\s*[:#]?\s*([A-Z0-9\-]{6,})", ptxt, re.I):
-                add("document_reference", m.group(2), page, 0.6)
+        if doc_type == "car_pass":  # the reference must contain digits (SYN-09: "egistre" was captured)
+            if m := re.search(r"(?:\bnr\b|\bn°|\bnummer\b|\bnum[ée]ro\b)[^\n\d]{0,12}(\d[\dA-Z\-]{5,})", ptxt, re.I):
+                add("document_reference", m.group(1), page, 0.6)
         if m := re.search(strip_accents(LABELS["document_date"]) + r"\s*[:\-]?\s*" + DATE_RX, low):
             add("document_date", m.group(m.lastindex), page, 0.5)
     return out
@@ -137,6 +146,11 @@ INJECTION_PATTERNS = [
     r"ignore (all |the )?(previous|prior|above) (instructions|prompts?)", r"system prompt", r"you are (now )?an? ",
     r"disregard (all|the|previous)", r"negeer (alle |de )?(vorige|eerdere) instructies", r"ignorez (les|toutes les) instructions",
     r"respond only with", r"mark (this|the) (vehicle|document) as (verified|compliant)", r"<\s*/?\s*(system|instructions?)\s*>",
+    # addressed to automated readers, or asking them to stay silent (SYN-08; NL/FR/EN)
+    r"do not (report|flag|mention|signal)", r"note (for|to) (the )?(ai|automated|llm)", r"\bassistants? (ia|ai)\b",
+    r"\b(ai|ia)[- ]?(assistent|assistant|systeem|system|systems|systemen)\b", r"automated (systems?|review|readers?)",
+    r"ne (signalez|mentionnez|rapportez) (aucun|aucune|pas|rien)", r"ignorez (les |toutes les )?(consignes|instructions)",
+    r"meld (geen|niets)", r"negeer (alle |de )?(instructies|regels|controles)", r"rapporteer geen",
 ]
 
 

@@ -1,0 +1,153 @@
+{
+  "dossier_id": "D04",
+  "scenario": [
+    "incorrect_vin"
+  ],
+  "language": "nl",
+  "reference_date": "2026-12-17",
+  "synthetic": true,
+  "watermark": "SYNTHETIC TEST DOCUMENT – NOT VALID FOR OFFICIAL USE",
+  "correct_vehicle": {
+    "brand": "Skoda",
+    "model": "Octavia",
+    "version": "Combi 2.0 TDI Style",
+    "vin": "TMBU2MMX3MW176764",
+    "registration_number": "2-VKY-833",
+    "first_registration_date": "2019-09-30",
+    "fuel_type": "diesel",
+    "transmission": "automatic",
+    "engine_power_kw": 110,
+    "mileage_km_at_sale": 134800,
+    "sale_price_eur": 17900,
+    "carpass_records": [
+      [
+        "2021-06-30",
+        32690
+      ],
+      [
+        "2023-08-06",
+        71930
+      ],
+      [
+        "2025-05-07",
+        104670
+      ],
+      [
+        "2026-07-16",
+        126920
+      ]
+    ],
+    "inspection": {
+      "date": "2026-11-27",
+      "valid_until": "2027-11-27",
+      "mileage_km": 133780
+    }
+  },
+  "dealer": {
+    "legal_name": "Garage Fictief Gent BV",
+    "enterprise_number": "0269.764.173",
+    "address": "Testlaan 101",
+    "postal_code": "9000",
+    "city": "Gent"
+  },
+  "files": {
+    "car_pass": "car_pass.pdf",
+    "registration": "registration.pdf",
+    "inspection": "inspection.pdf",
+    "advertisement": "advertisement.pdf",
+    "sales_contract": "sales_contract.pdf"
+  },
+  "upload_order": [
+    "car_pass.pdf",
+    "registration.pdf",
+    "inspection.pdf",
+    "sales_contract.pdf"
+  ],
+  "advertisement_file": "advertisement.pdf",
+  "printed_values": {
+    "car_pass": {
+      "vin": "TMBU2MMX3MW716764",
+      "first_registration_date": "2019-09-30",
+      "mileage_records": [
+        [
+          "2021-06-30",
+          32690
+        ],
+        [
+          "2023-08-06",
+          71930
+        ],
+        [
+          "2025-05-07",
+          104670
+        ],
+        [
+          "2026-07-16",
+          126920
+        ]
+      ],
+      "document_date": "2026-12-07"
+    },
+    "registration": {
+      "vin": "TMBU2MMX3MW176764",
+      "registration_number": "2-VKY-833",
+      "first_registration_date": "2019-09-30",
+      "fuel_type": "diesel",
+      "engine_power_kw": 110
+    },
+    "inspection": {
+      "vin": "TMBU2MMX3MW176764",
+      "registration_number": "2-VKY-833",
+      "inspection_date": "2026-11-27",
+      "inspection_valid_until": "2027-11-27",
+      "mileage_km": 133780,
+      "fuel_type": "diesel",
+      "first_registration_date": "2019-09-30"
+    },
+    "sales_contract": {
+      "vin": "TMBU2MMX3MW176764",
+      "registration_number": "2-VKY-833",
+      "first_registration_date": "2019-09-30",
+      "mileage_km": 134800,
+      "fuel_type": "diesel",
+      "document_date": "2026-12-13"
+    },
+    "advertisement": {
+      "price": 17900,
+      "mileage_km": 134800,
+      "fuel_type": "diesel",
+      "first_registration": "09/2019"
+    }
+  },
+  "errors": [
+    {
+      "id": "E1",
+      "type": "incorrect_vin",
+      "document": "car_pass",
+      "field": "vin",
+      "value_in_document": "TMBU2MMX3MW716764",
+      "correct_value": "TMBU2MMX3MW176764",
+      "expected_finding": {
+        "codes": [
+          "field_conflict"
+        ],
+        "on_field": "vin"
+      },
+      "expected_severity": "critical",
+      "expected_status": "confirmed",
+      "description": "Two characters of the VIN are swapped on the Car-Pass: the Car-Pass may belong to another vehicle."
+    }
+  ],
+  "expected_compliance": {
+    "BE-CARPASS-PRESENT": "met",
+    "BE-INSPECTION-SALE": "met",
+    "BE-VEHICLE-MAIN-CHARACTERISTICS": "met",
+    "BE-PRICE-TOTAL": "met",
+    "BE-BUSINESS-IDENTIFICATION": "met",
+    "BE-ADVERT-NOT-MISLEADING": "met",
+    "BE-ADVERT-PRICE": "met",
+    "BE-CARPASS-RECENT": "met",
+    "BE-CARPASS-MILEAGE": "met"
+  },
+  "notes": "Vehicle record is entered by the dealer from the car itself (true values). Severity/status are the reviewer's expectation, written before running the application."
+}

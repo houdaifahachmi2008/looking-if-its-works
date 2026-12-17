@@ -1,0 +1,135 @@
+{
+  "dossier_id": "D02",
+  "scenario": [
+    "correct"
+  ],
+  "language": "fr",
+  "reference_date": "2026-12-17",
+  "synthetic": true,
+  "watermark": "SYNTHETIC TEST DOCUMENT – NOT VALID FOR OFFICIAL USE",
+  "correct_vehicle": {
+    "brand": "Renault",
+    "model": "Clio",
+    "version": "TCe 90 Intens",
+    "vin": "VF15SFW26K8198596",
+    "registration_number": "1-PNS-537",
+    "first_registration_date": "2020-06-04",
+    "fuel_type": "petrol",
+    "transmission": "manual",
+    "engine_power_kw": 67,
+    "mileage_km_at_sale": 48200,
+    "sale_price_eur": 13490,
+    "carpass_records": [
+      [
+        "2022-01-02",
+        11650
+      ],
+      [
+        "2023-11-26",
+        25640
+      ],
+      [
+        "2025-06-26",
+        37320
+      ],
+      [
+        "2026-07-23",
+        45230
+      ]
+    ],
+    "inspection": {
+      "date": "2026-12-02",
+      "valid_until": "2027-12-02",
+      "mileage_km": 47900
+    }
+  },
+  "dealer": {
+    "legal_name": "Auto Imaginaire SRL",
+    "enterprise_number": "0476.636.151",
+    "address": "Rue Inventée 7",
+    "postal_code": "5000",
+    "city": "Namur"
+  },
+  "files": {
+    "car_pass": "car_pass.pdf",
+    "registration": "registration.pdf",
+    "inspection": "inspection.pdf",
+    "advertisement": "advertisement.pdf",
+    "sales_contract": "sales_contract.pdf"
+  },
+  "upload_order": [
+    "car_pass.pdf",
+    "registration.pdf",
+    "inspection.pdf",
+    "sales_contract.pdf"
+  ],
+  "advertisement_file": "advertisement.pdf",
+  "printed_values": {
+    "car_pass": {
+      "vin": "VF15SFW26K8198596",
+      "first_registration_date": "2020-06-04",
+      "mileage_records": [
+        [
+          "2022-01-02",
+          11650
+        ],
+        [
+          "2023-11-26",
+          25640
+        ],
+        [
+          "2025-06-26",
+          37320
+        ],
+        [
+          "2026-07-23",
+          45230
+        ]
+      ],
+      "document_date": "2026-11-24"
+    },
+    "registration": {
+      "vin": "VF15SFW26K8198596",
+      "registration_number": "1-PNS-537",
+      "first_registration_date": "2020-06-04",
+      "fuel_type": "petrol",
+      "engine_power_kw": 67
+    },
+    "inspection": {
+      "vin": "VF15SFW26K8198596",
+      "registration_number": "1-PNS-537",
+      "inspection_date": "2026-12-02",
+      "inspection_valid_until": "2027-12-02",
+      "mileage_km": 47900,
+      "fuel_type": "petrol",
+      "first_registration_date": "2020-06-04"
+    },
+    "sales_contract": {
+      "vin": "VF15SFW26K8198596",
+      "registration_number": "1-PNS-537",
+      "first_registration_date": "2020-06-04",
+      "mileage_km": 48200,
+      "fuel_type": "petrol",
+      "document_date": "2026-12-16"
+    },
+    "advertisement": {
+      "price": 13490,
+      "mileage_km": 48200,
+      "fuel_type": "petrol",
+      "first_registration": "06/2020"
+    }
+  },
+  "errors": [],
+  "expected_compliance": {
+    "BE-CARPASS-PRESENT": "met",
+    "BE-INSPECTION-SALE": "met",
+    "BE-VEHICLE-MAIN-CHARACTERISTICS": "met",
+    "BE-PRICE-TOTAL": "met",
+    "BE-BUSINESS-IDENTIFICATION": "met",
+    "BE-ADVERT-NOT-MISLEADING": "met",
+    "BE-ADVERT-PRICE": "met",
+    "BE-CARPASS-RECENT": "met",
+    "BE-CARPASS-MILEAGE": "met"
+  },
+  "notes": "Vehicle record is entered by the dealer from the car itself (true values). Severity/status are the reviewer's expectation, written before running the application."
+}

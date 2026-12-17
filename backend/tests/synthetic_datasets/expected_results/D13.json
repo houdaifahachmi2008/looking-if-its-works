@@ -1,0 +1,153 @@
+{
+  "dossier_id": "D13",
+  "scenario": [
+    "incorrect_fuel"
+  ],
+  "language": "nl",
+  "reference_date": "2026-12-17",
+  "synthetic": true,
+  "watermark": "SYNTHETIC TEST DOCUMENT – NOT VALID FOR OFFICIAL USE",
+  "correct_vehicle": {
+    "brand": "Audi",
+    "model": "A3",
+    "version": "Sportback 30 TDI",
+    "vin": "WAU287VH1R4801256",
+    "registration_number": "1-TMM-593",
+    "first_registration_date": "2019-11-07",
+    "fuel_type": "diesel",
+    "transmission": "manual",
+    "engine_power_kw": 85,
+    "mileage_km_at_sale": 88200,
+    "sale_price_eur": 20500,
+    "carpass_records": [
+      [
+        "2021-07-29",
+        21400
+      ],
+      [
+        "2023-08-24",
+        47070
+      ],
+      [
+        "2025-05-15",
+        68470
+      ],
+      [
+        "2026-07-17",
+        83000
+      ]
+    ],
+    "inspection": {
+      "date": "2026-12-01",
+      "valid_until": "2027-12-01",
+      "mileage_km": 87660
+    }
+  },
+  "dealer": {
+    "legal_name": "Garage Fictief Gent BV",
+    "enterprise_number": "0269.764.173",
+    "address": "Testlaan 101",
+    "postal_code": "9000",
+    "city": "Gent"
+  },
+  "files": {
+    "car_pass": "car_pass.pdf",
+    "registration": "registration.pdf",
+    "inspection": "inspection.pdf",
+    "advertisement": "advertisement.pdf",
+    "sales_contract": "sales_contract.pdf"
+  },
+  "upload_order": [
+    "car_pass.pdf",
+    "registration.pdf",
+    "inspection.pdf",
+    "sales_contract.pdf"
+  ],
+  "advertisement_file": "advertisement.pdf",
+  "printed_values": {
+    "car_pass": {
+      "vin": "WAU287VH1R4801256",
+      "first_registration_date": "2019-11-07",
+      "mileage_records": [
+        [
+          "2021-07-29",
+          21400
+        ],
+        [
+          "2023-08-24",
+          47070
+        ],
+        [
+          "2025-05-15",
+          68470
+        ],
+        [
+          "2026-07-17",
+          83000
+        ]
+      ],
+      "document_date": "2026-11-26"
+    },
+    "registration": {
+      "vin": "WAU287VH1R4801256",
+      "registration_number": "1-TMM-593",
+      "first_registration_date": "2019-11-07",
+      "fuel_type": "diesel",
+      "engine_power_kw": 85
+    },
+    "inspection": {
+      "vin": "WAU287VH1R4801256",
+      "registration_number": "1-TMM-593",
+      "inspection_date": "2026-12-01",
+      "inspection_valid_until": "2027-12-01",
+      "mileage_km": 87660,
+      "fuel_type": "diesel",
+      "first_registration_date": "2019-11-07"
+    },
+    "sales_contract": {
+      "vin": "WAU287VH1R4801256",
+      "registration_number": "1-TMM-593",
+      "first_registration_date": "2019-11-07",
+      "mileage_km": 88200,
+      "fuel_type": "diesel",
+      "document_date": "2026-12-14"
+    },
+    "advertisement": {
+      "price": 20500,
+      "mileage_km": 88200,
+      "fuel_type": "petrol",
+      "first_registration": "11/2019"
+    }
+  },
+  "errors": [
+    {
+      "id": "E1",
+      "type": "incorrect_fuel",
+      "document": "advertisement",
+      "field": "fuel_type",
+      "value_in_document": "petrol",
+      "correct_value": "diesel",
+      "expected_finding": {
+        "codes": [
+          "ad_value_mismatch"
+        ],
+        "on_field": "fuel_type"
+      },
+      "expected_severity": "warning",
+      "expected_status": "confirmed",
+      "description": "The advertisement says petrol (benzine); the vehicle is a diesel."
+    }
+  ],
+  "expected_compliance": {
+    "BE-CARPASS-PRESENT": "met",
+    "BE-INSPECTION-SALE": "met",
+    "BE-VEHICLE-MAIN-CHARACTERISTICS": "met",
+    "BE-PRICE-TOTAL": "met",
+    "BE-BUSINESS-IDENTIFICATION": "met",
+    "BE-ADVERT-NOT-MISLEADING": "not_met",
+    "BE-ADVERT-PRICE": "met",
+    "BE-CARPASS-RECENT": "met",
+    "BE-CARPASS-MILEAGE": "met"
+  },
+  "notes": "Vehicle record is entered by the dealer from the car itself (true values). Severity/status are the reviewer's expectation, written before running the application."
+}

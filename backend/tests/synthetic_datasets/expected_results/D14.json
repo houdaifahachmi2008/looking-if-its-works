@@ -1,0 +1,153 @@
+{
+  "dossier_id": "D14",
+  "scenario": [
+    "incorrect_registration_date"
+  ],
+  "language": "fr",
+  "reference_date": "2026-12-17",
+  "synthetic": true,
+  "watermark": "SYNTHETIC TEST DOCUMENT – NOT VALID FOR OFFICIAL USE",
+  "correct_vehicle": {
+    "brand": "Mercedes-Benz",
+    "model": "A 180",
+    "version": "d Business Solution",
+    "vin": "WDD2R3EB8MZ706229",
+    "registration_number": "1-XUT-102",
+    "first_registration_date": "2018-08-16",
+    "fuel_type": "diesel",
+    "transmission": "automatic",
+    "engine_power_kw": 85,
+    "mileage_km_at_sale": 104600,
+    "sale_price_eur": 18300,
+    "carpass_records": [
+      [
+        "2020-08-27",
+        25490
+      ],
+      [
+        "2023-02-03",
+        56060
+      ],
+      [
+        "2025-02-14",
+        81550
+      ],
+      [
+        "2026-07-03",
+        98860
+      ]
+    ],
+    "inspection": {
+      "date": "2026-11-28",
+      "valid_until": "2027-11-28",
+      "mileage_km": 103950
+    }
+  },
+  "dealer": {
+    "legal_name": "Auto Imaginaire SRL",
+    "enterprise_number": "0476.636.151",
+    "address": "Rue Inventée 7",
+    "postal_code": "5000",
+    "city": "Namur"
+  },
+  "files": {
+    "car_pass": "car_pass.pdf",
+    "registration": "registration.pdf",
+    "inspection": "inspection.pdf",
+    "advertisement": "advertisement.pdf",
+    "sales_contract": "sales_contract.pdf"
+  },
+  "upload_order": [
+    "car_pass.pdf",
+    "registration.pdf",
+    "inspection.pdf",
+    "sales_contract.pdf"
+  ],
+  "advertisement_file": "advertisement.pdf",
+  "printed_values": {
+    "car_pass": {
+      "vin": "WDD2R3EB8MZ706229",
+      "first_registration_date": "2018-08-16",
+      "mileage_records": [
+        [
+          "2020-08-27",
+          25490
+        ],
+        [
+          "2023-02-03",
+          56060
+        ],
+        [
+          "2025-02-14",
+          81550
+        ],
+        [
+          "2026-07-03",
+          98860
+        ]
+      ],
+      "document_date": "2026-11-24"
+    },
+    "registration": {
+      "vin": "WDD2R3EB8MZ706229",
+      "registration_number": "1-XUT-102",
+      "first_registration_date": "2018-08-16",
+      "fuel_type": "diesel",
+      "engine_power_kw": 85
+    },
+    "inspection": {
+      "vin": "WDD2R3EB8MZ706229",
+      "registration_number": "1-XUT-102",
+      "inspection_date": "2026-11-28",
+      "inspection_valid_until": "2027-11-28",
+      "mileage_km": 103950,
+      "fuel_type": "diesel",
+      "first_registration_date": "2018-08-16"
+    },
+    "sales_contract": {
+      "vin": "WDD2R3EB8MZ706229",
+      "registration_number": "1-XUT-102",
+      "first_registration_date": "2018-08-16",
+      "mileage_km": 104600,
+      "fuel_type": "diesel",
+      "document_date": "2026-12-16"
+    },
+    "advertisement": {
+      "price": 18300,
+      "mileage_km": 104600,
+      "fuel_type": "diesel",
+      "first_registration": "08/2017"
+    }
+  },
+  "errors": [
+    {
+      "id": "E1",
+      "type": "incorrect_registration_date",
+      "document": "advertisement",
+      "field": "first_registration_date",
+      "value_in_document": "08/2017",
+      "correct_value": "08/2018",
+      "expected_finding": {
+        "codes": [
+          "ad_value_mismatch"
+        ],
+        "on_field": "first_registration_date"
+      },
+      "expected_severity": "warning",
+      "expected_status": "confirmed",
+      "description": "The advertisement gives a first registration one year earlier than the registration certificate."
+    }
+  ],
+  "expected_compliance": {
+    "BE-CARPASS-PRESENT": "met",
+    "BE-INSPECTION-SALE": "met",
+    "BE-VEHICLE-MAIN-CHARACTERISTICS": "met",
+    "BE-PRICE-TOTAL": "met",
+    "BE-BUSINESS-IDENTIFICATION": "met",
+    "BE-ADVERT-NOT-MISLEADING": "not_met",
+    "BE-ADVERT-PRICE": "met",
+    "BE-CARPASS-RECENT": "met",
+    "BE-CARPASS-MILEAGE": "met"
+  },
+  "notes": "Vehicle record is entered by the dealer from the car itself (true values). Severity/status are the reviewer's expectation, written before running the application."
+}

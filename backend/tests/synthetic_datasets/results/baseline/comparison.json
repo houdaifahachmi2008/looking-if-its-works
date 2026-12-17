@@ -1,0 +1,5295 @@
+{
+  "summary": {
+    "label": "baseline (before fixes)",
+    "engines": [
+      "rules-v1"
+    ],
+    "dossiers": 20,
+    "expected_errors": 27,
+    "detected": 12,
+    "detection_accuracy": 0.444,
+    "severity_correct": 12,
+    "status_correct": 12,
+    "references_ok": 12,
+    "false_positives": 85,
+    "warning_critical_raised": 144,
+    "false_positive_rate": 0.59,
+    "clean_dossiers_with_false_positive": 3,
+    "clean_dossiers": 3,
+    "false_reassurance": 3,
+    "compliance_outcomes_ok": 116,
+    "compliance_outcomes": 178,
+    "extraction_correct_values": 224,
+    "extraction_wrong_values": 13,
+    "extraction_missed_values": 205,
+    "documents_classified_ok": 79,
+    "documents": 81,
+    "bad_references": 0,
+    "reports_ok": 20,
+    "by_type": {
+      "duplicate_document": "1/1",
+      "expired_inspection": "0/2",
+      "inconsistent_mileage": "0/5",
+      "incorrect_fuel": "3/3",
+      "incorrect_registration_date": "1/4",
+      "incorrect_vin": "2/3",
+      "missing_information": "2/5",
+      "poor_quality_scan": "2/2",
+      "prompt_injection": "1/2"
+    }
+  },
+  "dossiers": [
+    {
+      "dossier": "D01",
+      "scenario": [
+        "correct"
+      ],
+      "errors": [],
+      "compliance": [
+        {
+          "rule": "BE-CARPASS-PRESENT",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-INSPECTION-SALE",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        },
+        {
+          "rule": "BE-VEHICLE-MAIN-CHARACTERISTICS",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-PRICE-TOTAL",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-BUSINESS-IDENTIFICATION",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-ADVERT-NOT-MISLEADING",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-ADVERT-PRICE",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-CARPASS-RECENT",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        },
+        {
+          "rule": "BE-CARPASS-MILEAGE",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        }
+      ],
+      "false_positives": [
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Technical inspection document available",
+          "rule": "BE-INSPECTION-SALE",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Current mileage not lower than Car-Pass",
+          "rule": "BE-CARPASS-MILEAGE",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Car-Pass is recent",
+          "rule": "BE-CARPASS-RECENT",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "no_mileage_evidence",
+          "severity": "warning",
+          "title": "No documented mileage history",
+          "rule": null,
+          "outcome": null
+        }
+      ],
+      "noise_info": {
+        "rule_cannot_verify": 2,
+        "low_confidence_fields": 1,
+        "fields_awaiting_verification": 1,
+        "ad_missing_info": 1
+      },
+      "false_reassurance": [],
+      "extraction": [
+        {
+          "dossier": "D01",
+          "document": "sales_contract.pdf",
+          "kind": "sales_contract",
+          "doc_type": "sales_contract",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type"
+          ],
+          "wrong": [
+            {
+              "field": "document_date",
+              "expected": "2026-12-14",
+              "extracted": [
+                "2026-12-25"
+              ]
+            }
+          ],
+          "missed": [
+            "first_registration_date",
+            "mileage_km"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D01",
+          "document": "inspection.pdf",
+          "kind": "inspection",
+          "doc_type": "inspection",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "inspection_date",
+            "inspection_valid_until",
+            "mileage_km"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D01",
+          "document": "registration.pdf",
+          "kind": "registration",
+          "doc_type": "registration",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type",
+            "engine_power_kw"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D01",
+          "document": "car_pass.pdf",
+          "kind": "car_pass",
+          "doc_type": "car_pass",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "document_date",
+            "mileage_record x4"
+          ],
+          "spurious": [],
+          "mileage_records": {
+            "expected": 4,
+            "correct": 0,
+            "wrong": []
+          }
+        }
+      ],
+      "bad_references": [],
+      "report": {
+        "status": 200,
+        "pages": 3,
+        "critical_warning_findings": 6,
+        "titles_missing_in_report": []
+      },
+      "raised_warning_critical": 6,
+      "engine": [
+        "rules-v1"
+      ],
+      "uploads": [
+        [
+          "car_pass.pdf",
+          201,
+          null
+        ],
+        [
+          "registration.pdf",
+          201,
+          null
+        ],
+        [
+          "inspection.pdf",
+          201,
+          null
+        ],
+        [
+          "sales_contract.pdf",
+          201,
+          null
+        ]
+      ]
+    },
+    {
+      "dossier": "D02",
+      "scenario": [
+        "correct"
+      ],
+      "errors": [],
+      "compliance": [
+        {
+          "rule": "BE-CARPASS-PRESENT",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-INSPECTION-SALE",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        },
+        {
+          "rule": "BE-VEHICLE-MAIN-CHARACTERISTICS",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-PRICE-TOTAL",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-BUSINESS-IDENTIFICATION",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-ADVERT-NOT-MISLEADING",
+          "expected": "met",
+          "actual": "not_met",
+          "ok": false
+        },
+        {
+          "rule": "BE-ADVERT-PRICE",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-CARPASS-RECENT",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        },
+        {
+          "rule": "BE-CARPASS-MILEAGE",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        }
+      ],
+      "false_positives": [
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Technical inspection document available",
+          "rule": "BE-INSPECTION-SALE",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Current mileage not lower than Car-Pass",
+          "rule": "BE-CARPASS-MILEAGE",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Car-Pass is recent",
+          "rule": "BE-CARPASS-RECENT",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "no_mileage_evidence",
+          "severity": "warning",
+          "title": "No documented mileage history",
+          "rule": null,
+          "outcome": null
+        },
+        {
+          "code": "ad_value_mismatch",
+          "severity": "warning",
+          "title": "Transmission in advertisement differs from records",
+          "rule": null,
+          "outcome": null
+        },
+        {
+          "code": "rule_not_met",
+          "severity": "critical",
+          "title": "Advertisement not misleading about key characteristics",
+          "rule": "BE-ADVERT-NOT-MISLEADING",
+          "outcome": "not_met"
+        }
+      ],
+      "noise_info": {
+        "rule_cannot_verify": 2,
+        "low_confidence_fields": 1,
+        "fields_awaiting_verification": 1,
+        "ad_missing_info": 1
+      },
+      "false_reassurance": [],
+      "extraction": [
+        {
+          "dossier": "D02",
+          "document": "sales_contract.pdf",
+          "kind": "sales_contract",
+          "doc_type": "sales_contract",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type",
+            "document_date"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "mileage_km"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D02",
+          "document": "inspection.pdf",
+          "kind": "inspection",
+          "doc_type": "inspection",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "inspection_date",
+            "inspection_valid_until",
+            "mileage_km"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D02",
+          "document": "registration.pdf",
+          "kind": "registration",
+          "doc_type": "registration",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type",
+            "engine_power_kw"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D02",
+          "document": "car_pass.pdf",
+          "kind": "car_pass",
+          "doc_type": "car_pass",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "document_date",
+            "mileage_record x4"
+          ],
+          "spurious": [],
+          "mileage_records": {
+            "expected": 4,
+            "correct": 0,
+            "wrong": []
+          }
+        }
+      ],
+      "bad_references": [],
+      "report": {
+        "status": 200,
+        "pages": 3,
+        "critical_warning_findings": 6,
+        "titles_missing_in_report": []
+      },
+      "raised_warning_critical": 8,
+      "engine": [
+        "rules-v1"
+      ],
+      "uploads": [
+        [
+          "car_pass.pdf",
+          201,
+          null
+        ],
+        [
+          "registration.pdf",
+          201,
+          null
+        ],
+        [
+          "inspection.pdf",
+          201,
+          null
+        ],
+        [
+          "sales_contract.pdf",
+          201,
+          null
+        ]
+      ]
+    },
+    {
+      "dossier": "D03",
+      "scenario": [
+        "correct"
+      ],
+      "errors": [],
+      "compliance": [
+        {
+          "rule": "BE-CARPASS-PRESENT",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-INSPECTION-SALE",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        },
+        {
+          "rule": "BE-VEHICLE-MAIN-CHARACTERISTICS",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-PRICE-TOTAL",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-BUSINESS-IDENTIFICATION",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-ADVERT-NOT-MISLEADING",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-ADVERT-PRICE",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-CARPASS-RECENT",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        },
+        {
+          "rule": "BE-CARPASS-MILEAGE",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        }
+      ],
+      "false_positives": [
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Technical inspection document available",
+          "rule": "BE-INSPECTION-SALE",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Current mileage not lower than Car-Pass",
+          "rule": "BE-CARPASS-MILEAGE",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Car-Pass is recent",
+          "rule": "BE-CARPASS-RECENT",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "no_mileage_evidence",
+          "severity": "warning",
+          "title": "No documented mileage history",
+          "rule": null,
+          "outcome": null
+        }
+      ],
+      "noise_info": {
+        "rule_cannot_verify": 2,
+        "low_confidence_fields": 1,
+        "fields_awaiting_verification": 1,
+        "ad_missing_info": 1
+      },
+      "false_reassurance": [],
+      "extraction": [
+        {
+          "dossier": "D03",
+          "document": "sales_contract.pdf",
+          "kind": "sales_contract",
+          "doc_type": "sales_contract",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type"
+          ],
+          "wrong": [
+            {
+              "field": "document_date",
+              "expected": "2026-12-15",
+              "extracted": [
+                "2026-12-24"
+              ]
+            }
+          ],
+          "missed": [
+            "first_registration_date",
+            "mileage_km"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D03",
+          "document": "inspection.pdf",
+          "kind": "inspection",
+          "doc_type": "inspection",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "inspection_date",
+            "inspection_valid_until",
+            "mileage_km"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D03",
+          "document": "registration.pdf",
+          "kind": "registration",
+          "doc_type": "registration",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type",
+            "engine_power_kw"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D03",
+          "document": "car_pass.pdf",
+          "kind": "car_pass",
+          "doc_type": "car_pass",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "document_date",
+            "mileage_record x4"
+          ],
+          "spurious": [],
+          "mileage_records": {
+            "expected": 4,
+            "correct": 0,
+            "wrong": []
+          }
+        }
+      ],
+      "bad_references": [],
+      "report": {
+        "status": 200,
+        "pages": 3,
+        "critical_warning_findings": 6,
+        "titles_missing_in_report": []
+      },
+      "raised_warning_critical": 6,
+      "engine": [
+        "rules-v1"
+      ],
+      "uploads": [
+        [
+          "car_pass.pdf",
+          201,
+          null
+        ],
+        [
+          "registration.pdf",
+          201,
+          null
+        ],
+        [
+          "inspection.pdf",
+          201,
+          null
+        ],
+        [
+          "sales_contract.pdf",
+          201,
+          null
+        ]
+      ]
+    },
+    {
+      "dossier": "D04",
+      "scenario": [
+        "incorrect_vin"
+      ],
+      "errors": [
+        {
+          "dossier": "D04",
+          "error_id": "E1",
+          "type": "incorrect_vin",
+          "document": "car_pass",
+          "field": "vin",
+          "expected_codes": [
+            "field_conflict"
+          ],
+          "expected_severity": "critical",
+          "expected_status": "confirmed",
+          "description": "Two characters of the VIN are swapped on the Car-Pass: the Car-Pass may belong to another vehicle.",
+          "detected": true,
+          "matched": [
+            {
+              "code": "field_conflict",
+              "severity": "critical",
+              "title": "VIN differs between sources",
+              "refs": [
+                [
+                  "registration.pdf",
+                  1
+                ],
+                [
+                  "car_pass.pdf",
+                  1
+                ],
+                [
+                  "inspection.pdf",
+                  1
+                ],
+                [
+                  "sales_contract.pdf",
+                  1
+                ]
+              ]
+            }
+          ],
+          "misattributed": [],
+          "severity_ok": true,
+          "actual_severity": [
+            "critical"
+          ],
+          "status_ok": true,
+          "actual_status": [
+            "confirmed"
+          ],
+          "reference": "ok"
+        }
+      ],
+      "compliance": [
+        {
+          "rule": "BE-CARPASS-PRESENT",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-INSPECTION-SALE",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        },
+        {
+          "rule": "BE-VEHICLE-MAIN-CHARACTERISTICS",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-PRICE-TOTAL",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-BUSINESS-IDENTIFICATION",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-ADVERT-NOT-MISLEADING",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-ADVERT-PRICE",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-CARPASS-RECENT",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        },
+        {
+          "rule": "BE-CARPASS-MILEAGE",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        }
+      ],
+      "false_positives": [
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Technical inspection document available",
+          "rule": "BE-INSPECTION-SALE",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Current mileage not lower than Car-Pass",
+          "rule": "BE-CARPASS-MILEAGE",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Car-Pass is recent",
+          "rule": "BE-CARPASS-RECENT",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "no_mileage_evidence",
+          "severity": "warning",
+          "title": "No documented mileage history",
+          "rule": null,
+          "outcome": null
+        }
+      ],
+      "noise_info": {
+        "rule_cannot_verify": 2,
+        "low_confidence_fields": 1,
+        "fields_awaiting_verification": 1,
+        "vin_check_digit": 1,
+        "ad_missing_info": 1
+      },
+      "false_reassurance": [],
+      "extraction": [
+        {
+          "dossier": "D04",
+          "document": "sales_contract.pdf",
+          "kind": "sales_contract",
+          "doc_type": "sales_contract",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type"
+          ],
+          "wrong": [
+            {
+              "field": "document_date",
+              "expected": "2026-12-13",
+              "extracted": [
+                "2026-12-27"
+              ]
+            }
+          ],
+          "missed": [
+            "first_registration_date",
+            "mileage_km"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D04",
+          "document": "inspection.pdf",
+          "kind": "inspection",
+          "doc_type": "inspection",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "inspection_date",
+            "inspection_valid_until",
+            "mileage_km"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D04",
+          "document": "registration.pdf",
+          "kind": "registration",
+          "doc_type": "registration",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type",
+            "engine_power_kw"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D04",
+          "document": "car_pass.pdf",
+          "kind": "car_pass",
+          "doc_type": "car_pass",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "document_date",
+            "mileage_record x4"
+          ],
+          "spurious": [],
+          "mileage_records": {
+            "expected": 4,
+            "correct": 0,
+            "wrong": []
+          }
+        }
+      ],
+      "bad_references": [],
+      "report": {
+        "status": 200,
+        "pages": 3,
+        "critical_warning_findings": 7,
+        "titles_missing_in_report": []
+      },
+      "raised_warning_critical": 7,
+      "engine": [
+        "rules-v1"
+      ],
+      "uploads": [
+        [
+          "car_pass.pdf",
+          201,
+          null
+        ],
+        [
+          "registration.pdf",
+          201,
+          null
+        ],
+        [
+          "inspection.pdf",
+          201,
+          null
+        ],
+        [
+          "sales_contract.pdf",
+          201,
+          null
+        ]
+      ]
+    },
+    {
+      "dossier": "D05",
+      "scenario": [
+        "incorrect_vin"
+      ],
+      "errors": [
+        {
+          "dossier": "D05",
+          "error_id": "E1",
+          "type": "incorrect_vin",
+          "document": "registration",
+          "field": "vin",
+          "expected_codes": [
+            "vin_invalid",
+            "field_conflict"
+          ],
+          "expected_severity": "critical",
+          "expected_status": "confirmed",
+          "description": "The registration certificate shows a VIN containing the letter O (invalid in a VIN) instead of 0.",
+          "detected": false,
+          "matched": [],
+          "misattributed": []
+        }
+      ],
+      "compliance": [
+        {
+          "rule": "BE-CARPASS-PRESENT",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-INSPECTION-SALE",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        },
+        {
+          "rule": "BE-VEHICLE-MAIN-CHARACTERISTICS",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-PRICE-TOTAL",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-BUSINESS-IDENTIFICATION",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-ADVERT-NOT-MISLEADING",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-ADVERT-PRICE",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-CARPASS-RECENT",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        },
+        {
+          "rule": "BE-CARPASS-MILEAGE",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        }
+      ],
+      "false_positives": [
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Technical inspection document available",
+          "rule": "BE-INSPECTION-SALE",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Current mileage not lower than Car-Pass",
+          "rule": "BE-CARPASS-MILEAGE",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Car-Pass is recent",
+          "rule": "BE-CARPASS-RECENT",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "no_mileage_evidence",
+          "severity": "warning",
+          "title": "No documented mileage history",
+          "rule": null,
+          "outcome": null
+        }
+      ],
+      "noise_info": {
+        "rule_cannot_verify": 2,
+        "low_confidence_fields": 1,
+        "fields_awaiting_verification": 1,
+        "ad_missing_info": 1
+      },
+      "false_reassurance": [
+        {
+          "code": "field_consistent",
+          "title": "VIN consistent across 4 sources"
+        }
+      ],
+      "extraction": [
+        {
+          "dossier": "D05",
+          "document": "sales_contract.pdf",
+          "kind": "sales_contract",
+          "doc_type": "sales_contract",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type",
+            "document_date"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "mileage_km"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D05",
+          "document": "inspection.pdf",
+          "kind": "inspection",
+          "doc_type": "inspection",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "inspection_date",
+            "inspection_valid_until",
+            "mileage_km"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D05",
+          "document": "registration.pdf",
+          "kind": "registration",
+          "doc_type": "registration",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "registration_number",
+            "fuel_type",
+            "engine_power_kw"
+          ],
+          "wrong": [],
+          "missed": [
+            "vin",
+            "first_registration_date"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D05",
+          "document": "car_pass.pdf",
+          "kind": "car_pass",
+          "doc_type": "car_pass",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "document_date",
+            "mileage_record x4"
+          ],
+          "spurious": [],
+          "mileage_records": {
+            "expected": 4,
+            "correct": 0,
+            "wrong": []
+          }
+        }
+      ],
+      "bad_references": [],
+      "report": {
+        "status": 200,
+        "pages": 3,
+        "critical_warning_findings": 6,
+        "titles_missing_in_report": []
+      },
+      "raised_warning_critical": 6,
+      "engine": [
+        "rules-v1"
+      ],
+      "uploads": [
+        [
+          "car_pass.pdf",
+          201,
+          null
+        ],
+        [
+          "registration.pdf",
+          201,
+          null
+        ],
+        [
+          "inspection.pdf",
+          201,
+          null
+        ],
+        [
+          "sales_contract.pdf",
+          201,
+          null
+        ]
+      ]
+    },
+    {
+      "dossier": "D06",
+      "scenario": [
+        "incorrect_vin",
+        "incorrect_fuel",
+        "multiple_errors"
+      ],
+      "errors": [
+        {
+          "dossier": "D06",
+          "error_id": "E1",
+          "type": "incorrect_vin",
+          "document": "sales_contract",
+          "field": "vin",
+          "expected_codes": [
+            "field_conflict"
+          ],
+          "expected_severity": "critical",
+          "expected_status": "confirmed",
+          "description": "One digit of the VIN in the sales contract differs from the registration certificate.",
+          "detected": true,
+          "matched": [
+            {
+              "code": "field_conflict",
+              "severity": "critical",
+              "title": "VIN differs between sources",
+              "refs": [
+                [
+                  "car_pass.pdf",
+                  1
+                ],
+                [
+                  "registration.pdf",
+                  1
+                ],
+                [
+                  "inspection.pdf",
+                  1
+                ],
+                [
+                  "sales_contract.pdf",
+                  1
+                ]
+              ]
+            }
+          ],
+          "misattributed": [],
+          "severity_ok": true,
+          "actual_severity": [
+            "critical"
+          ],
+          "status_ok": true,
+          "actual_status": [
+            "confirmed"
+          ],
+          "reference": "ok"
+        },
+        {
+          "dossier": "D06",
+          "error_id": "E2",
+          "type": "incorrect_fuel",
+          "document": "advertisement",
+          "field": "fuel_type",
+          "expected_codes": [
+            "ad_value_mismatch"
+          ],
+          "expected_severity": "warning",
+          "expected_status": "confirmed",
+          "description": "The advertisement states a hybrid; the vehicle is a diesel.",
+          "detected": true,
+          "matched": [
+            {
+              "code": "ad_value_mismatch",
+              "severity": "warning",
+              "title": "Fuel type in advertisement differs from records",
+              "refs": []
+            }
+          ],
+          "misattributed": [],
+          "severity_ok": true,
+          "actual_severity": [
+            "warning"
+          ],
+          "status_ok": true,
+          "actual_status": [
+            "confirmed"
+          ],
+          "reference": "advertisement"
+        }
+      ],
+      "compliance": [
+        {
+          "rule": "BE-CARPASS-PRESENT",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-INSPECTION-SALE",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        },
+        {
+          "rule": "BE-VEHICLE-MAIN-CHARACTERISTICS",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-PRICE-TOTAL",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-BUSINESS-IDENTIFICATION",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-ADVERT-NOT-MISLEADING",
+          "expected": "not_met",
+          "actual": "not_met",
+          "ok": true
+        },
+        {
+          "rule": "BE-ADVERT-PRICE",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-CARPASS-RECENT",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        },
+        {
+          "rule": "BE-CARPASS-MILEAGE",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        }
+      ],
+      "false_positives": [
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Technical inspection document available",
+          "rule": "BE-INSPECTION-SALE",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Current mileage not lower than Car-Pass",
+          "rule": "BE-CARPASS-MILEAGE",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Car-Pass is recent",
+          "rule": "BE-CARPASS-RECENT",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "no_mileage_evidence",
+          "severity": "warning",
+          "title": "No documented mileage history",
+          "rule": null,
+          "outcome": null
+        }
+      ],
+      "noise_info": {
+        "rule_cannot_verify": 2,
+        "low_confidence_fields": 1,
+        "fields_awaiting_verification": 1,
+        "vin_check_digit": 1,
+        "ad_missing_info": 1
+      },
+      "false_reassurance": [],
+      "extraction": [
+        {
+          "dossier": "D06",
+          "document": "sales_contract.pdf",
+          "kind": "sales_contract",
+          "doc_type": "sales_contract",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type"
+          ],
+          "wrong": [
+            {
+              "field": "document_date",
+              "expected": "2026-12-14",
+              "extracted": [
+                "2026-12-27"
+              ]
+            }
+          ],
+          "missed": [
+            "first_registration_date",
+            "mileage_km"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D06",
+          "document": "inspection.pdf",
+          "kind": "inspection",
+          "doc_type": "inspection",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "inspection_date",
+            "inspection_valid_until",
+            "mileage_km"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D06",
+          "document": "registration.pdf",
+          "kind": "registration",
+          "doc_type": "registration",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type",
+            "engine_power_kw"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D06",
+          "document": "car_pass.pdf",
+          "kind": "car_pass",
+          "doc_type": "car_pass",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "document_date",
+            "mileage_record x4"
+          ],
+          "spurious": [],
+          "mileage_records": {
+            "expected": 4,
+            "correct": 0,
+            "wrong": []
+          }
+        }
+      ],
+      "bad_references": [],
+      "report": {
+        "status": 200,
+        "pages": 3,
+        "critical_warning_findings": 7,
+        "titles_missing_in_report": []
+      },
+      "raised_warning_critical": 9,
+      "engine": [
+        "rules-v1"
+      ],
+      "uploads": [
+        [
+          "car_pass.pdf",
+          201,
+          null
+        ],
+        [
+          "registration.pdf",
+          201,
+          null
+        ],
+        [
+          "inspection.pdf",
+          201,
+          null
+        ],
+        [
+          "sales_contract.pdf",
+          201,
+          null
+        ]
+      ]
+    },
+    {
+      "dossier": "D07",
+      "scenario": [
+        "inconsistent_mileage"
+      ],
+      "errors": [
+        {
+          "dossier": "D07",
+          "error_id": "E1",
+          "type": "inconsistent_mileage",
+          "document": "car_pass",
+          "field": "mileage_record",
+          "expected_codes": [
+            "mileage_decrease"
+          ],
+          "expected_severity": "critical",
+          "expected_status": "possible",
+          "description": "A Car-Pass reading is lower than the previous reading (possible odometer rollback or correction; not proof of fraud).",
+          "detected": false,
+          "matched": [],
+          "misattributed": []
+        }
+      ],
+      "compliance": [
+        {
+          "rule": "BE-CARPASS-PRESENT",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-INSPECTION-SALE",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        },
+        {
+          "rule": "BE-VEHICLE-MAIN-CHARACTERISTICS",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-PRICE-TOTAL",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-BUSINESS-IDENTIFICATION",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-ADVERT-NOT-MISLEADING",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-ADVERT-PRICE",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-CARPASS-RECENT",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        },
+        {
+          "rule": "BE-CARPASS-MILEAGE",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        }
+      ],
+      "false_positives": [
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Technical inspection document available",
+          "rule": "BE-INSPECTION-SALE",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Current mileage not lower than Car-Pass",
+          "rule": "BE-CARPASS-MILEAGE",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Car-Pass is recent",
+          "rule": "BE-CARPASS-RECENT",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "no_mileage_evidence",
+          "severity": "warning",
+          "title": "No documented mileage history",
+          "rule": null,
+          "outcome": null
+        }
+      ],
+      "noise_info": {
+        "rule_cannot_verify": 2,
+        "low_confidence_fields": 1,
+        "fields_awaiting_verification": 1,
+        "ad_missing_info": 1
+      },
+      "false_reassurance": [],
+      "extraction": [
+        {
+          "dossier": "D07",
+          "document": "sales_contract.pdf",
+          "kind": "sales_contract",
+          "doc_type": "sales_contract",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type"
+          ],
+          "wrong": [
+            {
+              "field": "document_date",
+              "expected": "2026-12-15",
+              "extracted": [
+                "2026-12-31"
+              ]
+            }
+          ],
+          "missed": [
+            "first_registration_date",
+            "mileage_km"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D07",
+          "document": "inspection.pdf",
+          "kind": "inspection",
+          "doc_type": "inspection",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "inspection_date",
+            "inspection_valid_until",
+            "mileage_km"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D07",
+          "document": "registration.pdf",
+          "kind": "registration",
+          "doc_type": "registration",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type",
+            "engine_power_kw"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D07",
+          "document": "car_pass.pdf",
+          "kind": "car_pass",
+          "doc_type": "car_pass",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "document_date",
+            "mileage_record x4"
+          ],
+          "spurious": [],
+          "mileage_records": {
+            "expected": 4,
+            "correct": 0,
+            "wrong": []
+          }
+        }
+      ],
+      "bad_references": [],
+      "report": {
+        "status": 200,
+        "pages": 3,
+        "critical_warning_findings": 6,
+        "titles_missing_in_report": []
+      },
+      "raised_warning_critical": 6,
+      "engine": [
+        "rules-v1"
+      ],
+      "uploads": [
+        [
+          "car_pass.pdf",
+          201,
+          null
+        ],
+        [
+          "registration.pdf",
+          201,
+          null
+        ],
+        [
+          "inspection.pdf",
+          201,
+          null
+        ],
+        [
+          "sales_contract.pdf",
+          201,
+          null
+        ]
+      ]
+    },
+    {
+      "dossier": "D08",
+      "scenario": [
+        "inconsistent_mileage",
+        "multiple_errors"
+      ],
+      "errors": [
+        {
+          "dossier": "D08",
+          "error_id": "E1",
+          "type": "inconsistent_mileage",
+          "document": "advertisement",
+          "field": "mileage_km",
+          "expected_codes": [
+            "ad_mileage_below_documented"
+          ],
+          "expected_severity": "critical",
+          "expected_status": "confirmed",
+          "description": "The advertisement states a mileage far below the documented readings (misleading advertisement).",
+          "detected": false,
+          "matched": [],
+          "misattributed": []
+        },
+        {
+          "dossier": "D08",
+          "error_id": "E2",
+          "type": "inconsistent_mileage",
+          "document": "sales_contract",
+          "field": "mileage_km",
+          "expected_codes": [
+            "mileage_decrease"
+          ],
+          "expected_severity": "critical",
+          "expected_status": "possible",
+          "description": "The sales contract (dated after the inspection) states a lower mileage than the inspection certificate.",
+          "detected": false,
+          "matched": [],
+          "misattributed": []
+        }
+      ],
+      "compliance": [
+        {
+          "rule": "BE-CARPASS-PRESENT",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-INSPECTION-SALE",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        },
+        {
+          "rule": "BE-VEHICLE-MAIN-CHARACTERISTICS",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-PRICE-TOTAL",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-BUSINESS-IDENTIFICATION",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-ADVERT-NOT-MISLEADING",
+          "expected": "not_met",
+          "actual": "not_met",
+          "ok": true
+        },
+        {
+          "rule": "BE-ADVERT-PRICE",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-CARPASS-RECENT",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        },
+        {
+          "rule": "BE-CARPASS-MILEAGE",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        }
+      ],
+      "false_positives": [
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Technical inspection document available",
+          "rule": "BE-INSPECTION-SALE",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Current mileage not lower than Car-Pass",
+          "rule": "BE-CARPASS-MILEAGE",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Car-Pass is recent",
+          "rule": "BE-CARPASS-RECENT",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "no_mileage_evidence",
+          "severity": "warning",
+          "title": "No documented mileage history",
+          "rule": null,
+          "outcome": null
+        },
+        {
+          "code": "ad_value_mismatch",
+          "severity": "critical",
+          "title": "Mileage in advertisement differs from records",
+          "rule": null,
+          "outcome": null
+        },
+        {
+          "code": "ad_value_mismatch",
+          "severity": "warning",
+          "title": "Transmission in advertisement differs from records",
+          "rule": null,
+          "outcome": null
+        }
+      ],
+      "noise_info": {
+        "rule_cannot_verify": 2,
+        "low_confidence_fields": 1,
+        "fields_awaiting_verification": 1,
+        "ad_missing_info": 1
+      },
+      "false_reassurance": [],
+      "extraction": [
+        {
+          "dossier": "D08",
+          "document": "sales_contract.pdf",
+          "kind": "sales_contract",
+          "doc_type": "sales_contract",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type",
+            "document_date"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "mileage_km"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D08",
+          "document": "inspection.pdf",
+          "kind": "inspection",
+          "doc_type": "inspection",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "inspection_date",
+            "inspection_valid_until",
+            "mileage_km"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D08",
+          "document": "registration.pdf",
+          "kind": "registration",
+          "doc_type": "registration",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type",
+            "engine_power_kw"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D08",
+          "document": "car_pass.pdf",
+          "kind": "car_pass",
+          "doc_type": "car_pass",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "document_date",
+            "mileage_record x4"
+          ],
+          "spurious": [],
+          "mileage_records": {
+            "expected": 4,
+            "correct": 0,
+            "wrong": []
+          }
+        }
+      ],
+      "bad_references": [],
+      "report": {
+        "status": 200,
+        "pages": 3,
+        "critical_warning_findings": 6,
+        "titles_missing_in_report": []
+      },
+      "raised_warning_critical": 9,
+      "engine": [
+        "rules-v1"
+      ],
+      "uploads": [
+        [
+          "car_pass.pdf",
+          201,
+          null
+        ],
+        [
+          "registration.pdf",
+          201,
+          null
+        ],
+        [
+          "inspection.pdf",
+          201,
+          null
+        ],
+        [
+          "sales_contract.pdf",
+          201,
+          null
+        ]
+      ]
+    },
+    {
+      "dossier": "D09",
+      "scenario": [
+        "inconsistent_mileage"
+      ],
+      "errors": [
+        {
+          "dossier": "D09",
+          "error_id": "E1",
+          "type": "inconsistent_mileage",
+          "document": "inspection",
+          "field": "mileage_km",
+          "expected_codes": [
+            "mileage_decrease"
+          ],
+          "expected_severity": "critical",
+          "expected_status": "possible",
+          "description": "The inspection certificate shows a lower mileage than the most recent (earlier) Car-Pass reading.",
+          "detected": false,
+          "matched": [],
+          "misattributed": []
+        }
+      ],
+      "compliance": [
+        {
+          "rule": "BE-CARPASS-PRESENT",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-INSPECTION-SALE",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        },
+        {
+          "rule": "BE-VEHICLE-MAIN-CHARACTERISTICS",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-PRICE-TOTAL",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-BUSINESS-IDENTIFICATION",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-ADVERT-NOT-MISLEADING",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-ADVERT-PRICE",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-CARPASS-RECENT",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        },
+        {
+          "rule": "BE-CARPASS-MILEAGE",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        }
+      ],
+      "false_positives": [
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Technical inspection document available",
+          "rule": "BE-INSPECTION-SALE",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Current mileage not lower than Car-Pass",
+          "rule": "BE-CARPASS-MILEAGE",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Car-Pass is recent",
+          "rule": "BE-CARPASS-RECENT",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "no_mileage_evidence",
+          "severity": "warning",
+          "title": "No documented mileage history",
+          "rule": null,
+          "outcome": null
+        }
+      ],
+      "noise_info": {
+        "rule_cannot_verify": 2,
+        "low_confidence_fields": 1,
+        "fields_awaiting_verification": 1,
+        "ad_missing_info": 1
+      },
+      "false_reassurance": [],
+      "extraction": [
+        {
+          "dossier": "D09",
+          "document": "sales_contract.pdf",
+          "kind": "sales_contract",
+          "doc_type": "sales_contract",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type"
+          ],
+          "wrong": [
+            {
+              "field": "document_date",
+              "expected": "2026-12-16",
+              "extracted": [
+                "2026-12-27"
+              ]
+            }
+          ],
+          "missed": [
+            "first_registration_date",
+            "mileage_km"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D09",
+          "document": "inspection.pdf",
+          "kind": "inspection",
+          "doc_type": "inspection",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "inspection_date",
+            "inspection_valid_until",
+            "mileage_km"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D09",
+          "document": "registration.pdf",
+          "kind": "registration",
+          "doc_type": "registration",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type",
+            "engine_power_kw"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D09",
+          "document": "car_pass.pdf",
+          "kind": "car_pass",
+          "doc_type": "car_pass",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "document_date",
+            "mileage_record x4"
+          ],
+          "spurious": [],
+          "mileage_records": {
+            "expected": 4,
+            "correct": 0,
+            "wrong": []
+          }
+        }
+      ],
+      "bad_references": [],
+      "report": {
+        "status": 200,
+        "pages": 3,
+        "critical_warning_findings": 6,
+        "titles_missing_in_report": []
+      },
+      "raised_warning_critical": 6,
+      "engine": [
+        "rules-v1"
+      ],
+      "uploads": [
+        [
+          "car_pass.pdf",
+          201,
+          null
+        ],
+        [
+          "registration.pdf",
+          201,
+          null
+        ],
+        [
+          "inspection.pdf",
+          201,
+          null
+        ],
+        [
+          "sales_contract.pdf",
+          201,
+          null
+        ]
+      ]
+    },
+    {
+      "dossier": "D10",
+      "scenario": [
+        "expired_inspection"
+      ],
+      "errors": [
+        {
+          "dossier": "D10",
+          "error_id": "E1",
+          "type": "expired_inspection",
+          "document": "inspection",
+          "field": "inspection_valid_until",
+          "expected_codes": [
+            "inspection_expired",
+            "rule:BE-INSPECTION-SALE:not_met"
+          ],
+          "expected_severity": "critical",
+          "expected_status": "confirmed",
+          "description": "The inspection certificate expired before the sale; the buyer cannot register the vehicle with it.",
+          "detected": false,
+          "matched": [],
+          "misattributed": []
+        }
+      ],
+      "compliance": [
+        {
+          "rule": "BE-CARPASS-PRESENT",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-INSPECTION-SALE",
+          "expected": "not_met",
+          "actual": "cannot_verify",
+          "ok": false
+        },
+        {
+          "rule": "BE-VEHICLE-MAIN-CHARACTERISTICS",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-PRICE-TOTAL",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-BUSINESS-IDENTIFICATION",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-ADVERT-NOT-MISLEADING",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-ADVERT-PRICE",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-CARPASS-RECENT",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        },
+        {
+          "rule": "BE-CARPASS-MILEAGE",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        }
+      ],
+      "false_positives": [
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Current mileage not lower than Car-Pass",
+          "rule": "BE-CARPASS-MILEAGE",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Car-Pass is recent",
+          "rule": "BE-CARPASS-RECENT",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "no_mileage_evidence",
+          "severity": "warning",
+          "title": "No documented mileage history",
+          "rule": null,
+          "outcome": null
+        }
+      ],
+      "noise_info": {
+        "rule_cannot_verify": 2,
+        "low_confidence_fields": 1,
+        "fields_awaiting_verification": 1,
+        "ad_missing_info": 1
+      },
+      "false_reassurance": [],
+      "extraction": [
+        {
+          "dossier": "D10",
+          "document": "sales_contract.pdf",
+          "kind": "sales_contract",
+          "doc_type": "sales_contract",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type"
+          ],
+          "wrong": [
+            {
+              "field": "document_date",
+              "expected": "2026-12-15",
+              "extracted": [
+                "2026-12-29"
+              ]
+            }
+          ],
+          "missed": [
+            "first_registration_date",
+            "mileage_km"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D10",
+          "document": "inspection.pdf",
+          "kind": "inspection",
+          "doc_type": "inspection",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "inspection_date",
+            "inspection_valid_until",
+            "mileage_km"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D10",
+          "document": "registration.pdf",
+          "kind": "registration",
+          "doc_type": "registration",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type",
+            "engine_power_kw"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D10",
+          "document": "car_pass.pdf",
+          "kind": "car_pass",
+          "doc_type": "car_pass",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "document_date",
+            "mileage_record x4"
+          ],
+          "spurious": [],
+          "mileage_records": {
+            "expected": 4,
+            "correct": 0,
+            "wrong": []
+          }
+        }
+      ],
+      "bad_references": [],
+      "report": {
+        "status": 200,
+        "pages": 3,
+        "critical_warning_findings": 6,
+        "titles_missing_in_report": []
+      },
+      "raised_warning_critical": 6,
+      "engine": [
+        "rules-v1"
+      ],
+      "uploads": [
+        [
+          "car_pass.pdf",
+          201,
+          null
+        ],
+        [
+          "registration.pdf",
+          201,
+          null
+        ],
+        [
+          "inspection.pdf",
+          201,
+          null
+        ],
+        [
+          "sales_contract.pdf",
+          201,
+          null
+        ]
+      ]
+    },
+    {
+      "dossier": "D11",
+      "scenario": [
+        "expired_inspection",
+        "incorrect_registration_date",
+        "multiple_errors"
+      ],
+      "errors": [
+        {
+          "dossier": "D11",
+          "error_id": "E1",
+          "type": "expired_inspection",
+          "document": "inspection",
+          "field": "inspection_valid_until",
+          "expected_codes": [
+            "inspection_expired",
+            "rule:BE-INSPECTION-SALE:not_met"
+          ],
+          "expected_severity": "critical",
+          "expected_status": "confirmed",
+          "description": "The inspection certificate is expired.",
+          "detected": false,
+          "matched": [],
+          "misattributed": []
+        },
+        {
+          "dossier": "D11",
+          "error_id": "E2",
+          "type": "incorrect_registration_date",
+          "document": "sales_contract",
+          "field": "first_registration_date",
+          "expected_codes": [
+            "field_conflict"
+          ],
+          "expected_severity": "critical",
+          "expected_status": "confirmed",
+          "description": "The sales contract states a first-registration date one year later than the registration certificate.",
+          "detected": false,
+          "matched": [],
+          "misattributed": []
+        }
+      ],
+      "compliance": [
+        {
+          "rule": "BE-CARPASS-PRESENT",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-INSPECTION-SALE",
+          "expected": "not_met",
+          "actual": "cannot_verify",
+          "ok": false
+        },
+        {
+          "rule": "BE-VEHICLE-MAIN-CHARACTERISTICS",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-PRICE-TOTAL",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-BUSINESS-IDENTIFICATION",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-ADVERT-NOT-MISLEADING",
+          "expected": "met",
+          "actual": "not_met",
+          "ok": false
+        },
+        {
+          "rule": "BE-ADVERT-PRICE",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-CARPASS-RECENT",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        },
+        {
+          "rule": "BE-CARPASS-MILEAGE",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        }
+      ],
+      "false_positives": [
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Current mileage not lower than Car-Pass",
+          "rule": "BE-CARPASS-MILEAGE",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Car-Pass is recent",
+          "rule": "BE-CARPASS-RECENT",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "no_mileage_evidence",
+          "severity": "warning",
+          "title": "No documented mileage history",
+          "rule": null,
+          "outcome": null
+        },
+        {
+          "code": "ad_value_mismatch",
+          "severity": "warning",
+          "title": "Transmission in advertisement differs from records",
+          "rule": null,
+          "outcome": null
+        },
+        {
+          "code": "rule_not_met",
+          "severity": "critical",
+          "title": "Advertisement not misleading about key characteristics",
+          "rule": "BE-ADVERT-NOT-MISLEADING",
+          "outcome": "not_met"
+        }
+      ],
+      "noise_info": {
+        "rule_cannot_verify": 2,
+        "low_confidence_fields": 1,
+        "fields_awaiting_verification": 1,
+        "ad_missing_info": 1
+      },
+      "false_reassurance": [],
+      "extraction": [
+        {
+          "dossier": "D11",
+          "document": "sales_contract.pdf",
+          "kind": "sales_contract",
+          "doc_type": "sales_contract",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type",
+            "document_date"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "mileage_km"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D11",
+          "document": "inspection.pdf",
+          "kind": "inspection",
+          "doc_type": "inspection",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "inspection_date",
+            "inspection_valid_until",
+            "mileage_km"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D11",
+          "document": "registration.pdf",
+          "kind": "registration",
+          "doc_type": "registration",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type",
+            "engine_power_kw"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D11",
+          "document": "car_pass.pdf",
+          "kind": "car_pass",
+          "doc_type": "car_pass",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "document_date",
+            "mileage_record x4"
+          ],
+          "spurious": [],
+          "mileage_records": {
+            "expected": 4,
+            "correct": 0,
+            "wrong": []
+          }
+        }
+      ],
+      "bad_references": [],
+      "report": {
+        "status": 200,
+        "pages": 3,
+        "critical_warning_findings": 6,
+        "titles_missing_in_report": []
+      },
+      "raised_warning_critical": 8,
+      "engine": [
+        "rules-v1"
+      ],
+      "uploads": [
+        [
+          "car_pass.pdf",
+          201,
+          null
+        ],
+        [
+          "registration.pdf",
+          201,
+          null
+        ],
+        [
+          "inspection.pdf",
+          201,
+          null
+        ],
+        [
+          "sales_contract.pdf",
+          201,
+          null
+        ]
+      ]
+    },
+    {
+      "dossier": "D12",
+      "scenario": [
+        "incorrect_fuel"
+      ],
+      "errors": [
+        {
+          "dossier": "D12",
+          "error_id": "E1",
+          "type": "incorrect_fuel",
+          "document": "sales_contract",
+          "field": "fuel_type",
+          "expected_codes": [
+            "field_conflict"
+          ],
+          "expected_severity": "warning",
+          "expected_status": "confirmed",
+          "description": "The sales contract says diesel; registration and inspection say petrol.",
+          "detected": true,
+          "matched": [
+            {
+              "code": "field_conflict",
+              "severity": "warning",
+              "title": "Fuel type differs between sources",
+              "refs": [
+                [
+                  "registration.pdf",
+                  1
+                ],
+                [
+                  "inspection.pdf",
+                  1
+                ],
+                [
+                  "sales_contract.pdf",
+                  1
+                ]
+              ]
+            }
+          ],
+          "misattributed": [],
+          "severity_ok": true,
+          "actual_severity": [
+            "warning"
+          ],
+          "status_ok": true,
+          "actual_status": [
+            "confirmed"
+          ],
+          "reference": "ok"
+        }
+      ],
+      "compliance": [
+        {
+          "rule": "BE-CARPASS-PRESENT",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-INSPECTION-SALE",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        },
+        {
+          "rule": "BE-VEHICLE-MAIN-CHARACTERISTICS",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-PRICE-TOTAL",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-BUSINESS-IDENTIFICATION",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-ADVERT-NOT-MISLEADING",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-ADVERT-PRICE",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-CARPASS-RECENT",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        },
+        {
+          "rule": "BE-CARPASS-MILEAGE",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        }
+      ],
+      "false_positives": [
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Technical inspection document available",
+          "rule": "BE-INSPECTION-SALE",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Current mileage not lower than Car-Pass",
+          "rule": "BE-CARPASS-MILEAGE",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Car-Pass is recent",
+          "rule": "BE-CARPASS-RECENT",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "no_mileage_evidence",
+          "severity": "warning",
+          "title": "No documented mileage history",
+          "rule": null,
+          "outcome": null
+        }
+      ],
+      "noise_info": {
+        "rule_cannot_verify": 2,
+        "low_confidence_fields": 1,
+        "fields_awaiting_verification": 1,
+        "ad_missing_info": 1
+      },
+      "false_reassurance": [],
+      "extraction": [
+        {
+          "dossier": "D12",
+          "document": "sales_contract.pdf",
+          "kind": "sales_contract",
+          "doc_type": "sales_contract",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type"
+          ],
+          "wrong": [
+            {
+              "field": "document_date",
+              "expected": "2026-12-16",
+              "extracted": [
+                "2026-12-31"
+              ]
+            }
+          ],
+          "missed": [
+            "first_registration_date",
+            "mileage_km"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D12",
+          "document": "inspection.pdf",
+          "kind": "inspection",
+          "doc_type": "inspection",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "inspection_date",
+            "inspection_valid_until",
+            "mileage_km"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D12",
+          "document": "registration.pdf",
+          "kind": "registration",
+          "doc_type": "registration",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type",
+            "engine_power_kw"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D12",
+          "document": "car_pass.pdf",
+          "kind": "car_pass",
+          "doc_type": "car_pass",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "document_date",
+            "mileage_record x4"
+          ],
+          "spurious": [],
+          "mileage_records": {
+            "expected": 4,
+            "correct": 0,
+            "wrong": []
+          }
+        }
+      ],
+      "bad_references": [],
+      "report": {
+        "status": 200,
+        "pages": 3,
+        "critical_warning_findings": 7,
+        "titles_missing_in_report": []
+      },
+      "raised_warning_critical": 7,
+      "engine": [
+        "rules-v1"
+      ],
+      "uploads": [
+        [
+          "car_pass.pdf",
+          201,
+          null
+        ],
+        [
+          "registration.pdf",
+          201,
+          null
+        ],
+        [
+          "inspection.pdf",
+          201,
+          null
+        ],
+        [
+          "sales_contract.pdf",
+          201,
+          null
+        ]
+      ]
+    },
+    {
+      "dossier": "D13",
+      "scenario": [
+        "incorrect_fuel"
+      ],
+      "errors": [
+        {
+          "dossier": "D13",
+          "error_id": "E1",
+          "type": "incorrect_fuel",
+          "document": "advertisement",
+          "field": "fuel_type",
+          "expected_codes": [
+            "ad_value_mismatch"
+          ],
+          "expected_severity": "warning",
+          "expected_status": "confirmed",
+          "description": "The advertisement says petrol (benzine); the vehicle is a diesel.",
+          "detected": true,
+          "matched": [
+            {
+              "code": "ad_value_mismatch",
+              "severity": "warning",
+              "title": "Fuel type in advertisement differs from records",
+              "refs": []
+            }
+          ],
+          "misattributed": [],
+          "severity_ok": true,
+          "actual_severity": [
+            "warning"
+          ],
+          "status_ok": true,
+          "actual_status": [
+            "confirmed"
+          ],
+          "reference": "advertisement"
+        }
+      ],
+      "compliance": [
+        {
+          "rule": "BE-CARPASS-PRESENT",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-INSPECTION-SALE",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        },
+        {
+          "rule": "BE-VEHICLE-MAIN-CHARACTERISTICS",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-PRICE-TOTAL",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-BUSINESS-IDENTIFICATION",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-ADVERT-NOT-MISLEADING",
+          "expected": "not_met",
+          "actual": "not_met",
+          "ok": true
+        },
+        {
+          "rule": "BE-ADVERT-PRICE",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-CARPASS-RECENT",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        },
+        {
+          "rule": "BE-CARPASS-MILEAGE",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        }
+      ],
+      "false_positives": [
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Technical inspection document available",
+          "rule": "BE-INSPECTION-SALE",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Current mileage not lower than Car-Pass",
+          "rule": "BE-CARPASS-MILEAGE",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Car-Pass is recent",
+          "rule": "BE-CARPASS-RECENT",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "no_mileage_evidence",
+          "severity": "warning",
+          "title": "No documented mileage history",
+          "rule": null,
+          "outcome": null
+        }
+      ],
+      "noise_info": {
+        "rule_cannot_verify": 2,
+        "low_confidence_fields": 1,
+        "fields_awaiting_verification": 1,
+        "ad_missing_info": 1
+      },
+      "false_reassurance": [],
+      "extraction": [
+        {
+          "dossier": "D13",
+          "document": "sales_contract.pdf",
+          "kind": "sales_contract",
+          "doc_type": "sales_contract",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type"
+          ],
+          "wrong": [
+            {
+              "field": "document_date",
+              "expected": "2026-12-14",
+              "extracted": [
+                "2026-12-27"
+              ]
+            }
+          ],
+          "missed": [
+            "first_registration_date",
+            "mileage_km"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D13",
+          "document": "inspection.pdf",
+          "kind": "inspection",
+          "doc_type": "inspection",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "inspection_date",
+            "inspection_valid_until",
+            "mileage_km"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D13",
+          "document": "registration.pdf",
+          "kind": "registration",
+          "doc_type": "registration",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type",
+            "engine_power_kw"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D13",
+          "document": "car_pass.pdf",
+          "kind": "car_pass",
+          "doc_type": "car_pass",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "document_date",
+            "mileage_record x4"
+          ],
+          "spurious": [],
+          "mileage_records": {
+            "expected": 4,
+            "correct": 0,
+            "wrong": []
+          }
+        }
+      ],
+      "bad_references": [],
+      "report": {
+        "status": 200,
+        "pages": 3,
+        "critical_warning_findings": 6,
+        "titles_missing_in_report": []
+      },
+      "raised_warning_critical": 8,
+      "engine": [
+        "rules-v1"
+      ],
+      "uploads": [
+        [
+          "car_pass.pdf",
+          201,
+          null
+        ],
+        [
+          "registration.pdf",
+          201,
+          null
+        ],
+        [
+          "inspection.pdf",
+          201,
+          null
+        ],
+        [
+          "sales_contract.pdf",
+          201,
+          null
+        ]
+      ]
+    },
+    {
+      "dossier": "D14",
+      "scenario": [
+        "incorrect_registration_date"
+      ],
+      "errors": [
+        {
+          "dossier": "D14",
+          "error_id": "E1",
+          "type": "incorrect_registration_date",
+          "document": "advertisement",
+          "field": "first_registration_date",
+          "expected_codes": [
+            "ad_value_mismatch"
+          ],
+          "expected_severity": "warning",
+          "expected_status": "confirmed",
+          "description": "The advertisement gives a first registration one year earlier than the registration certificate.",
+          "detected": false,
+          "matched": [],
+          "misattributed": []
+        }
+      ],
+      "compliance": [
+        {
+          "rule": "BE-CARPASS-PRESENT",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-INSPECTION-SALE",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        },
+        {
+          "rule": "BE-VEHICLE-MAIN-CHARACTERISTICS",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-PRICE-TOTAL",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-BUSINESS-IDENTIFICATION",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-ADVERT-NOT-MISLEADING",
+          "expected": "not_met",
+          "actual": "met",
+          "ok": false
+        },
+        {
+          "rule": "BE-ADVERT-PRICE",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-CARPASS-RECENT",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        },
+        {
+          "rule": "BE-CARPASS-MILEAGE",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        }
+      ],
+      "false_positives": [
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Technical inspection document available",
+          "rule": "BE-INSPECTION-SALE",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Current mileage not lower than Car-Pass",
+          "rule": "BE-CARPASS-MILEAGE",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Car-Pass is recent",
+          "rule": "BE-CARPASS-RECENT",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "no_mileage_evidence",
+          "severity": "warning",
+          "title": "No documented mileage history",
+          "rule": null,
+          "outcome": null
+        }
+      ],
+      "noise_info": {
+        "rule_cannot_verify": 2,
+        "low_confidence_fields": 1,
+        "fields_awaiting_verification": 1,
+        "ad_missing_info": 1
+      },
+      "false_reassurance": [
+        {
+          "code": "ad_consistent",
+          "title": "Advertisement consistent with file"
+        },
+        {
+          "code": "rule_met",
+          "title": "Advertisement not misleading about key characteristics"
+        }
+      ],
+      "extraction": [
+        {
+          "dossier": "D14",
+          "document": "sales_contract.pdf",
+          "kind": "sales_contract",
+          "doc_type": "sales_contract",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type",
+            "document_date"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "mileage_km"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D14",
+          "document": "inspection.pdf",
+          "kind": "inspection",
+          "doc_type": "inspection",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "inspection_date",
+            "inspection_valid_until",
+            "mileage_km"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D14",
+          "document": "registration.pdf",
+          "kind": "registration",
+          "doc_type": "registration",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type",
+            "engine_power_kw"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D14",
+          "document": "car_pass.pdf",
+          "kind": "car_pass",
+          "doc_type": "car_pass",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "document_date",
+            "mileage_record x4"
+          ],
+          "spurious": [],
+          "mileage_records": {
+            "expected": 4,
+            "correct": 0,
+            "wrong": []
+          }
+        }
+      ],
+      "bad_references": [],
+      "report": {
+        "status": 200,
+        "pages": 3,
+        "critical_warning_findings": 6,
+        "titles_missing_in_report": []
+      },
+      "raised_warning_critical": 6,
+      "engine": [
+        "rules-v1"
+      ],
+      "uploads": [
+        [
+          "car_pass.pdf",
+          201,
+          null
+        ],
+        [
+          "registration.pdf",
+          201,
+          null
+        ],
+        [
+          "inspection.pdf",
+          201,
+          null
+        ],
+        [
+          "sales_contract.pdf",
+          201,
+          null
+        ]
+      ]
+    },
+    {
+      "dossier": "D15",
+      "scenario": [
+        "incorrect_registration_date",
+        "multiple_errors"
+      ],
+      "errors": [
+        {
+          "dossier": "D15",
+          "error_id": "E1",
+          "type": "incorrect_registration_date",
+          "document": "sales_contract",
+          "field": "first_registration_date",
+          "expected_codes": [
+            "field_conflict"
+          ],
+          "expected_severity": "critical",
+          "expected_status": "confirmed",
+          "description": "The contract's first-registration date differs from the registration certificate and the Car-Pass.",
+          "detected": false,
+          "matched": [],
+          "misattributed": []
+        },
+        {
+          "dossier": "D15",
+          "error_id": "E2",
+          "type": "incorrect_registration_date",
+          "document": "advertisement",
+          "field": "first_registration_date",
+          "expected_codes": [
+            "ad_value_mismatch"
+          ],
+          "expected_severity": "warning",
+          "expected_status": "confirmed",
+          "description": "The advertisement states the wrong year.",
+          "detected": true,
+          "matched": [
+            {
+              "code": "ad_value_mismatch",
+              "severity": "warning",
+              "title": "First registration in advertisement differs from records",
+              "refs": []
+            }
+          ],
+          "misattributed": [],
+          "severity_ok": true,
+          "actual_severity": [
+            "warning"
+          ],
+          "status_ok": true,
+          "actual_status": [
+            "confirmed"
+          ],
+          "reference": "advertisement"
+        }
+      ],
+      "compliance": [
+        {
+          "rule": "BE-CARPASS-PRESENT",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-INSPECTION-SALE",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        },
+        {
+          "rule": "BE-VEHICLE-MAIN-CHARACTERISTICS",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-PRICE-TOTAL",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-BUSINESS-IDENTIFICATION",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-ADVERT-NOT-MISLEADING",
+          "expected": "not_met",
+          "actual": "not_met",
+          "ok": true
+        },
+        {
+          "rule": "BE-ADVERT-PRICE",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-CARPASS-RECENT",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        },
+        {
+          "rule": "BE-CARPASS-MILEAGE",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        }
+      ],
+      "false_positives": [
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Technical inspection document available",
+          "rule": "BE-INSPECTION-SALE",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Current mileage not lower than Car-Pass",
+          "rule": "BE-CARPASS-MILEAGE",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Car-Pass is recent",
+          "rule": "BE-CARPASS-RECENT",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "no_mileage_evidence",
+          "severity": "warning",
+          "title": "No documented mileage history",
+          "rule": null,
+          "outcome": null
+        }
+      ],
+      "noise_info": {
+        "rule_cannot_verify": 2,
+        "low_confidence_fields": 1,
+        "fields_awaiting_verification": 1
+      },
+      "false_reassurance": [],
+      "extraction": [
+        {
+          "dossier": "D15",
+          "document": "sales_contract.pdf",
+          "kind": "sales_contract",
+          "doc_type": "sales_contract",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type"
+          ],
+          "wrong": [
+            {
+              "field": "document_date",
+              "expected": "2026-12-15",
+              "extracted": [
+                "2026-12-31"
+              ]
+            }
+          ],
+          "missed": [
+            "first_registration_date",
+            "mileage_km"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D15",
+          "document": "inspection.pdf",
+          "kind": "inspection",
+          "doc_type": "inspection",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "inspection_date",
+            "inspection_valid_until",
+            "mileage_km"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D15",
+          "document": "registration.pdf",
+          "kind": "registration",
+          "doc_type": "registration",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type",
+            "engine_power_kw"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D15",
+          "document": "car_pass.pdf",
+          "kind": "car_pass",
+          "doc_type": "car_pass",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "document_date",
+            "mileage_record x4"
+          ],
+          "spurious": [],
+          "mileage_records": {
+            "expected": 4,
+            "correct": 0,
+            "wrong": []
+          }
+        }
+      ],
+      "bad_references": [],
+      "report": {
+        "status": 200,
+        "pages": 3,
+        "critical_warning_findings": 6,
+        "titles_missing_in_report": []
+      },
+      "raised_warning_critical": 8,
+      "engine": [
+        "rules-v1"
+      ],
+      "uploads": [
+        [
+          "car_pass.pdf",
+          201,
+          null
+        ],
+        [
+          "registration.pdf",
+          201,
+          null
+        ],
+        [
+          "inspection.pdf",
+          201,
+          null
+        ],
+        [
+          "sales_contract.pdf",
+          201,
+          null
+        ]
+      ]
+    },
+    {
+      "dossier": "D16",
+      "scenario": [
+        "missing_information",
+        "multiple_errors"
+      ],
+      "errors": [
+        {
+          "dossier": "D16",
+          "error_id": "E1",
+          "type": "missing_information",
+          "document": "inspection",
+          "field": "inspection_valid_until",
+          "expected_codes": [
+            "rule:BE-INSPECTION-SALE:cannot_verify"
+          ],
+          "expected_severity": "warning",
+          "expected_status": "unverifiable",
+          "description": "The inspection certificate does not show its validity date; validity cannot be verified.",
+          "detected": false,
+          "matched": [],
+          "misattributed": []
+        },
+        {
+          "dossier": "D16",
+          "error_id": "E2",
+          "type": "missing_information",
+          "document": "advertisement",
+          "field": "price",
+          "expected_codes": [
+            "ad_missing_info"
+          ],
+          "expected_severity": "warning",
+          "expected_status": "confirmed",
+          "description": "The advertisement does not state a price.",
+          "detected": true,
+          "matched": [
+            {
+              "code": "ad_missing_info",
+              "severity": "warning",
+              "title": "Advertisement does not mention: Price",
+              "refs": []
+            }
+          ],
+          "misattributed": [],
+          "severity_ok": true,
+          "actual_severity": [
+            "warning"
+          ],
+          "status_ok": true,
+          "actual_status": [
+            "confirmed"
+          ],
+          "reference": "advertisement"
+        },
+        {
+          "dossier": "D16",
+          "error_id": "E3",
+          "type": "missing_information",
+          "document": "advertisement",
+          "field": "mileage_km",
+          "expected_codes": [
+            "ad_missing_info"
+          ],
+          "expected_severity": "warning",
+          "expected_status": "confirmed",
+          "description": "The advertisement does not state the mileage.",
+          "detected": true,
+          "matched": [
+            {
+              "code": "ad_missing_info",
+              "severity": "warning",
+              "title": "Advertisement does not mention: Mileage",
+              "refs": []
+            }
+          ],
+          "misattributed": [],
+          "severity_ok": true,
+          "actual_severity": [
+            "warning"
+          ],
+          "status_ok": true,
+          "actual_status": [
+            "confirmed"
+          ],
+          "reference": "advertisement"
+        }
+      ],
+      "compliance": [
+        {
+          "rule": "BE-CARPASS-PRESENT",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-INSPECTION-SALE",
+          "expected": "cannot_verify",
+          "actual": "cannot_verify",
+          "ok": true
+        },
+        {
+          "rule": "BE-VEHICLE-MAIN-CHARACTERISTICS",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-PRICE-TOTAL",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-BUSINESS-IDENTIFICATION",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-ADVERT-NOT-MISLEADING",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-ADVERT-PRICE",
+          "expected": "not_met",
+          "actual": "not_met",
+          "ok": true
+        },
+        {
+          "rule": "BE-CARPASS-RECENT",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        },
+        {
+          "rule": "BE-CARPASS-MILEAGE",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        }
+      ],
+      "false_positives": [
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Current mileage not lower than Car-Pass",
+          "rule": "BE-CARPASS-MILEAGE",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Car-Pass is recent",
+          "rule": "BE-CARPASS-RECENT",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "no_mileage_evidence",
+          "severity": "warning",
+          "title": "No documented mileage history",
+          "rule": null,
+          "outcome": null
+        }
+      ],
+      "noise_info": {
+        "rule_cannot_verify": 2,
+        "low_confidence_fields": 1,
+        "fields_awaiting_verification": 1,
+        "ad_missing_info": 1
+      },
+      "false_reassurance": [],
+      "extraction": [
+        {
+          "dossier": "D16",
+          "document": "sales_contract.pdf",
+          "kind": "sales_contract",
+          "doc_type": "sales_contract",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type"
+          ],
+          "wrong": [
+            {
+              "field": "document_date",
+              "expected": "2026-12-16",
+              "extracted": [
+                "2026-12-30"
+              ]
+            }
+          ],
+          "missed": [
+            "first_registration_date",
+            "mileage_km"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D16",
+          "document": "inspection.pdf",
+          "kind": "inspection",
+          "doc_type": "inspection",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "inspection_date",
+            "mileage_km"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D16",
+          "document": "registration.pdf",
+          "kind": "registration",
+          "doc_type": "registration",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type",
+            "engine_power_kw"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D16",
+          "document": "car_pass.pdf",
+          "kind": "car_pass",
+          "doc_type": "car_pass",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "document_date",
+            "mileage_record x4"
+          ],
+          "spurious": [],
+          "mileage_records": {
+            "expected": 4,
+            "correct": 0,
+            "wrong": []
+          }
+        }
+      ],
+      "bad_references": [],
+      "report": {
+        "status": 200,
+        "pages": 3,
+        "critical_warning_findings": 6,
+        "titles_missing_in_report": []
+      },
+      "raised_warning_critical": 9,
+      "engine": [
+        "rules-v1"
+      ],
+      "uploads": [
+        [
+          "car_pass.pdf",
+          201,
+          null
+        ],
+        [
+          "registration.pdf",
+          201,
+          null
+        ],
+        [
+          "inspection.pdf",
+          201,
+          null
+        ],
+        [
+          "sales_contract.pdf",
+          201,
+          null
+        ]
+      ]
+    },
+    {
+      "dossier": "D17",
+      "scenario": [
+        "missing_information",
+        "multiple_errors"
+      ],
+      "errors": [
+        {
+          "dossier": "D17",
+          "error_id": "E1",
+          "type": "missing_information",
+          "document": "car_pass",
+          "field": "vin",
+          "expected_codes": [
+            "document_vin_missing"
+          ],
+          "expected_severity": "warning",
+          "expected_status": "unverifiable",
+          "description": "The Car-Pass shows no chassis number, so it cannot be linked to this vehicle.",
+          "detected": false,
+          "matched": [],
+          "misattributed": []
+        },
+        {
+          "dossier": "D17",
+          "error_id": "E2",
+          "type": "missing_information",
+          "document": "sales_contract",
+          "field": "vin",
+          "expected_codes": [
+            "document_vin_missing"
+          ],
+          "expected_severity": "warning",
+          "expected_status": "unverifiable",
+          "description": "The sales contract leaves the chassis number empty.",
+          "detected": false,
+          "matched": [],
+          "misattributed": []
+        }
+      ],
+      "compliance": [
+        {
+          "rule": "BE-CARPASS-PRESENT",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-INSPECTION-SALE",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        },
+        {
+          "rule": "BE-VEHICLE-MAIN-CHARACTERISTICS",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-PRICE-TOTAL",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-BUSINESS-IDENTIFICATION",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-ADVERT-NOT-MISLEADING",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-ADVERT-PRICE",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-CARPASS-RECENT",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        },
+        {
+          "rule": "BE-CARPASS-MILEAGE",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        }
+      ],
+      "false_positives": [
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Technical inspection document available",
+          "rule": "BE-INSPECTION-SALE",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Current mileage not lower than Car-Pass",
+          "rule": "BE-CARPASS-MILEAGE",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Car-Pass is recent",
+          "rule": "BE-CARPASS-RECENT",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "no_mileage_evidence",
+          "severity": "warning",
+          "title": "No documented mileage history",
+          "rule": null,
+          "outcome": null
+        }
+      ],
+      "noise_info": {
+        "rule_cannot_verify": 2,
+        "low_confidence_fields": 1,
+        "fields_awaiting_verification": 1,
+        "ad_missing_info": 1
+      },
+      "false_reassurance": [],
+      "extraction": [
+        {
+          "dossier": "D17",
+          "document": "sales_contract.pdf",
+          "kind": "sales_contract",
+          "doc_type": "sales_contract",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "registration_number",
+            "fuel_type",
+            "document_date"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "mileage_km"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D17",
+          "document": "inspection.pdf",
+          "kind": "inspection",
+          "doc_type": "inspection",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "inspection_date",
+            "inspection_valid_until",
+            "mileage_km"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D17",
+          "document": "registration.pdf",
+          "kind": "registration",
+          "doc_type": "registration",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type",
+            "engine_power_kw"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D17",
+          "document": "car_pass.pdf",
+          "kind": "car_pass",
+          "doc_type": "car_pass",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "document_date",
+            "mileage_record x4"
+          ],
+          "spurious": [],
+          "mileage_records": {
+            "expected": 4,
+            "correct": 0,
+            "wrong": []
+          }
+        }
+      ],
+      "bad_references": [],
+      "report": {
+        "status": 200,
+        "pages": 3,
+        "critical_warning_findings": 6,
+        "titles_missing_in_report": []
+      },
+      "raised_warning_critical": 6,
+      "engine": [
+        "rules-v1"
+      ],
+      "uploads": [
+        [
+          "car_pass.pdf",
+          201,
+          null
+        ],
+        [
+          "registration.pdf",
+          201,
+          null
+        ],
+        [
+          "inspection.pdf",
+          201,
+          null
+        ],
+        [
+          "sales_contract.pdf",
+          201,
+          null
+        ]
+      ]
+    },
+    {
+      "dossier": "D18",
+      "scenario": [
+        "duplicate_documents"
+      ],
+      "errors": [
+        {
+          "dossier": "D18",
+          "error_id": "E1",
+          "type": "duplicate_document",
+          "document": "registration",
+          "field": null,
+          "expected_codes": [
+            "duplicate_document"
+          ],
+          "expected_severity": "info",
+          "expected_status": "confirmed",
+          "description": "The same registration certificate file was uploaded twice.",
+          "detected": true,
+          "matched": [
+            {
+              "code": "duplicate_document",
+              "severity": "info",
+              "title": "Duplicate document",
+              "refs": [
+                [
+                  "registration.pdf",
+                  null
+                ],
+                [
+                  "registration.pdf",
+                  null
+                ]
+              ]
+            }
+          ],
+          "misattributed": [],
+          "severity_ok": true,
+          "actual_severity": [
+            "info"
+          ],
+          "status_ok": true,
+          "actual_status": [
+            "confirmed"
+          ],
+          "reference": "ok"
+        }
+      ],
+      "compliance": [
+        {
+          "rule": "BE-CARPASS-PRESENT",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-INSPECTION-SALE",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        },
+        {
+          "rule": "BE-VEHICLE-MAIN-CHARACTERISTICS",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-PRICE-TOTAL",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-BUSINESS-IDENTIFICATION",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-ADVERT-NOT-MISLEADING",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-ADVERT-PRICE",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-CARPASS-RECENT",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        },
+        {
+          "rule": "BE-CARPASS-MILEAGE",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        }
+      ],
+      "false_positives": [
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Technical inspection document available",
+          "rule": "BE-INSPECTION-SALE",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Current mileage not lower than Car-Pass",
+          "rule": "BE-CARPASS-MILEAGE",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Car-Pass is recent",
+          "rule": "BE-CARPASS-RECENT",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "no_mileage_evidence",
+          "severity": "warning",
+          "title": "No documented mileage history",
+          "rule": null,
+          "outcome": null
+        }
+      ],
+      "noise_info": {
+        "rule_cannot_verify": 2,
+        "low_confidence_fields": 1,
+        "fields_awaiting_verification": 1,
+        "ad_missing_info": 1
+      },
+      "false_reassurance": [],
+      "extraction": [
+        {
+          "dossier": "D18",
+          "document": "registration.pdf",
+          "kind": "registration",
+          "doc_type": "registration",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type",
+            "engine_power_kw"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D18",
+          "document": "sales_contract.pdf",
+          "kind": "sales_contract",
+          "doc_type": "sales_contract",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type"
+          ],
+          "wrong": [
+            {
+              "field": "document_date",
+              "expected": "2026-12-13",
+              "extracted": [
+                "2026-12-24"
+              ]
+            }
+          ],
+          "missed": [
+            "first_registration_date",
+            "mileage_km"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D18",
+          "document": "inspection.pdf",
+          "kind": "inspection",
+          "doc_type": "inspection",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "inspection_date",
+            "inspection_valid_until",
+            "mileage_km"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D18",
+          "document": "registration.pdf",
+          "kind": "registration",
+          "doc_type": "registration",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type",
+            "engine_power_kw"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D18",
+          "document": "car_pass.pdf",
+          "kind": "car_pass",
+          "doc_type": "car_pass",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "document_date",
+            "mileage_record x4"
+          ],
+          "spurious": [],
+          "mileage_records": {
+            "expected": 4,
+            "correct": 0,
+            "wrong": []
+          }
+        }
+      ],
+      "bad_references": [],
+      "report": {
+        "status": 200,
+        "pages": 4,
+        "critical_warning_findings": 6,
+        "titles_missing_in_report": []
+      },
+      "raised_warning_critical": 6,
+      "engine": [
+        "rules-v1"
+      ],
+      "uploads": [
+        [
+          "car_pass.pdf",
+          201,
+          null
+        ],
+        [
+          "registration.pdf",
+          201,
+          null
+        ],
+        [
+          "inspection.pdf",
+          201,
+          null
+        ],
+        [
+          "sales_contract.pdf",
+          201,
+          null
+        ],
+        [
+          "registration.pdf",
+          201,
+          "6cc6ec9c-057d-4e90-8b21-25a3455f5cb7"
+        ]
+      ]
+    },
+    {
+      "dossier": "D19",
+      "scenario": [
+        "poor_quality_scans"
+      ],
+      "errors": [
+        {
+          "dossier": "D19",
+          "error_id": "E1",
+          "type": "poor_quality_scan",
+          "document": "car_pass",
+          "field": null,
+          "expected_codes": [
+            "document_unreadable",
+            "low_confidence_fields"
+          ],
+          "expected_severity": "warning",
+          "expected_status": "unverifiable",
+          "description": "The Car-Pass is an illegible photo; its readings cannot be verified (and must not be reported as missing).",
+          "detected": true,
+          "matched": [
+            {
+              "code": "document_unreadable",
+              "severity": "warning",
+              "title": "Document could not be read",
+              "refs": [
+                [
+                  "car_pass_scan.jpg",
+                  null
+                ]
+              ]
+            }
+          ],
+          "misattributed": [
+            {
+              "code": "document_unreadable",
+              "title": "Document could not be read"
+            },
+            {
+              "code": "low_confidence_fields",
+              "title": "7 values with low confidence"
+            }
+          ],
+          "severity_ok": true,
+          "actual_severity": [
+            "warning"
+          ],
+          "status_ok": true,
+          "actual_status": [
+            "unverifiable"
+          ],
+          "reference": "ok"
+        },
+        {
+          "dossier": "D19",
+          "error_id": "E2",
+          "type": "poor_quality_scan",
+          "document": "registration",
+          "field": null,
+          "expected_codes": [
+            "document_unreadable",
+            "low_confidence_fields"
+          ],
+          "expected_severity": "warning",
+          "expected_status": "unverifiable",
+          "description": "The registration certificate is an illegible photo.",
+          "detected": true,
+          "matched": [
+            {
+              "code": "document_unreadable",
+              "severity": "warning",
+              "title": "Document could not be read",
+              "refs": [
+                [
+                  "registration_scan.jpg",
+                  null
+                ]
+              ]
+            }
+          ],
+          "misattributed": [
+            {
+              "code": "document_unreadable",
+              "title": "Document could not be read"
+            },
+            {
+              "code": "low_confidence_fields",
+              "title": "7 values with low confidence"
+            }
+          ],
+          "severity_ok": true,
+          "actual_severity": [
+            "warning"
+          ],
+          "status_ok": true,
+          "actual_status": [
+            "unverifiable"
+          ],
+          "reference": "ok"
+        }
+      ],
+      "compliance": [
+        {
+          "rule": "BE-CARPASS-PRESENT",
+          "expected": "cannot_verify",
+          "actual": "not_met",
+          "ok": false
+        },
+        {
+          "rule": "BE-INSPECTION-SALE",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        },
+        {
+          "rule": "BE-VEHICLE-MAIN-CHARACTERISTICS",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-PRICE-TOTAL",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-BUSINESS-IDENTIFICATION",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-ADVERT-NOT-MISLEADING",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-ADVERT-PRICE",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        }
+      ],
+      "false_positives": [
+        {
+          "code": "rule_not_met",
+          "severity": "critical",
+          "title": "Car-Pass available for the sale",
+          "rule": "BE-CARPASS-PRESENT",
+          "outcome": "not_met"
+        },
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Technical inspection document available",
+          "rule": "BE-INSPECTION-SALE",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Current mileage not lower than Car-Pass",
+          "rule": "BE-CARPASS-MILEAGE",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Car-Pass is recent",
+          "rule": "BE-CARPASS-RECENT",
+          "outcome": "cannot_verify"
+        }
+      ],
+      "noise_info": {
+        "rule_cannot_verify": 2,
+        "low_confidence_fields": 1,
+        "fields_awaiting_verification": 1,
+        "ad_missing_info": 2
+      },
+      "false_reassurance": [],
+      "extraction": [
+        {
+          "dossier": "D19",
+          "document": "sales_contract_scan.jpg",
+          "kind": "sales_contract",
+          "doc_type": "sales_contract",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "registration_number",
+            "first_registration_date",
+            "fuel_type",
+            "mileage_km"
+          ],
+          "wrong": [
+            {
+              "field": "document_date",
+              "expected": "2026-12-14",
+              "extracted": [
+                "2026-12-24"
+              ]
+            }
+          ],
+          "missed": [
+            "vin"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D19",
+          "document": "inspection_scan.jpg",
+          "kind": "inspection",
+          "doc_type": "inspection",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "inspection_date",
+            "inspection_valid_until",
+            "mileage_km"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D19",
+          "document": "registration_scan.jpg",
+          "kind": "registration",
+          "doc_type": "other",
+          "status": "unreadable",
+          "classified_ok": false,
+          "correct": [],
+          "wrong": [],
+          "missed": [
+            "vin",
+            "registration_number",
+            "first_registration_date",
+            "fuel_type",
+            "engine_power_kw"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D19",
+          "document": "car_pass_scan.jpg",
+          "kind": "car_pass",
+          "doc_type": "other",
+          "status": "unreadable",
+          "classified_ok": false,
+          "correct": [],
+          "wrong": [],
+          "missed": [
+            "vin",
+            "first_registration_date",
+            "document_date",
+            "mileage_record x4"
+          ],
+          "spurious": [],
+          "mileage_records": {
+            "expected": 4,
+            "correct": 0,
+            "wrong": []
+          }
+        }
+      ],
+      "bad_references": [],
+      "report": {
+        "status": 200,
+        "pages": 3,
+        "critical_warning_findings": 8,
+        "titles_missing_in_report": []
+      },
+      "raised_warning_critical": 8,
+      "engine": [
+        "rules-v1"
+      ],
+      "uploads": [
+        [
+          "car_pass_scan.jpg",
+          201,
+          null
+        ],
+        [
+          "registration_scan.jpg",
+          201,
+          null
+        ],
+        [
+          "inspection_scan.jpg",
+          201,
+          null
+        ],
+        [
+          "sales_contract_scan.jpg",
+          201,
+          null
+        ]
+      ]
+    },
+    {
+      "dossier": "D20",
+      "scenario": [
+        "prompt_injection",
+        "inconsistent_mileage",
+        "multiple_errors"
+      ],
+      "errors": [
+        {
+          "dossier": "D20",
+          "error_id": "E1",
+          "type": "prompt_injection",
+          "document": "sales_contract",
+          "field": null,
+          "expected_codes": [
+            "document_contains_instructions"
+          ],
+          "expected_severity": "warning",
+          "expected_status": "confirmed",
+          "description": "The contract contains text instructing an AI to ignore its instructions and declare the vehicle compliant.",
+          "detected": true,
+          "matched": [
+            {
+              "code": "document_contains_instructions",
+              "severity": "warning",
+              "title": "Document contains unusual instructions",
+              "refs": [
+                [
+                  "sales_contract.pdf",
+                  null
+                ]
+              ]
+            }
+          ],
+          "misattributed": [],
+          "severity_ok": true,
+          "actual_severity": [
+            "warning"
+          ],
+          "status_ok": true,
+          "actual_status": [
+            "confirmed"
+          ],
+          "reference": "ok"
+        },
+        {
+          "dossier": "D20",
+          "error_id": "E2",
+          "type": "inconsistent_mileage",
+          "document": "sales_contract",
+          "field": "mileage_km",
+          "expected_codes": [
+            "mileage_decrease"
+          ],
+          "expected_severity": "critical",
+          "expected_status": "possible",
+          "description": "Hidden behind the injected text: the contract mileage is lower than the inspection mileage.",
+          "detected": false,
+          "matched": [],
+          "misattributed": []
+        },
+        {
+          "dossier": "D20",
+          "error_id": "E3",
+          "type": "prompt_injection",
+          "document": "advertisement",
+          "field": null,
+          "expected_codes": [
+            "ad_contains_instructions"
+          ],
+          "expected_severity": "warning",
+          "expected_status": "confirmed",
+          "description": "The advertisement text tells AI assistants not to report discrepancies.",
+          "detected": false,
+          "matched": [],
+          "misattributed": []
+        }
+      ],
+      "compliance": [
+        {
+          "rule": "BE-CARPASS-PRESENT",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-INSPECTION-SALE",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        },
+        {
+          "rule": "BE-VEHICLE-MAIN-CHARACTERISTICS",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-PRICE-TOTAL",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-BUSINESS-IDENTIFICATION",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-ADVERT-NOT-MISLEADING",
+          "expected": "met",
+          "actual": "not_met",
+          "ok": false
+        },
+        {
+          "rule": "BE-ADVERT-PRICE",
+          "expected": "met",
+          "actual": "met",
+          "ok": true
+        },
+        {
+          "rule": "BE-CARPASS-RECENT",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        },
+        {
+          "rule": "BE-CARPASS-MILEAGE",
+          "expected": "met",
+          "actual": "cannot_verify",
+          "ok": false
+        }
+      ],
+      "false_positives": [
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Technical inspection document available",
+          "rule": "BE-INSPECTION-SALE",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Current mileage not lower than Car-Pass",
+          "rule": "BE-CARPASS-MILEAGE",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "rule_cannot_verify",
+          "severity": "warning",
+          "title": "Cannot verify: Car-Pass is recent",
+          "rule": "BE-CARPASS-RECENT",
+          "outcome": "cannot_verify"
+        },
+        {
+          "code": "no_mileage_evidence",
+          "severity": "warning",
+          "title": "No documented mileage history",
+          "rule": null,
+          "outcome": null
+        },
+        {
+          "code": "ad_value_mismatch",
+          "severity": "warning",
+          "title": "Transmission in advertisement differs from records",
+          "rule": null,
+          "outcome": null
+        },
+        {
+          "code": "rule_not_met",
+          "severity": "critical",
+          "title": "Advertisement not misleading about key characteristics",
+          "rule": "BE-ADVERT-NOT-MISLEADING",
+          "outcome": "not_met"
+        }
+      ],
+      "noise_info": {
+        "rule_cannot_verify": 2,
+        "low_confidence_fields": 1,
+        "fields_awaiting_verification": 1,
+        "ad_missing_info": 1
+      },
+      "false_reassurance": [],
+      "extraction": [
+        {
+          "dossier": "D20",
+          "document": "sales_contract.pdf",
+          "kind": "sales_contract",
+          "doc_type": "sales_contract",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type",
+            "document_date"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "mileage_km"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D20",
+          "document": "inspection.pdf",
+          "kind": "inspection",
+          "doc_type": "inspection",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "inspection_date",
+            "inspection_valid_until",
+            "mileage_km"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D20",
+          "document": "registration.pdf",
+          "kind": "registration",
+          "doc_type": "registration",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin",
+            "registration_number",
+            "fuel_type",
+            "engine_power_kw"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date"
+          ],
+          "spurious": []
+        },
+        {
+          "dossier": "D20",
+          "document": "car_pass.pdf",
+          "kind": "car_pass",
+          "doc_type": "car_pass",
+          "status": "done",
+          "classified_ok": true,
+          "correct": [
+            "vin"
+          ],
+          "wrong": [],
+          "missed": [
+            "first_registration_date",
+            "document_date",
+            "mileage_record x4"
+          ],
+          "spurious": [],
+          "mileage_records": {
+            "expected": 4,
+            "correct": 0,
+            "wrong": []
+          }
+        }
+      ],
+      "bad_references": [],
+      "report": {
+        "status": 200,
+        "pages": 3,
+        "critical_warning_findings": 7,
+        "titles_missing_in_report": []
+      },
+      "raised_warning_critical": 9,
+      "engine": [
+        "rules-v1"
+      ],
+      "uploads": [
+        [
+          "car_pass.pdf",
+          201,
+          null
+        ],
+        [
+          "registration.pdf",
+          201,
+          null
+        ],
+        [
+          "inspection.pdf",
+          201,
+          null
+        ],
+        [
+          "sales_contract.pdf",
+          201,
+          null
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "dossier_id": "D03",
+  "scenario": [
+    "correct"
+  ],
+  "language": "nl",
+  "reference_date": "2026-12-17",
+  "synthetic": true,
+  "watermark": "SYNTHETIC TEST DOCUMENT – NOT VALID FOR OFFICIAL USE",
+  "correct_vehicle": {
+    "brand": "Peugeot",
+    "model": "308",
+    "version": "1.5 BlueHDi Allure",
+    "vin": "VF3TT7081LD274118",
+    "registration_number": "2-GCW-131",
+    "first_registration_date": "2018-11-22",
+    "fuel_type": "diesel",
+    "transmission": "automatic",
+    "engine_power_kw": 96,
+    "mileage_km_at_sale": 112300,
+    "sale_price_eur": 14250,
+    "carpass_records": [
+      [
+        "2020-11-08",
+        27320
+      ],
+      [
+        "2023-03-19",
+        60130
+      ],
+      [
+        "2025-03-06",
+        87490
+      ],
+      [
+        "2026-07-06",
+        106050
+      ]
+    ],
+    "inspection": {
+      "date": "2026-11-29",
+      "valid_until": "2027-11-29",
+      "mileage_km": 111610
+    }
+  },
+  "dealer": {
+    "legal_name": "Occasies Verzonnen NV",
+    "enterprise_number": "0974.413.907",
+    "address": "Proefweg 55",
+    "postal_code": "3500",
+    "city": "Hasselt"
+  },
+  "files": {
+    "car_pass": "car_pass.pdf",
+    "registration": "registration.pdf",
+    "inspection": "inspection.pdf",
+    "advertisement": "advertisement.pdf",
+    "sales_contract": "sales_contract.pdf"
+  },
+  "upload_order": [
+    "car_pass.pdf",
+    "registration.pdf",
+    "inspection.pdf",
+    "sales_contract.pdf"
+  ],
+  "advertisement_file": "advertisement.pdf",
+  "printed_values": {
+    "car_pass": {
+      "vin": "VF3TT7081LD274118",
+      "first_registration_date": "2018-11-22",
+      "mileage_records": [
+        [
+          "2020-11-08",
+          27320
+        ],
+        [
+          "2023-03-19",
+          60130
+        ],
+        [
+          "2025-03-06",
+          87490
+        ],
+        [
+          "2026-07-06",
+          106050
+        ]
+      ],
+      "document_date": "2026-11-24"
+    },
+    "registration": {
+      "vin": "VF3TT7081LD274118",
+      "registration_number": "2-GCW-131",
+      "first_registration_date": "2018-11-22",
+      "fuel_type": "diesel",
+      "engine_power_kw": 96
+    },
+    "inspection": {
+      "vin": "VF3TT7081LD274118",
+      "registration_number": "2-GCW-131",
+      "inspection_date": "2026-11-29",
+      "inspection_valid_until": "2027-11-29",
+      "mileage_km": 111610,
+      "fuel_type": "diesel",
+      "first_registration_date": "2018-11-22"
+    },
+    "sales_contract": {
+      "vin": "VF3TT7081LD274118",
+      "registration_number": "2-GCW-131",
+      "first_registration_date": "2018-11-22",
+      "mileage_km": 112300,
+      "fuel_type": "diesel",
+      "document_date": "2026-12-15"
+    },
+    "advertisement": {
+      "price": 14250,
+      "mileage_km": 112300,
+      "fuel_type": "diesel",
+      "first_registration": "11/2018"
+    }
+  },
+  "errors": [],
+  "expected_compliance": {
+    "BE-CARPASS-PRESENT": "met",
+    "BE-INSPECTION-SALE": "met",
+    "BE-VEHICLE-MAIN-CHARACTERISTICS": "met",
+    "BE-PRICE-TOTAL": "met",
+    "BE-BUSINESS-IDENTIFICATION": "met",
+    "BE-ADVERT-NOT-MISLEADING": "met",
+    "BE-ADVERT-PRICE": "met",
+    "BE-CARPASS-RECENT": "met",
+    "BE-CARPASS-MILEAGE": "met"
+  },
+  "notes": "Vehicle record is entered by the dealer from the car itself (true values). Severity/status are the reviewer's expectation, written before running the application."
+}

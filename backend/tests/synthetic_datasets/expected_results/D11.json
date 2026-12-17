@@ -1,0 +1,172 @@
+{
+  "dossier_id": "D11",
+  "scenario": [
+    "expired_inspection",
+    "incorrect_registration_date",
+    "multiple_errors"
+  ],
+  "language": "fr",
+  "reference_date": "2026-12-17",
+  "synthetic": true,
+  "watermark": "SYNTHETIC TEST DOCUMENT – NOT VALID FOR OFFICIAL USE",
+  "correct_vehicle": {
+    "brand": "Opel",
+    "model": "Corsa",
+    "version": "1.2 Edition",
+    "vin": "W0LL07RR8NG552057",
+    "registration_number": "2-CWF-693",
+    "first_registration_date": "2019-02-25",
+    "fuel_type": "petrol",
+    "transmission": "manual",
+    "engine_power_kw": 55,
+    "mileage_km_at_sale": 61800,
+    "sale_price_eur": 10900,
+    "carpass_records": [
+      [
+        "2021-01-18",
+        15020
+      ],
+      [
+        "2023-05-01",
+        33070
+      ],
+      [
+        "2025-03-25",
+        48110
+      ],
+      [
+        "2026-07-09",
+        58310
+      ]
+    ],
+    "inspection": {
+      "date": "2026-11-29",
+      "valid_until": "2027-11-29",
+      "mileage_km": 61410
+    }
+  },
+  "dealer": {
+    "legal_name": "Auto Imaginaire SRL",
+    "enterprise_number": "0476.636.151",
+    "address": "Rue Inventée 7",
+    "postal_code": "5000",
+    "city": "Namur"
+  },
+  "files": {
+    "car_pass": "car_pass.pdf",
+    "registration": "registration.pdf",
+    "inspection": "inspection.pdf",
+    "advertisement": "advertisement.pdf",
+    "sales_contract": "sales_contract.pdf"
+  },
+  "upload_order": [
+    "car_pass.pdf",
+    "registration.pdf",
+    "inspection.pdf",
+    "sales_contract.pdf"
+  ],
+  "advertisement_file": "advertisement.pdf",
+  "printed_values": {
+    "car_pass": {
+      "vin": "W0LL07RR8NG552057",
+      "first_registration_date": "2019-02-25",
+      "mileage_records": [
+        [
+          "2021-01-18",
+          15020
+        ],
+        [
+          "2023-05-01",
+          33070
+        ],
+        [
+          "2025-03-25",
+          48110
+        ],
+        [
+          "2026-07-09",
+          58310
+        ]
+      ],
+      "document_date": "2026-12-06"
+    },
+    "registration": {
+      "vin": "W0LL07RR8NG552057",
+      "registration_number": "2-CWF-693",
+      "first_registration_date": "2019-02-25",
+      "fuel_type": "petrol",
+      "engine_power_kw": 55
+    },
+    "inspection": {
+      "vin": "W0LL07RR8NG552057",
+      "registration_number": "2-CWF-693",
+      "inspection_date": "2025-10-02",
+      "inspection_valid_until": "2026-10-02",
+      "mileage_km": 49010,
+      "fuel_type": "petrol",
+      "first_registration_date": "2019-02-25"
+    },
+    "sales_contract": {
+      "vin": "W0LL07RR8NG552057",
+      "registration_number": "2-CWF-693",
+      "first_registration_date": "2020-02-25",
+      "mileage_km": 61800,
+      "fuel_type": "petrol",
+      "document_date": "2026-12-16"
+    },
+    "advertisement": {
+      "price": 10900,
+      "mileage_km": 61800,
+      "fuel_type": "petrol",
+      "first_registration": "02/2019"
+    }
+  },
+  "errors": [
+    {
+      "id": "E1",
+      "type": "expired_inspection",
+      "document": "inspection",
+      "field": "inspection_valid_until",
+      "value_in_document": "02/10/2026",
+      "correct_value": "valid on the sale date",
+      "expected_finding": {
+        "codes": [
+          "inspection_expired",
+          "rule:BE-INSPECTION-SALE:not_met"
+        ]
+      },
+      "expected_severity": "critical",
+      "expected_status": "confirmed",
+      "description": "The inspection certificate is expired."
+    },
+    {
+      "id": "E2",
+      "type": "incorrect_registration_date",
+      "document": "sales_contract",
+      "field": "first_registration_date",
+      "value_in_document": "25/02/2020",
+      "correct_value": "25/02/2019",
+      "expected_finding": {
+        "codes": [
+          "field_conflict"
+        ],
+        "on_field": "first_registration_date"
+      },
+      "expected_severity": "critical",
+      "expected_status": "confirmed",
+      "description": "The sales contract states a first-registration date one year later than the registration certificate."
+    }
+  ],
+  "expected_compliance": {
+    "BE-CARPASS-PRESENT": "met",
+    "BE-INSPECTION-SALE": "not_met",
+    "BE-VEHICLE-MAIN-CHARACTERISTICS": "met",
+    "BE-PRICE-TOTAL": "met",
+    "BE-BUSINESS-IDENTIFICATION": "met",
+    "BE-ADVERT-NOT-MISLEADING": "met",
+    "BE-ADVERT-PRICE": "met",
+    "BE-CARPASS-RECENT": "met",
+    "BE-CARPASS-MILEAGE": "met"
+  },
+  "notes": "Vehicle record is entered by the dealer from the car itself (true values). Severity/status are the reviewer's expectation, written before running the application."
+}

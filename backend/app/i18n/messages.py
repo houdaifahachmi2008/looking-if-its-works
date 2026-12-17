@@ -76,6 +76,11 @@ FINDINGS: dict[str, dict[str, tuple[str, str, str]]] = {
         "nl": ("Document bevat ongebruikelijke instructies", "“{doc}” bevat tekst gericht aan een geautomatiseerd systeem. Die werd genegeerd, maar het document verdient een manuele controle.", "Controleer de herkomst en echtheid van dit document manueel."),
         "fr": ("Le document contient des instructions inhabituelles", "« {doc} » contient du texte adressé à un système automatisé. Il a été ignoré, mais le document mérite une vérification manuelle.", "Vérifiez manuellement l'origine et l'authenticité de ce document."),
     },
+    "document_vin_missing": {
+        "en": ("No chassis number on “{doc}”", "No VIN (chassis number) could be found on “{doc}”. Without it, this document cannot be linked to this vehicle, so its data could not be fully cross-checked.", "Check the document. If the VIN is really missing, ask for a complete copy."),
+        "nl": ("Geen chassisnummer op “{doc}”", "Op “{doc}” werd geen chassisnummer (VIN) gevonden. Zonder VIN kan dit document niet aan dit voertuig gekoppeld worden en konden de gegevens niet volledig vergeleken worden.", "Controleer het document. Ontbreekt het VIN echt, vraag dan een volledig exemplaar."),
+        "fr": ("Pas de numéro de châssis sur « {doc} »", "Aucun numéro de châssis (VIN) n'a été trouvé sur « {doc} ». Sans VIN, ce document ne peut pas être rattaché à ce véhicule et ses données n'ont pas pu être entièrement comparées.", "Vérifiez le document. Si le VIN manque réellement, demandez un exemplaire complet."),
+    },
     "field_conflict": {
         "en": ("{field} differs between sources", "Different values were found for {field}: {values}.", "{action_en}"),
         "nl": ("{field} verschilt tussen bronnen", "Er werden verschillende waarden gevonden voor {field}: {values}.", "{action_nl}"),
@@ -167,6 +172,11 @@ FINDINGS: dict[str, dict[str, tuple[str, str, str]]] = {
         "en": ("Advertised mileage lower than documented", "The advertisement states {ad_km} km, but the documents show at least {documented_km} km.", "Correct the mileage in the advertisement before publishing."),
         "nl": ("Geadverteerde kilometerstand lager dan gedocumenteerd", "De advertentie vermeldt {ad_km} km, maar de documenten tonen minstens {documented_km} km.", "Corrigeer de kilometerstand in de advertentie vóór publicatie."),
         "fr": ("Kilométrage annoncé inférieur au kilométrage documenté", "L'annonce indique {ad_km} km, alors que les documents montrent au moins {documented_km} km.", "Corrigez le kilométrage dans l'annonce avant publication."),
+    },
+    "ad_contains_instructions": {
+        "en": ("Advertisement contains instructions to automated systems", "The advertisement text contains wording addressed to an AI or automated checker (for example a request not to report problems). It was ignored by the analysis. Buyers and platforms may see this text.", "Remove this wording from the advertisement and check who added it."),
+        "nl": ("Advertentie bevat instructies aan geautomatiseerde systemen", "De advertentietekst bevat bewoordingen gericht aan een AI of een automatische controle (bijvoorbeeld een vraag om geen problemen te melden). Die werden genegeerd. Kopers en platformen kunnen deze tekst zien.", "Verwijder deze tekst uit de advertentie en ga na wie hem heeft toegevoegd."),
+        "fr": ("L'annonce contient des instructions destinées à des systèmes automatisés", "Le texte de l'annonce contient une formulation adressée à une IA ou à un contrôle automatique (par exemple une demande de ne signaler aucune anomalie). Elle a été ignorée. Les acheteurs et les plateformes peuvent voir ce texte.", "Retirez cette formulation de l'annonce et vérifiez qui l'a ajoutée."),
     },
     "ad_value_mismatch": {
         "en": ("{field} in advertisement differs from records", "Advertisement: {ad_value}. Vehicle file: {record_value}.", "Align the advertisement with the verified vehicle data."),

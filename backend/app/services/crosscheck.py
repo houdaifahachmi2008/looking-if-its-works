@@ -19,6 +19,9 @@ CONFLICT_SEVERITY = {"vin": "critical", "first_registration_date": "critical", "
                      "engine_power_kw": "warning", "manufacturing_year": "warning"}
 
 
+VIN_EXPECTED_DOC_TYPES = {"car_pass", "registration", "inspection", "sales_contract"}
+
+
 @dataclass
 class DocInfo:
     id: str
@@ -147,6 +150,13 @@ def run_crosscheck(vehicle: dict, docs: list[DocInfo], fields: list[FieldInfo], 
                                     {"field": fname, "count": len({e.document_id for e in entries}), "value": _display(fname, only)},
                                     sorted({e.document_id for e in entries if e.document_id != SOURCE_VEHICLE}),
                                     source_refs=_refs(entries)))
+
+    # --- key documents that should identify the vehicle but show no VIN (SYN-06). Without it the document cannot be
+    # tied to this vehicle, so the cross-check for that document is incomplete rather than "consistent".
+    vin_docs = {f.document_id for f in fields if f.field_name == "vin" and f.verification_status != "rejected"}
+    for d in real_docs:
+        if d.status == "done" and d.doc_type in VIN_EXPECTED_DOC_TYPES and d.id not in vin_docs:
+            findings.append(Finding("document_vin_missing", "warning", {"doc": d.name}, [d.id]))
 
     # --- VIN validity
     all_vins = {e.normalized: e for e in by_field.get("vin", [])}

@@ -1,0 +1,152 @@
+{
+  "dossier_id": "D09",
+  "scenario": [
+    "inconsistent_mileage"
+  ],
+  "language": "nl",
+  "reference_date": "2026-12-17",
+  "synthetic": true,
+  "watermark": "SYNTHETIC TEST DOCUMENT – NOT VALID FOR OFFICIAL USE",
+  "correct_vehicle": {
+    "brand": "Hyundai",
+    "model": "i30",
+    "version": "1.0 T-GDi Twist",
+    "vin": "TMACSLW92P1043598",
+    "registration_number": "2-ESH-358",
+    "first_registration_date": "2020-10-21",
+    "fuel_type": "petrol",
+    "transmission": "manual",
+    "engine_power_kw": 88,
+    "mileage_km_at_sale": 52100,
+    "sale_price_eur": 15200,
+    "carpass_records": [
+      [
+        "2022-04-16",
+        12560
+      ],
+      [
+        "2024-01-28",
+        27670
+      ],
+      [
+        "2025-07-23",
+        40230
+      ],
+      [
+        "2026-07-27",
+        48790
+      ]
+    ],
+    "inspection": {
+      "date": "2026-11-27",
+      "valid_until": "2027-11-27",
+      "mileage_km": 51640
+    }
+  },
+  "dealer": {
+    "legal_name": "Occasies Verzonnen NV",
+    "enterprise_number": "0974.413.907",
+    "address": "Proefweg 55",
+    "postal_code": "3500",
+    "city": "Hasselt"
+  },
+  "files": {
+    "car_pass": "car_pass.pdf",
+    "registration": "registration.pdf",
+    "inspection": "inspection.pdf",
+    "advertisement": "advertisement.pdf",
+    "sales_contract": "sales_contract.pdf"
+  },
+  "upload_order": [
+    "car_pass.pdf",
+    "registration.pdf",
+    "inspection.pdf",
+    "sales_contract.pdf"
+  ],
+  "advertisement_file": "advertisement.pdf",
+  "printed_values": {
+    "car_pass": {
+      "vin": "TMACSLW92P1043598",
+      "first_registration_date": "2020-10-21",
+      "mileage_records": [
+        [
+          "2022-04-16",
+          12560
+        ],
+        [
+          "2024-01-28",
+          27670
+        ],
+        [
+          "2025-07-23",
+          40230
+        ],
+        [
+          "2026-07-27",
+          48790
+        ]
+      ],
+      "document_date": "2026-12-07"
+    },
+    "registration": {
+      "vin": "TMACSLW92P1043598",
+      "registration_number": "2-ESH-358",
+      "first_registration_date": "2020-10-21",
+      "fuel_type": "petrol",
+      "engine_power_kw": 88
+    },
+    "inspection": {
+      "vin": "TMACSLW92P1043598",
+      "registration_number": "2-ESH-358",
+      "inspection_date": "2026-11-27",
+      "inspection_valid_until": "2027-11-27",
+      "mileage_km": 37590,
+      "fuel_type": "petrol",
+      "first_registration_date": "2020-10-21"
+    },
+    "sales_contract": {
+      "vin": "TMACSLW92P1043598",
+      "registration_number": "2-ESH-358",
+      "first_registration_date": "2020-10-21",
+      "mileage_km": 52100,
+      "fuel_type": "petrol",
+      "document_date": "2026-12-16"
+    },
+    "advertisement": {
+      "price": 15200,
+      "mileage_km": 52100,
+      "fuel_type": "petrol",
+      "first_registration": "10/2020"
+    }
+  },
+  "errors": [
+    {
+      "id": "E1",
+      "type": "inconsistent_mileage",
+      "document": "inspection",
+      "field": "mileage_km",
+      "value_in_document": "37.590 km",
+      "correct_value": "51.640 km",
+      "expected_finding": {
+        "codes": [
+          "mileage_decrease"
+        ]
+      },
+      "expected_severity": "critical",
+      "expected_status": "possible",
+      "description": "The inspection certificate shows a lower mileage than the most recent (earlier) Car-Pass reading."
+    }
+  ],
+  "expected_compliance": {
+    "BE-CARPASS-PRESENT": "met",
+    "BE-INSPECTION-SALE": "met",
+    "BE-VEHICLE-MAIN-CHARACTERISTICS": "met",
+    "BE-PRICE-TOTAL": "met",
+    "BE-BUSINESS-IDENTIFICATION": "met",
+    "BE-ADVERT-NOT-MISLEADING": "met",
+    "BE-ADVERT-PRICE": "met",
+    "BE-CARPASS-RECENT": "met",
+    "BE-CARPASS-MILEAGE": "met"
+  },
+  "notes": "Vehicle record is entered by the dealer from the car itself (true values). Severity/status are the reviewer's expectation, written before running the application."
+}

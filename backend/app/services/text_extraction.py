@@ -83,15 +83,33 @@ def text_quality(text: str) -> float:
     return round(ratio * volume, 3)
 
 
+def pdf_page_text(page) -> str:
+    """Text of one PDF page with its visual LINES preserved.
+
+    Forms and certificates usually draw a label and its value as separate text objects ("Geldig tot" ...
+    "29/11/2027"); plain extraction then puts them on different lines and the label-based extraction loses the
+    value (found by the synthetic dossier test, SYN-01). Layout mode places text by position, so a label and its
+    value, or the cells of one table row, stay on one line. Runs of spaces are collapsed to two spaces."""
+    try:
+        txt = page.extract_text(extraction_mode="layout") or ""
+    except Exception:
+        txt = ""
+    lines = [re.sub(r"[ \t]{2,}", "  ", ln).strip() for ln in txt.splitlines()]
+    txt = "\n".join(ln for ln in lines if ln)
+    if len(txt) < MIN_PAGE_CHARS:  # unusual PDFs: fall back to plain extraction
+        try:
+            txt = (page.extract_text() or "").strip()
+        except Exception:
+            txt = ""
+    return txt
+
+
 def extract_text(data: bytes, ext: str, keep_images: bool = False, max_image_pages: int = 5) -> ExtractionResult:
     res = ExtractionResult(ocr_available=ocr_available())
     if ext == "pdf":
         reader = PdfReader(io.BytesIO(data))
         for i, page in enumerate(reader.pages):
-            try:
-                txt = (page.extract_text() or "").strip()
-            except Exception:
-                txt = ""
+            txt = pdf_page_text(page)
             if len(txt) >= MIN_PAGE_CHARS:
                 res.pages.append(PageText(i + 1, txt, "pdf_text"))
                 continue

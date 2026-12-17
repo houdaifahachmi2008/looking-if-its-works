@@ -1,0 +1,169 @@
+{
+  "dossier_id": "D17",
+  "scenario": [
+    "missing_information",
+    "multiple_errors"
+  ],
+  "language": "fr",
+  "reference_date": "2026-12-17",
+  "synthetic": true,
+  "watermark": "SYNTHETIC TEST DOCUMENT – NOT VALID FOR OFFICIAL USE",
+  "correct_vehicle": {
+    "brand": "Nissan",
+    "model": "Qashqai",
+    "version": "1.3 DIG-T N-Connecta",
+    "vin": "SJNVMRWA9NP766709",
+    "registration_number": "2-DUX-640",
+    "first_registration_date": "2019-05-27",
+    "fuel_type": "petrol",
+    "transmission": "automatic",
+    "engine_power_kw": 103,
+    "mileage_km_at_sale": 76500,
+    "sale_price_eur": 17600,
+    "carpass_records": [
+      [
+        "2021-03-28",
+        18590
+      ],
+      [
+        "2023-06-11",
+        40900
+      ],
+      [
+        "2025-04-12",
+        59490
+      ],
+      [
+        "2026-07-12",
+        72120
+      ]
+    ],
+    "inspection": {
+      "date": "2026-12-02",
+      "valid_until": "2027-12-02",
+      "mileage_km": 76080
+    }
+  },
+  "dealer": {
+    "legal_name": "Auto Imaginaire SRL",
+    "enterprise_number": "0476.636.151",
+    "address": "Rue Inventée 7",
+    "postal_code": "5000",
+    "city": "Namur"
+  },
+  "files": {
+    "car_pass": "car_pass.pdf",
+    "registration": "registration.pdf",
+    "inspection": "inspection.pdf",
+    "advertisement": "advertisement.pdf",
+    "sales_contract": "sales_contract.pdf"
+  },
+  "upload_order": [
+    "car_pass.pdf",
+    "registration.pdf",
+    "inspection.pdf",
+    "sales_contract.pdf"
+  ],
+  "advertisement_file": "advertisement.pdf",
+  "printed_values": {
+    "car_pass": {
+      "vin": null,
+      "first_registration_date": "2019-05-27",
+      "mileage_records": [
+        [
+          "2021-03-28",
+          18590
+        ],
+        [
+          "2023-06-11",
+          40900
+        ],
+        [
+          "2025-04-12",
+          59490
+        ],
+        [
+          "2026-07-12",
+          72120
+        ]
+      ],
+      "document_date": "2026-12-09"
+    },
+    "registration": {
+      "vin": "SJNVMRWA9NP766709",
+      "registration_number": "2-DUX-640",
+      "first_registration_date": "2019-05-27",
+      "fuel_type": "petrol",
+      "engine_power_kw": 103
+    },
+    "inspection": {
+      "vin": "SJNVMRWA9NP766709",
+      "registration_number": "2-DUX-640",
+      "inspection_date": "2026-12-02",
+      "inspection_valid_until": "2027-12-02",
+      "mileage_km": 76080,
+      "fuel_type": "petrol",
+      "first_registration_date": "2019-05-27"
+    },
+    "sales_contract": {
+      "vin": null,
+      "registration_number": "2-DUX-640",
+      "first_registration_date": "2019-05-27",
+      "mileage_km": 76500,
+      "fuel_type": "petrol",
+      "document_date": "2026-12-16"
+    },
+    "advertisement": {
+      "price": 17600,
+      "mileage_km": 76500,
+      "fuel_type": "petrol",
+      "first_registration": "05/2019"
+    }
+  },
+  "errors": [
+    {
+      "id": "E1",
+      "type": "missing_information",
+      "document": "car_pass",
+      "field": "vin",
+      "value_in_document": null,
+      "correct_value": "SJNVMRWA9NP766709",
+      "expected_finding": {
+        "codes": [
+          "document_vin_missing"
+        ]
+      },
+      "expected_severity": "warning",
+      "expected_status": "unverifiable",
+      "description": "The Car-Pass shows no chassis number, so it cannot be linked to this vehicle."
+    },
+    {
+      "id": "E2",
+      "type": "missing_information",
+      "document": "sales_contract",
+      "field": "vin",
+      "value_in_document": null,
+      "correct_value": "SJNVMRWA9NP766709",
+      "expected_finding": {
+        "codes": [
+          "document_vin_missing"
+        ]
+      },
+      "expected_severity": "warning",
+      "expected_status": "unverifiable",
+      "description": "The sales contract leaves the chassis number empty."
+    }
+  ],
+  "expected_compliance": {
+    "BE-CARPASS-PRESENT": "met",
+    "BE-INSPECTION-SALE": "met",
+    "BE-VEHICLE-MAIN-CHARACTERISTICS": "met",
+    "BE-PRICE-TOTAL": "met",
+    "BE-BUSINESS-IDENTIFICATION": "met",
+    "BE-ADVERT-NOT-MISLEADING": "met",
+    "BE-ADVERT-PRICE": "met",
+    "BE-CARPASS-RECENT": "met",
+    "BE-CARPASS-MILEAGE": "met"
+  },
+  "notes": "Vehicle record is entered by the dealer from the car itself (true values). Severity/status are the reviewer's expectation, written before running the application."
+}

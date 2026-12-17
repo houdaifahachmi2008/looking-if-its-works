@@ -1,0 +1,153 @@
+{
+  "dossier_id": "D10",
+  "scenario": [
+    "expired_inspection"
+  ],
+  "language": "nl",
+  "reference_date": "2026-12-17",
+  "synthetic": true,
+  "watermark": "SYNTHETIC TEST DOCUMENT – NOT VALID FOR OFFICIAL USE",
+  "correct_vehicle": {
+    "brand": "Volvo",
+    "model": "V60",
+    "version": "D3 Momentum",
+    "vin": "YV1J82BT8RS853869",
+    "registration_number": "2-HFZ-501",
+    "first_registration_date": "2017-12-01",
+    "fuel_type": "diesel",
+    "transmission": "automatic",
+    "engine_power_kw": 110,
+    "mileage_km_at_sale": 158900,
+    "sale_price_eur": 16800,
+    "carpass_records": [
+      [
+        "2020-02-15",
+        38770
+      ],
+      [
+        "2022-10-10",
+        85340
+      ],
+      [
+        "2024-12-24",
+        124120
+      ],
+      [
+        "2026-06-26",
+        150530
+      ]
+    ],
+    "inspection": {
+      "date": "2026-12-05",
+      "valid_until": "2027-12-05",
+      "mileage_km": 158320
+    }
+  },
+  "dealer": {
+    "legal_name": "Garage Fictief Gent BV",
+    "enterprise_number": "0269.764.173",
+    "address": "Testlaan 101",
+    "postal_code": "9000",
+    "city": "Gent"
+  },
+  "files": {
+    "car_pass": "car_pass.pdf",
+    "registration": "registration.pdf",
+    "inspection": "inspection.pdf",
+    "advertisement": "advertisement.pdf",
+    "sales_contract": "sales_contract.pdf"
+  },
+  "upload_order": [
+    "car_pass.pdf",
+    "registration.pdf",
+    "inspection.pdf",
+    "sales_contract.pdf"
+  ],
+  "advertisement_file": "advertisement.pdf",
+  "printed_values": {
+    "car_pass": {
+      "vin": "YV1J82BT8RS853869",
+      "first_registration_date": "2017-12-01",
+      "mileage_records": [
+        [
+          "2020-02-15",
+          38770
+        ],
+        [
+          "2022-10-10",
+          85340
+        ],
+        [
+          "2024-12-24",
+          124120
+        ],
+        [
+          "2026-06-26",
+          150530
+        ]
+      ],
+      "document_date": "2026-11-26"
+    },
+    "registration": {
+      "vin": "YV1J82BT8RS853869",
+      "registration_number": "2-HFZ-501",
+      "first_registration_date": "2017-12-01",
+      "fuel_type": "diesel",
+      "engine_power_kw": 110
+    },
+    "inspection": {
+      "vin": "YV1J82BT8RS853869",
+      "registration_number": "2-HFZ-501",
+      "inspection_date": "2025-08-28",
+      "inspection_valid_until": "2026-08-28",
+      "mileage_km": 126220,
+      "fuel_type": "diesel",
+      "first_registration_date": "2017-12-01"
+    },
+    "sales_contract": {
+      "vin": "YV1J82BT8RS853869",
+      "registration_number": "2-HFZ-501",
+      "first_registration_date": "2017-12-01",
+      "mileage_km": 158900,
+      "fuel_type": "diesel",
+      "document_date": "2026-12-15"
+    },
+    "advertisement": {
+      "price": 16800,
+      "mileage_km": 158900,
+      "fuel_type": "diesel",
+      "first_registration": "12/2017"
+    }
+  },
+  "errors": [
+    {
+      "id": "E1",
+      "type": "expired_inspection",
+      "document": "inspection",
+      "field": "inspection_valid_until",
+      "value_in_document": "28/08/2026",
+      "correct_value": "valid on the sale date",
+      "expected_finding": {
+        "codes": [
+          "inspection_expired",
+          "rule:BE-INSPECTION-SALE:not_met"
+        ]
+      },
+      "expected_severity": "critical",
+      "expected_status": "confirmed",
+      "description": "The inspection certificate expired before the sale; the buyer cannot register the vehicle with it."
+    }
+  ],
+  "expected_compliance": {
+    "BE-CARPASS-PRESENT": "met",
+    "BE-INSPECTION-SALE": "not_met",
+    "BE-VEHICLE-MAIN-CHARACTERISTICS": "met",
+    "BE-PRICE-TOTAL": "met",
+    "BE-BUSINESS-IDENTIFICATION": "met",
+    "BE-ADVERT-NOT-MISLEADING": "met",
+    "BE-ADVERT-PRICE": "met",
+    "BE-CARPASS-RECENT": "met",
+    "BE-CARPASS-MILEAGE": "met"
+  },
+  "notes": "Vehicle record is entered by the dealer from the car itself (true values). Severity/status are the reviewer's expectation, written before running the application."
+}

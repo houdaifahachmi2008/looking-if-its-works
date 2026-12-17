@@ -1,0 +1,135 @@
+{
+  "dossier_id": "D01",
+  "scenario": [
+    "correct"
+  ],
+  "language": "nl",
+  "reference_date": "2026-12-17",
+  "synthetic": true,
+  "watermark": "SYNTHETIC TEST DOCUMENT – NOT VALID FOR OFFICIAL USE",
+  "correct_vehicle": {
+    "brand": "Volkswagen",
+    "model": "Golf",
+    "version": "1.6 TDI Comfortline",
+    "vin": "WVWCXCE05N1884831",
+    "registration_number": "2-RAJ-348",
+    "first_registration_date": "2019-03-12",
+    "fuel_type": "diesel",
+    "transmission": "manual",
+    "engine_power_kw": 85,
+    "mileage_km_at_sale": 91500,
+    "sale_price_eur": 15950,
+    "carpass_records": [
+      [
+        "2021-01-30",
+        22250
+      ],
+      [
+        "2023-05-08",
+        48960
+      ],
+      [
+        "2025-03-28",
+        71210
+      ],
+      [
+        "2026-07-10",
+        86340
+      ]
+    ],
+    "inspection": {
+      "date": "2026-12-01",
+      "valid_until": "2027-12-01",
+      "mileage_km": 90980
+    }
+  },
+  "dealer": {
+    "legal_name": "Garage Fictief Gent BV",
+    "enterprise_number": "0269.764.173",
+    "address": "Testlaan 101",
+    "postal_code": "9000",
+    "city": "Gent"
+  },
+  "files": {
+    "car_pass": "car_pass.pdf",
+    "registration": "registration.pdf",
+    "inspection": "inspection.pdf",
+    "advertisement": "advertisement.pdf",
+    "sales_contract": "sales_contract.pdf"
+  },
+  "upload_order": [
+    "car_pass.pdf",
+    "registration.pdf",
+    "inspection.pdf",
+    "sales_contract.pdf"
+  ],
+  "advertisement_file": "advertisement.pdf",
+  "printed_values": {
+    "car_pass": {
+      "vin": "WVWCXCE05N1884831",
+      "first_registration_date": "2019-03-12",
+      "mileage_records": [
+        [
+          "2021-01-30",
+          22250
+        ],
+        [
+          "2023-05-08",
+          48960
+        ],
+        [
+          "2025-03-28",
+          71210
+        ],
+        [
+          "2026-07-10",
+          86340
+        ]
+      ],
+      "document_date": "2026-12-07"
+    },
+    "registration": {
+      "vin": "WVWCXCE05N1884831",
+      "registration_number": "2-RAJ-348",
+      "first_registration_date": "2019-03-12",
+      "fuel_type": "diesel",
+      "engine_power_kw": 85
+    },
+    "inspection": {
+      "vin": "WVWCXCE05N1884831",
+      "registration_number": "2-RAJ-348",
+      "inspection_date": "2026-12-01",
+      "inspection_valid_until": "2027-12-01",
+      "mileage_km": 90980,
+      "fuel_type": "diesel",
+      "first_registration_date": "2019-03-12"
+    },
+    "sales_contract": {
+      "vin": "WVWCXCE05N1884831",
+      "registration_number": "2-RAJ-348",
+      "first_registration_date": "2019-03-12",
+      "mileage_km": 91500,
+      "fuel_type": "diesel",
+      "document_date": "2026-12-14"
+    },
+    "advertisement": {
+      "price": 15950,
+      "mileage_km": 91500,
+      "fuel_type": "diesel",
+      "first_registration": "03/2019"
+    }
+  },
+  "errors": [],
+  "expected_compliance": {
+    "BE-CARPASS-PRESENT": "met",
+    "BE-INSPECTION-SALE": "met",
+    "BE-VEHICLE-MAIN-CHARACTERISTICS": "met",
+    "BE-PRICE-TOTAL": "met",
+    "BE-BUSINESS-IDENTIFICATION": "met",
+    "BE-ADVERT-NOT-MISLEADING": "met",
+    "BE-ADVERT-PRICE": "met",
+    "BE-CARPASS-RECENT": "met",
+    "BE-CARPASS-MILEAGE": "met"
+  },
+  "notes": "Vehicle record is entered by the dealer from the car itself (true values). Severity/status are the reviewer's expectation, written before running the application."
+}
