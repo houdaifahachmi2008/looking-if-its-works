@@ -34,14 +34,18 @@ class Settings(BaseSettings):
     max_upload_mb: int = 20
     max_pdf_pages: int = 40
 
-    # AI (Anthropic Claude). If no key is configured the app uses the deterministic
+    # AI (Anthropic Claude or OpenAI GPT-4o). If no key is configured the app uses the deterministic
     # rule-based extractor and labels the results accordingly.
+    ai_provider: str = "auto"  # auto | anthropic | openai
     anthropic_api_key: str = ""
     # Pinned explicitly: the SDK would otherwise follow an ANTHROPIC_BASE_URL variable from the environment and
     # could silently send documents to another endpoint (AUD-41).
     anthropic_base_url: str = "https://api.anthropic.com"
     anthropic_model: str = "claude-opus-5-5"
     anthropic_effort: str = "medium"
+    openai_api_key: str = ""
+    openai_base_url: str = "https://api.openai.com/v1"
+    openai_model: str = "gpt-4o-mini"
     ai_redact_pii: bool = True
     ai_enable_fallbacks: bool = True
     # Page images of scans are sent to the AI only after personal data has been blacked out (OCR-located).
@@ -109,8 +113,20 @@ class Settings(BaseSettings):
     pilot_duration_days: int = 90
 
     @property
+    def active_ai_provider(self) -> str | None:
+        if self.ai_provider == "anthropic":
+            return "anthropic" if self.anthropic_api_key else None
+        if self.ai_provider == "openai":
+            return "openai" if self.openai_api_key else None
+        if self.anthropic_api_key:
+            return "anthropic"
+        if self.openai_api_key:
+            return "openai"
+        return None
+
+    @property
     def ai_enabled(self) -> bool:
-        return bool(self.anthropic_api_key)
+        return self.active_ai_provider is not None
 
     @property
     def stripe_enabled(self) -> bool:
@@ -135,6 +151,8 @@ def validate_production(s: "Settings") -> None:
         problems.append("STORAGE_BACKEND=local is for development only (use supabase / object storage)")
     if "api.anthropic.com" not in s.anthropic_base_url:
         problems.append("ANTHROPIC_BASE_URL must point to https://api.anthropic.com in production")
+    if s.openai_api_key and "api.openai.com" not in s.openai_base_url:
+        problems.append("OPENAI_BASE_URL must point to https://api.openai.com/v1 in production")
     if s.processing_mode == "inline":
         problems.append("PROCESSING_MODE=inline is for tests only (run the worker)")
     if problems:

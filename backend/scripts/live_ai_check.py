@@ -27,7 +27,7 @@ import synthetic_docs as sd  # noqa: E402
 
 from app.config import get_settings  # noqa: E402
 from app.services.ad_checker import ai_improve_ad  # noqa: E402
-from app.services.ai_extractor import extract_with_claude  # noqa: E402
+from app.services.ai_extractor import extract_with_ai  # noqa: E402
 from app.services.normalize import normalize_field  # noqa: E402
 from app.services.text_extraction import extract_text  # noqa: E402
 
@@ -50,7 +50,7 @@ def run_case(name, make, ext, expected_type, expected_fields) -> dict:
     ex = extract_text(data, ext, keep_images=True)
     images = ex.page_images if ex.quality < 0.6 or ext != "pdf" else []
     t0 = time.perf_counter()
-    result, meta = extract_with_claude(ex.text, images, name)
+    result, meta = extract_with_ai(ex.text, images, name)
     latency = time.perf_counter() - t0
     got = {}
     for f in result.fields:
@@ -80,11 +80,16 @@ def main() -> int:
     ap.add_argument("--out", help="write the JSON report to this file")
     args = ap.parse_args()
     s = get_settings()
-    if not s.anthropic_api_key:
-        print("LIVE TEST NOT RUN: ANTHROPIC_API_KEY is not set. No results were produced.", file=sys.stderr)
+    provider = s.active_ai_provider
+    if not provider:
+        print("LIVE TEST NOT RUN: neither ANTHROPIC_API_KEY nor OPENAI_API_KEY is set. No results were produced.", file=sys.stderr)
         return 2
-    report = {"kind": "LIVE Anthropic API check (synthetic documents)", "started_at": datetime.now(timezone.utc).isoformat(),
-              "configured_model": s.anthropic_model, "base_url": s.anthropic_base_url, "effort": s.anthropic_effort,
+    model_name = s.anthropic_model if provider == "anthropic" else s.openai_model
+    base_url = s.anthropic_base_url if provider == "anthropic" else s.openai_base_url
+    report = {"kind": f"LIVE {provider} API check (synthetic documents)", "provider": provider,
+              "started_at": datetime.now(timezone.utc).isoformat(),
+              "configured_model": model_name, "base_url": base_url,
+              "effort": s.anthropic_effort if provider == "anthropic" else None,
               "results": []}
     ok = True
     for case in CASES:

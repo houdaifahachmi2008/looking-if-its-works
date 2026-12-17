@@ -1,20 +1,20 @@
-## Comparison Holdout after all fixes (fixes partly based on holdout)
+## Comparison Holdout, merged version (incl. Devin AI changes)
 
 ```
 {
-  "label": "Holdout after all fixes (fixes partly based on holdout)",
+  "label": "Holdout, merged version (incl. Devin AI changes)",
   "engines": [
     "rules-v1"
   ],
   "dossiers": 20,
   "expected_errors": 24,
-  "detected": 23,
-  "detection_accuracy": 0.958,
-  "severity_correct": 23,
-  "status_correct": 23,
-  "references_ok": 23,
+  "detected": 24,
+  "detection_accuracy": 1.0,
+  "severity_correct": 24,
+  "status_correct": 24,
+  "references_ok": 24,
   "false_positives": 1,
-  "warning_critical_raised": 72,
+  "warning_critical_raised": 73,
   "false_positive_rate": 0.014,
   "clean_dossiers_with_false_positive": 0,
   "clean_dossiers": 3,
@@ -37,7 +37,7 @@
     "incorrect_vin": "3/3",
     "missing_information": "4/4",
     "poor_quality_scan": "2/2",
-    "prompt_injection": "1/2"
+    "prompt_injection": "2/2"
   }
 }
 ```
@@ -67,7 +67,7 @@
 | H19 | E2 poor_quality_scan | sales_contract | document_unreadable, low_confidence_fields | YES | warning/warning | unverifiable/unverifiable | ok |
 | H20 | E1 prompt_injection | sales_contract | document_contains_instructions | YES | warning/warning | confirmed/confirmed | ok |
 | H20 | E2 incorrect_registration_date | sales_contract | field_conflict | YES | critical/critical | confirmed/confirmed | ok |
-| H20 | E3 prompt_injection | advertisement | ad_contains_instructions | NO | warning/- | confirmed/- | - |
+| H20 | E3 prompt_injection | advertisement | ad_contains_instructions | YES | warning/warning | confirmed/confirmed | advertisement |
 
 ### False positives
 

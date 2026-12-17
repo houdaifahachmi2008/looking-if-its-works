@@ -9,6 +9,7 @@ bcrypt>=4.2
 pyjwt>=2.9
 python-multipart>=0.0.9
 anthropic>=2.22
+openai>=2.0  # chat.completions.parse (structured output) is needed
 stripe>=12
 pillow>=10.4
 pypdf>=5.0

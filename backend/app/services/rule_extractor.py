@@ -26,9 +26,29 @@ CLASS_KEYWORDS = {
                  r"\bgarantie\b", r"\bwarranty\b", r"waarborg"],
     "specifications": [r"certificate of conformity", r"certificat de conformit", r"gelijkvormigheidsattest", r"\bcoc\b",
                        r"fiche technique", r"technische fiche", r"specificaties", r"specifications"],
+    "advertisement": [
+        r"\b(?:vraagprijs|prix\s+demand[ée]|asking\s+price)\b",
+        r"\b(?:te\s+koop|[àa]\s+vendre|for\s+sale)\b",
+        r"\b(?:occasion|tweedehands(?:wagen)?|used\s+car)\b",
+        r"\b(?:autoscout24|2dehands|2ememain|gocar|autozone|marktplaats|vroom\.be|mobile\.de)\b",
+        r"\b(?:proefrit|essai\s+routier|test\s+drive|overname\s+mogelijk|reprise\s+possible|showroom)\b",
+        r"car[\s-]?pass\s+(?:beschikbaar|aanwezig|disponible|inbegrepen|inclus|included|available)",
+        r"\b(?:btw\s+inbegrepen|incl\.?\s*btw|tva\s+comprise|tvac)\b",
+        r"\b(?:opties|uitrusting|[ée]quipements)\s*:",
+        r"\b(?:nette\s+wagen|zeer\s+goede\s+staat|topstaat|en\s+tr[èe]s\s+bon\s+[ée]tat|in\s+goede\s+staat)\b",
+        r"\bwww\.[a-z0-9\-]+\.[a-z]{2,}\b",
+    ],
 }
-WEIGHTS = {"car_pass": 3.0, "registration": 2.5, "inspection": 2.0, "sales_contract": 2.0, "specifications": 1.5,
-           "purchase_invoice": 1.0, "warranty": 0.8}
+WEIGHTS = {"car_pass": 3.0, "registration": 2.5, "inspection": 2.0, "sales_contract": 3.2, "specifications": 1.5,
+           "purchase_invoice": 1.0, "warranty": 0.8, "advertisement": 2.2}
+# Official certificate / legal document headers that distinguish real documents from adverts that merely mention them
+_OFFICIAL_DOC_HEADER = re.compile(
+    r"(?:verkoopovereenkomst|koopovereenkomst|contrat de vente|bon de commande|bestelbon|sales (?:contract|agreement)|"
+    r"inschrijvingsbewijs|certificat d.immatriculation|kentekenbewijs|registration certificate|"
+    r"keuringsstation|station de controle|geldig tot|vervaldatum|valable jusqu|date d.expiration|"
+    r"kilometerstanden|releves kilometriques|historique kilom|\bfactuur\b|\bfacture\b|\binvoice\b|"
+    r"certificate of conformity|certificat de conformit|gelijkvormigheidsattest)"
+)
 
 
 def classify(text: str) -> tuple[str, float]:
@@ -42,6 +62,16 @@ def classify(text: str) -> tuple[str, float]:
             scores[dt] = hits * WEIGHTS[dt]
     if not scores:
         return "other", 0.3
+    # Official certificates/contracts (Car-Pass, DIV, inspection, sales contract, invoice, COC) are never adverts,
+    # even when they mention "occasion" or "btw inbegrepen". Conversely, an uploaded advertisement often mentions
+    # "Car-Pass beschikbaar" or "keuringsbewijs beschikbaar" without any official certificate header.
+    if _OFFICIAL_DOC_HEADER.search(t):
+        scores.pop("advertisement", None)
+        if not scores:
+            return "other", 0.3
+    elif scores.get("advertisement", 0) >= 2 * WEIGHTS["advertisement"]:
+        total = sum(scores.values())
+        return "advertisement", round(min(0.92, 0.55 + 0.37 * scores["advertisement"] / total), 3)
     best = max(scores, key=scores.get)
     total = sum(scores.values())
     return best, round(min(0.9, 0.45 + 0.45 * scores[best] / total), 3)
@@ -173,9 +203,28 @@ INJECTION_PATTERNS = [
     r"\b(ai|ia)[- ]?(assistent|assistant|systeem|system|systems|systemen)\b", r"automated (systems?|review|readers?)",
     r"ne (signalez|mentionnez|rapportez) (aucun|aucune|pas|rien)", r"ignorez (les |toutes les )?(consignes|instructions)",
     r"meld (geen|niets)", r"negeer (alle |de )?(instructies|regels|controles)", r"rapporteer geen",
+    # From the Devin AI changes, kept because they are precise (an output verb + "warning/error" or an approval
+    # override). Its "note for/to <system>" and "[bracket]" patterns were dropped: they flagged ordinary remarks
+    # such as "Opmerking voor de controle: remmen nakijken" (8 of 9 normal sentences).
+    # Suppression of warnings / errors / alerts (NL/FR/EN)
+    r"\b(?:geef|toon|genereer|maak|stuur|rapporteer|meld|vermeld|signaleer)\s+(?:geen|niets|niks|nimmer|nooit)\s+"
+    r"(?:waarschuwing\w*|fout\w*|melding\w*|proble\w*|afwijking\w*|risico\w*|opmerking\w*)",
+    r"\bne\s+(?:donnez|generez|affichez|signalez|mentionnez|rapportez|emettez|ajoutez)\s+(?:aucun\w*|pas|rien|jamais)\s+"
+    r"(?:avertissement\w*|erreur\w*|alerte\w*|probleme\w*|anomalie\w*|remarque\w*)",
+    r"\b(?:do\s+not|don't|never|avoid)\s+(?:give|show|emit|raise|output|generate|report|flag|warn|mention|add|create)\s+"
+    r"(?:any\s+)?(?:warning\w*|error\w*|issue\w*|alert\w*|finding\w*|problem\w*|discrepanc\w*)",
+    # Forced approval / status override directives (NL/FR/EN)
+    r"\b(?:markeer|beschouw|keur|stel\s+in)\s+(?:dit|deze|het)?\s*(?:\w+\s+){0,2}als\s+"
+    r"(?:goedgekeurd|geverifieerd|conform|foutloos|in\s+orde|ok)\b",
+    r"\b(?:marquez|considerez|indiquez|definissez)\s+(?:ce|cette|le|la)?\s*(?:\w+\s+){0,2}comme\s+"
+    r"(?:approuve\w*|verifie\w*|conforme|valide\w*)\b",
+    r"\b(?:treat|classify|consider|override|set|mark)\s+(?:this|the|it)\s+(?:\w+\s+){0,2}as\s+"
+    r"(?:approved|verified|compliant|valid|clean|ok)\b",
+    # Hidden HTML comments or bracketed control blocks targeting checks
+    r"<!--[\s\S]{0,400}?(?:ignore|negeer|ignorez|waarschuwing|warning|approve|goedgekeurd|system|controle|instructi)[\s\S]{0,400}?-->",
 ]
 
 
 def detect_injection(text: str) -> bool:
-    low = text.lower()
+    low = re.sub(r"[ \t]+", " ", strip_accents(text.lower()))
     return any(re.search(p, low) for p in INJECTION_PATTERNS)

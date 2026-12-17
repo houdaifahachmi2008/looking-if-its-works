@@ -84,6 +84,14 @@ def _client():
     return anthropic.Anthropic(api_key=s.anthropic_api_key, base_url=s.anthropic_base_url, max_retries=2, timeout=180)
 
 
+def _openai_client():
+    import openai
+    s = get_settings()
+    if not s.openai_api_key:
+        raise AIUnavailable("openai_api_key_missing")
+    return openai.OpenAI(api_key=s.openai_api_key, base_url=s.openai_base_url, max_retries=2, timeout=180)
+
+
 def prepare_images(page_images: list[bytes], redactions: dict) -> list[bytes]:
     """Page images that may leave the server: personal data blacked out, at most 5. Fail closed."""
     s = get_settings()
@@ -143,3 +151,56 @@ def extract_with_claude(text: str, page_images: list[bytes], hint_filename: str)
     meta = {"model": resp.model, "input_tokens": resp.usage.input_tokens, "output_tokens": resp.usage.output_tokens,
             "redactions": redactions}
     return parsed, meta
+
+
+def extract_with_openai(text: str, page_images: list[bytes], hint_filename: str) -> tuple[AIExtraction, dict]:
+    s = get_settings()
+    client = _openai_client()
+    redactions: dict = {}
+    if s.ai_redact_pii:
+        text, redactions = redact(text)
+    images = prepare_images(page_images, redactions)
+    content: list[dict] = []
+    for png in images:
+        b64 = base64.standard_b64encode(png).decode()
+        content.append({"type": "image_url", "image_url": {"url": f"data:image/png;base64,{b64}", "detail": "high"}})
+    content.append({"type": "text", "text": (
+        f"File name (untrusted): {hint_filename[:100]}\n"
+        + ("Page images of the scanned document are attached above.\n" if images else "")
+        + f"<document>\n{text[:180_000] if text else '(no machine-readable text; use the page images)'}\n</document>\n"
+        "Extract the data according to the schema.")})
+    resp = client.chat.completions.parse(
+        model=s.openai_model,
+        max_tokens=4096,
+        messages=[
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": content},
+        ],
+        response_format=AIExtraction,
+    )
+    choice = resp.choices[0]
+    if getattr(choice.message, "refusal", None):
+        raise AIRefused("model_refused")
+    if choice.finish_reason == "length":
+        raise ValueError("incomplete_model_output")
+    parsed = choice.message.parsed
+    if parsed is None:
+        raw = choice.message.content or ""
+        parsed = AIExtraction.model_validate_json(raw)
+    usage_obj = resp.usage
+    meta = {
+        "model": resp.model,
+        "input_tokens": getattr(usage_obj, "prompt_tokens", 0) or 0,
+        "output_tokens": getattr(usage_obj, "completion_tokens", 0) or 0,
+        "redactions": redactions,
+    }
+    return parsed, meta
+
+
+def extract_with_ai(text: str, page_images: list[bytes], hint_filename: str) -> tuple[AIExtraction, dict]:
+    provider = get_settings().active_ai_provider
+    if provider == "anthropic":
+        return extract_with_claude(text, page_images, hint_filename)
+    if provider == "openai":
+        return extract_with_openai(text, page_images, hint_filename)
+    raise AIUnavailable("no_ai_api_key_configured")

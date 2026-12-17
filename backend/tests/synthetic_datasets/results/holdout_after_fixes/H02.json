@@ -4,11 +4,11 @@
     {
       "step": "vehicle_created",
       "t": 0.01,
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec"
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4"
     },
     {
       "step": "uploaded",
-      "t": 0.14,
+      "t": 0.13,
       "files": [
         "car_pass.pdf",
         "registration.pdf",
@@ -24,7 +24,7 @@
     },
     {
       "step": "extraction_done",
-      "t": 0.68,
+      "t": 0.67,
       "statuses": {
         "sales_contract.pdf": "done",
         "inspection.pdf": "done",
@@ -34,33 +34,33 @@
     },
     {
       "step": "crosscheck_done",
-      "t": 2.28,
+      "t": 2.25,
       "status": "done"
     },
     {
       "step": "ad_checked",
-      "t": 2.34,
+      "t": 2.31,
       "extract_status": 200,
       "findings": 4
     },
     {
       "step": "report",
-      "t": 2.54,
+      "t": 2.52,
       "status": 200,
       "content_type": "application/pdf",
-      "bytes": 11093,
+      "bytes": 11085,
       "pages": 4,
       "file": "H02_report.pdf"
     }
   ],
-  "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+  "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
   "uploads": [
     {
       "file": "car_pass.pdf",
       "status": 201,
       "response": {
-        "id": "4b46cefa-4dcd-47bd-923d-8ed1eb588905",
-        "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+        "id": "64dab125-dd75-44fd-aed2-c517edfefbf2",
+        "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
         "kind": "document",
         "original_filename": "car_pass.pdf",
         "mime_type": "application/pdf",
@@ -77,7 +77,7 @@
         "version": 1,
         "supersedes_id": null,
         "sha256": "61e45ad4a6c19ba13647cf1183cfbfa816afd2593249ef5926953c2fb1372651",
-        "created_at": "2026-12-17T14:45:30.715730+00:00",
+        "created_at": "2026-12-17T16:30:41.669974+00:00",
         "deleted_at": null,
         "duplicate_of": null
       }
@@ -86,8 +86,8 @@
       "file": "registration.pdf",
       "status": 201,
       "response": {
-        "id": "5fb98768-0141-4e76-90ad-1548b0110fe3",
-        "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+        "id": "233848bd-6101-40e8-8484-6bed9de6a179",
+        "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
         "kind": "document",
         "original_filename": "registration.pdf",
         "mime_type": "application/pdf",
@@ -104,7 +104,7 @@
         "version": 1,
         "supersedes_id": null,
         "sha256": "64de4872ffb40d1852351ee6d90eb16acba4a94fd46eb8eda6ecf773d3939ff2",
-        "created_at": "2026-12-17T14:45:30.746977+00:00",
+        "created_at": "2026-12-17T16:30:41.700044+00:00",
         "deleted_at": null,
         "duplicate_of": null
       }
@@ -113,8 +113,8 @@
       "file": "inspection.pdf",
       "status": 201,
       "response": {
-        "id": "b1f0aca5-b51f-45c2-92ac-5cc200d77251",
-        "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+        "id": "10a14f54-80e2-4a10-a619-87ecbba30611",
+        "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
         "kind": "document",
         "original_filename": "inspection.pdf",
         "mime_type": "application/pdf",
@@ -131,7 +131,7 @@
         "version": 1,
         "supersedes_id": null,
         "sha256": "d40605081ffaa5b050391bf82e756c4f7beb0ba1d1724be1263e9420ad4e7589",
-        "created_at": "2026-12-17T14:45:30.785668+00:00",
+        "created_at": "2026-12-17T16:30:41.728686+00:00",
         "deleted_at": null,
         "duplicate_of": null
       }
@@ -140,8 +140,8 @@
       "file": "sales_contract.pdf",
       "status": 201,
       "response": {
-        "id": "1e4698ff-8919-417a-917c-d683d3211a9e",
-        "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+        "id": "0367e847-f106-47fd-9ec6-388cb4ebf203",
+        "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
         "kind": "document",
         "original_filename": "sales_contract.pdf",
         "mime_type": "application/pdf",
@@ -158,7 +158,7 @@
         "version": 1,
         "supersedes_id": null,
         "sha256": "bdcf1e87e3dd883d187baee68c2f5f9236db7e545ae4668ba1fcda13d44dca18",
-        "created_at": "2026-12-17T14:45:30.813892+00:00",
+        "created_at": "2026-12-17T16:30:41.756375+00:00",
         "deleted_at": null,
         "duplicate_of": null
       }
@@ -166,8 +166,8 @@
   ],
   "documents": [
     {
-      "id": "1e4698ff-8919-417a-917c-d683d3211a9e",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "id": "0367e847-f106-47fd-9ec6-388cb4ebf203",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "kind": "document",
       "original_filename": "sales_contract.pdf",
       "mime_type": "application/pdf",
@@ -175,7 +175,7 @@
       "page_count": 1,
       "doc_type": "sales_contract",
       "doc_type_label": "Sales contract",
-      "doc_type_confidence": 0.771,
+      "doc_type_confidence": 0.81,
       "doc_type_source": "rules",
       "processing_status": "done",
       "processing_error": null,
@@ -184,12 +184,12 @@
       "version": 1,
       "supersedes_id": null,
       "sha256": "bdcf1e87e3dd883d187baee68c2f5f9236db7e545ae4668ba1fcda13d44dca18",
-      "created_at": "2026-12-17T14:45:30.813892+00:00",
+      "created_at": "2026-12-17T16:30:41.756375+00:00",
       "deleted_at": null
     },
     {
-      "id": "b1f0aca5-b51f-45c2-92ac-5cc200d77251",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "id": "10a14f54-80e2-4a10-a619-87ecbba30611",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "kind": "document",
       "original_filename": "inspection.pdf",
       "mime_type": "application/pdf",
@@ -206,12 +206,12 @@
       "version": 1,
       "supersedes_id": null,
       "sha256": "d40605081ffaa5b050391bf82e756c4f7beb0ba1d1724be1263e9420ad4e7589",
-      "created_at": "2026-12-17T14:45:30.785668+00:00",
+      "created_at": "2026-12-17T16:30:41.728686+00:00",
       "deleted_at": null
     },
     {
-      "id": "5fb98768-0141-4e76-90ad-1548b0110fe3",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "id": "233848bd-6101-40e8-8484-6bed9de6a179",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "kind": "document",
       "original_filename": "registration.pdf",
       "mime_type": "application/pdf",
@@ -228,12 +228,12 @@
       "version": 1,
       "supersedes_id": null,
       "sha256": "64de4872ffb40d1852351ee6d90eb16acba4a94fd46eb8eda6ecf773d3939ff2",
-      "created_at": "2026-12-17T14:45:30.746977+00:00",
+      "created_at": "2026-12-17T16:30:41.700044+00:00",
       "deleted_at": null
     },
     {
-      "id": "4b46cefa-4dcd-47bd-923d-8ed1eb588905",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "id": "64dab125-dd75-44fd-aed2-c517edfefbf2",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "kind": "document",
       "original_filename": "car_pass.pdf",
       "mime_type": "application/pdf",
@@ -250,16 +250,16 @@
       "version": 1,
       "supersedes_id": null,
       "sha256": "61e45ad4a6c19ba13647cf1183cfbfa816afd2593249ef5926953c2fb1372651",
-      "created_at": "2026-12-17T14:45:30.715730+00:00",
+      "created_at": "2026-12-17T16:30:41.669974+00:00",
       "deleted_at": null
     }
   ],
   "fields": [
     {
-      "id": "ba4f179e-21f3-44e5-88a3-4f9ebcff5f40",
-      "document_id": "4b46cefa-4dcd-47bd-923d-8ed1eb588905",
+      "id": "524cc7ca-fa4d-431d-9de5-5369eb60b2d6",
+      "document_id": "64dab125-dd75-44fd-aed2-c517edfefbf2",
       "document_name": "car_pass.pdf",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "field_name": "brand",
       "field_label": "Brand",
       "value": "PEUGEOT",
@@ -272,13 +272,13 @@
       "source": "rules",
       "verification_status": "unverified",
       "verified_at": null,
-      "created_at": "2026-12-17T14:45:30.869024+00:00"
+      "created_at": "2026-12-17T16:30:41.833158+00:00"
     },
     {
-      "id": "c4f43b26-beb9-41a5-95a9-bfe2f9fa556e",
-      "document_id": "5fb98768-0141-4e76-90ad-1548b0110fe3",
+      "id": "ce91da46-c254-4ead-99f3-315b0f774325",
+      "document_id": "233848bd-6101-40e8-8484-6bed9de6a179",
       "document_name": "registration.pdf",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "field_name": "brand",
       "field_label": "Brand",
       "value": "PEUGEOT",
@@ -291,13 +291,13 @@
       "source": "rules",
       "verification_status": "unverified",
       "verified_at": null,
-      "created_at": "2026-12-17T14:45:30.909091+00:00"
+      "created_at": "2026-12-17T16:30:41.858900+00:00"
     },
     {
-      "id": "3d11bcfc-a994-44a9-91b7-93d1e5afbd6a",
-      "document_id": "1e4698ff-8919-417a-917c-d683d3211a9e",
+      "id": "1d4322b5-07a6-4473-ace9-c8d2b175149c",
+      "document_id": "0367e847-f106-47fd-9ec6-388cb4ebf203",
       "document_name": "sales_contract.pdf",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "field_name": "brand",
       "field_label": "Brand",
       "value": "PEUGEOT",
@@ -310,13 +310,13 @@
       "source": "rules",
       "verification_status": "unverified",
       "verified_at": null,
-      "created_at": "2026-12-17T14:45:30.985726+00:00"
+      "created_at": "2026-12-17T16:30:41.919227+00:00"
     },
     {
-      "id": "df2b7a2e-01a9-4dfe-acbc-c212c413a1bf",
-      "document_id": "4b46cefa-4dcd-47bd-923d-8ed1eb588905",
+      "id": "40e14e74-c40e-494e-b541-56d9b6ab31c1",
+      "document_id": "64dab125-dd75-44fd-aed2-c517edfefbf2",
       "document_name": "car_pass.pdf",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "field_name": "document_date",
       "field_label": "Document date",
       "value": "11.11.2026",
@@ -329,13 +329,13 @@
       "source": "rules",
       "verification_status": "unverified",
       "verified_at": null,
-      "created_at": "2026-12-17T14:45:30.869027+00:00"
+      "created_at": "2026-12-17T16:30:41.833161+00:00"
     },
     {
-      "id": "18af7d27-35cc-4e78-9571-80f1a5217aa3",
-      "document_id": "1e4698ff-8919-417a-917c-d683d3211a9e",
+      "id": "eda378ed-4c27-4a38-84e8-61cfe15326c7",
+      "document_id": "0367e847-f106-47fd-9ec6-388cb4ebf203",
       "document_name": "sales_contract.pdf",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "field_name": "document_date",
       "field_label": "Document date",
       "value": "17.12.2026",
@@ -348,13 +348,13 @@
       "source": "rules",
       "verification_status": "unverified",
       "verified_at": null,
-      "created_at": "2026-12-17T14:45:30.985744+00:00"
+      "created_at": "2026-12-17T16:30:41.919243+00:00"
     },
     {
-      "id": "686ebca7-5b20-4c81-9681-fb555af90f12",
-      "document_id": "4b46cefa-4dcd-47bd-923d-8ed1eb588905",
+      "id": "76b7c768-a2b9-4330-9722-3f66d649c4ec",
+      "document_id": "64dab125-dd75-44fd-aed2-c517edfefbf2",
       "document_name": "car_pass.pdf",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "field_name": "first_registration_date",
       "field_label": "First registration",
       "value": "02.03.2021",
@@ -367,13 +367,13 @@
       "source": "rules",
       "verification_status": "unverified",
       "verified_at": null,
-      "created_at": "2026-12-17T14:45:30.869009+00:00"
+      "created_at": "2026-12-17T16:30:41.833144+00:00"
     },
     {
-      "id": "52e39532-e408-451e-8c0f-92054fd49ef0",
-      "document_id": "5fb98768-0141-4e76-90ad-1548b0110fe3",
+      "id": "d044c3b0-84b0-4988-95f5-0dcbdb0af708",
+      "document_id": "233848bd-6101-40e8-8484-6bed9de6a179",
       "document_name": "registration.pdf",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "field_name": "first_registration_date",
       "field_label": "First registration",
       "value": "02/03/2021",
@@ -386,13 +386,13 @@
       "source": "rules",
       "verification_status": "unverified",
       "verified_at": null,
-      "created_at": "2026-12-17T14:45:30.909086+00:00"
+      "created_at": "2026-12-17T16:30:41.858896+00:00"
     },
     {
-      "id": "8949b7db-d2de-491a-9680-01d2e3f929bf",
-      "document_id": "b1f0aca5-b51f-45c2-92ac-5cc200d77251",
+      "id": "bd13d9ec-ccff-4eab-868b-51f93a5b924e",
+      "document_id": "10a14f54-80e2-4a10-a619-87ecbba30611",
       "document_name": "inspection.pdf",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "field_name": "first_registration_date",
       "field_label": "First registration",
       "value": "02.03.2021",
@@ -405,13 +405,13 @@
       "source": "rules",
       "verification_status": "unverified",
       "verified_at": null,
-      "created_at": "2026-12-17T14:45:30.945996+00:00"
+      "created_at": "2026-12-17T16:30:41.886435+00:00"
     },
     {
-      "id": "f22c7fc2-676d-4a58-8a80-eb16e6bdee7e",
-      "document_id": "1e4698ff-8919-417a-917c-d683d3211a9e",
+      "id": "19bd2ea8-d2fd-4179-967d-9415bc7fab25",
+      "document_id": "0367e847-f106-47fd-9ec6-388cb4ebf203",
       "document_name": "sales_contract.pdf",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "field_name": "first_registration_date",
       "field_label": "First registration",
       "value": "02.03.2021",
@@ -424,13 +424,13 @@
       "source": "rules",
       "verification_status": "unverified",
       "verified_at": null,
-      "created_at": "2026-12-17T14:45:30.985717+00:00"
+      "created_at": "2026-12-17T16:30:41.919221+00:00"
     },
     {
-      "id": "03135158-6a46-4ea6-82b9-c01fb3059a9c",
-      "document_id": "5fb98768-0141-4e76-90ad-1548b0110fe3",
+      "id": "d2e46697-cd0c-4eb4-929a-568009ceca26",
+      "document_id": "233848bd-6101-40e8-8484-6bed9de6a179",
       "document_name": "registration.pdf",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "field_name": "fuel_type",
       "field_label": "Fuel type",
       "value": "petrol",
@@ -443,13 +443,13 @@
       "source": "rules",
       "verification_status": "unverified",
       "verified_at": null,
-      "created_at": "2026-12-17T14:45:30.909096+00:00"
+      "created_at": "2026-12-17T16:30:41.858903+00:00"
     },
     {
-      "id": "594a75c5-e077-4b00-a9c7-dcc8b72718dc",
-      "document_id": "b1f0aca5-b51f-45c2-92ac-5cc200d77251",
+      "id": "85a19d3f-e21e-40a4-b31a-c33629bacade",
+      "document_id": "10a14f54-80e2-4a10-a619-87ecbba30611",
       "document_name": "inspection.pdf",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "field_name": "fuel_type",
       "field_label": "Fuel type",
       "value": "petrol",
@@ -462,13 +462,13 @@
       "source": "rules",
       "verification_status": "unverified",
       "verified_at": null,
-      "created_at": "2026-12-17T14:45:30.946012+00:00"
+      "created_at": "2026-12-17T16:30:41.886453+00:00"
     },
     {
-      "id": "960a80db-050d-4e3f-8c8c-16d94f5c5928",
-      "document_id": "1e4698ff-8919-417a-917c-d683d3211a9e",
+      "id": "7d2f75f5-efa2-417b-b5e6-23f40ed8ddc9",
+      "document_id": "0367e847-f106-47fd-9ec6-388cb4ebf203",
       "document_name": "sales_contract.pdf",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "field_name": "fuel_type",
       "field_label": "Fuel type",
       "value": "petrol",
@@ -481,13 +481,13 @@
       "source": "rules",
       "verification_status": "unverified",
       "verified_at": null,
-      "created_at": "2026-12-17T14:45:30.985731+00:00"
+      "created_at": "2026-12-17T16:30:41.919231+00:00"
     },
     {
-      "id": "e93b5414-a9bc-4e0a-886b-b895a683b0d7",
-      "document_id": "b1f0aca5-b51f-45c2-92ac-5cc200d77251",
+      "id": "55b55123-a579-48ab-9fea-d428e1f63dda",
+      "document_id": "10a14f54-80e2-4a10-a619-87ecbba30611",
       "document_name": "inspection.pdf",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "field_name": "inspection_date",
       "field_label": "Inspection date",
       "value": "30.11.2026",
@@ -500,13 +500,13 @@
       "source": "rules",
       "verification_status": "unverified",
       "verified_at": null,
-      "created_at": "2026-12-17T14:45:30.946004+00:00"
+      "created_at": "2026-12-17T16:30:41.886444+00:00"
     },
     {
-      "id": "f5ae3d77-f99b-4bf1-ad84-26ddc4630c5c",
-      "document_id": "b1f0aca5-b51f-45c2-92ac-5cc200d77251",
+      "id": "4344fef1-3733-4194-b979-5dc9ea4aebec",
+      "document_id": "10a14f54-80e2-4a10-a619-87ecbba30611",
       "document_name": "inspection.pdf",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "field_name": "inspection_valid_until",
       "field_label": "Inspection valid until",
       "value": "30.11.2027",
@@ -519,13 +519,13 @@
       "source": "rules",
       "verification_status": "unverified",
       "verified_at": null,
-      "created_at": "2026-12-17T14:45:30.946000+00:00"
+      "created_at": "2026-12-17T16:30:41.886439+00:00"
     },
     {
-      "id": "b4957dc8-a152-4b91-a982-846967214572",
-      "document_id": "b1f0aca5-b51f-45c2-92ac-5cc200d77251",
+      "id": "9cd6405f-f368-40c2-9bc7-3fc4631f11c7",
+      "document_id": "10a14f54-80e2-4a10-a619-87ecbba30611",
       "document_name": "inspection.pdf",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "field_name": "mileage_km",
       "field_label": "Mileage",
       "value": "28 670 km",
@@ -538,13 +538,13 @@
       "source": "rules",
       "verification_status": "unverified",
       "verified_at": null,
-      "created_at": "2026-12-17T14:45:30.946008+00:00"
+      "created_at": "2026-12-17T16:30:41.886448+00:00"
     },
     {
-      "id": "947dc48a-17c3-441b-88ca-aabe57563dc3",
-      "document_id": "1e4698ff-8919-417a-917c-d683d3211a9e",
+      "id": "d5a8c405-2eff-4db7-a2e5-9d13a518400c",
+      "document_id": "0367e847-f106-47fd-9ec6-388cb4ebf203",
       "document_name": "sales_contract.pdf",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "field_name": "mileage_km",
       "field_label": "Mileage",
       "value": "28.900 km",
@@ -557,13 +557,13 @@
       "source": "rules",
       "verification_status": "unverified",
       "verified_at": null,
-      "created_at": "2026-12-17T14:45:30.985722+00:00"
+      "created_at": "2026-12-17T16:30:41.919224+00:00"
     },
     {
-      "id": "1496f2f3-d47f-4cd0-bd6a-30a29af4ffa2",
-      "document_id": "4b46cefa-4dcd-47bd-923d-8ed1eb588905",
+      "id": "85c1fece-cd86-4a60-bd92-072b52317c9c",
+      "document_id": "64dab125-dd75-44fd-aed2-c517edfefbf2",
       "document_name": "car_pass.pdf",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "field_name": "mileage_record",
       "field_label": "Mileage record",
       "value": "28.12.2023|14.080",
@@ -576,13 +576,13 @@
       "source": "rules",
       "verification_status": "unverified",
       "verified_at": null,
-      "created_at": "2026-12-17T14:45:30.869013+00:00"
+      "created_at": "2026-12-17T16:30:41.833147+00:00"
     },
     {
-      "id": "12f6835b-e32f-4223-aa47-f13ccadb5257",
-      "document_id": "4b46cefa-4dcd-47bd-923d-8ed1eb588905",
+      "id": "4f3abe59-97dc-4780-bd86-2bf334d412e0",
+      "document_id": "64dab125-dd75-44fd-aed2-c517edfefbf2",
       "document_name": "car_pass.pdf",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "field_name": "mileage_record",
       "field_label": "Mileage record",
       "value": "10.03.2024|15.080",
@@ -595,13 +595,13 @@
       "source": "rules",
       "verification_status": "unverified",
       "verified_at": null,
-      "created_at": "2026-12-17T14:45:30.869016+00:00"
+      "created_at": "2026-12-17T16:30:41.833150+00:00"
     },
     {
-      "id": "20872140-506e-46d9-aa3a-9a4da67f01ef",
-      "document_id": "4b46cefa-4dcd-47bd-923d-8ed1eb588905",
+      "id": "8d84015f-904b-4db6-aa6b-22d2369d635b",
+      "document_id": "64dab125-dd75-44fd-aed2-c517edfefbf2",
       "document_name": "car_pass.pdf",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "field_name": "mileage_record",
       "field_label": "Mileage record",
       "value": "17.09.2024|17.690",
@@ -614,13 +614,13 @@
       "source": "rules",
       "verification_status": "unverified",
       "verified_at": null,
-      "created_at": "2026-12-17T14:45:30.869019+00:00"
+      "created_at": "2026-12-17T16:30:41.833153+00:00"
     },
     {
-      "id": "4c31b856-5441-4b35-9a6d-7190f642f827",
-      "document_id": "4b46cefa-4dcd-47bd-923d-8ed1eb588905",
+      "id": "7aa96503-6efc-4a7b-8c56-4d6ee074be39",
+      "document_id": "64dab125-dd75-44fd-aed2-c517edfefbf2",
       "document_name": "car_pass.pdf",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "field_name": "mileage_record",
       "field_label": "Mileage record",
       "value": "25.08.2025|22.360",
@@ -633,13 +633,13 @@
       "source": "rules",
       "verification_status": "unverified",
       "verified_at": null,
-      "created_at": "2026-12-17T14:45:30.869022+00:00"
+      "created_at": "2026-12-17T16:30:41.833155+00:00"
     },
     {
-      "id": "e6b114e3-12f2-41ef-ad37-e404231210e2",
-      "document_id": "1e4698ff-8919-417a-917c-d683d3211a9e",
+      "id": "afc3f398-7c60-4d3f-9f67-e0cd72a7bd3d",
+      "document_id": "0367e847-f106-47fd-9ec6-388cb4ebf203",
       "document_name": "sales_contract.pdf",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "field_name": "price",
       "field_label": "Price",
       "value": "14.600",
@@ -652,13 +652,13 @@
       "source": "rules",
       "verification_status": "unverified",
       "verified_at": null,
-      "created_at": "2026-12-17T14:45:30.985740+00:00"
+      "created_at": "2026-12-17T16:30:41.919239+00:00"
     },
     {
-      "id": "b8eee802-f6f1-441e-a6ca-94ac00f01de7",
-      "document_id": "5fb98768-0141-4e76-90ad-1548b0110fe3",
+      "id": "41fd70cf-ce27-4065-a659-5d57b3d1722a",
+      "document_id": "233848bd-6101-40e8-8484-6bed9de6a179",
       "document_name": "registration.pdf",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "field_name": "registration_number",
       "field_label": "Registration number",
       "value": "2-HHM-831",
@@ -671,13 +671,13 @@
       "source": "rules",
       "verification_status": "unverified",
       "verified_at": null,
-      "created_at": "2026-12-17T14:45:30.909081+00:00"
+      "created_at": "2026-12-17T16:30:41.858892+00:00"
     },
     {
-      "id": "cd65b090-071d-4e7a-bafa-4be8401a2de3",
-      "document_id": "b1f0aca5-b51f-45c2-92ac-5cc200d77251",
+      "id": "f3dc94af-0fa7-4000-b3a1-c9518ec98b22",
+      "document_id": "10a14f54-80e2-4a10-a619-87ecbba30611",
       "document_name": "inspection.pdf",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "field_name": "registration_number",
       "field_label": "Registration number",
       "value": "2-HHM-831",
@@ -690,13 +690,13 @@
       "source": "rules",
       "verification_status": "unverified",
       "verified_at": null,
-      "created_at": "2026-12-17T14:45:30.945992+00:00"
+      "created_at": "2026-12-17T16:30:41.886430+00:00"
     },
     {
-      "id": "a6a410ab-6db9-4616-8d69-d6b88fa7072d",
-      "document_id": "1e4698ff-8919-417a-917c-d683d3211a9e",
+      "id": "64903996-2067-4b2a-9383-671b4c3854a4",
+      "document_id": "0367e847-f106-47fd-9ec6-388cb4ebf203",
       "document_name": "sales_contract.pdf",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "field_name": "registration_number",
       "field_label": "Registration number",
       "value": "2-HHM-831",
@@ -709,13 +709,13 @@
       "source": "rules",
       "verification_status": "unverified",
       "verified_at": null,
-      "created_at": "2026-12-17T14:45:30.985712+00:00"
+      "created_at": "2026-12-17T16:30:41.919217+00:00"
     },
     {
-      "id": "89bec2b7-1fec-4be9-b700-102cbe3b9c15",
-      "document_id": "1e4698ff-8919-417a-917c-d683d3211a9e",
+      "id": "833509b0-d5ab-4e17-a0cb-c9067274b474",
+      "document_id": "0367e847-f106-47fd-9ec6-388cb4ebf203",
       "document_name": "sales_contract.pdf",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "field_name": "transmission",
       "field_label": "Transmission",
       "value": "Manuelle",
@@ -728,13 +728,13 @@
       "source": "rules",
       "verification_status": "unverified",
       "verified_at": null,
-      "created_at": "2026-12-17T14:45:30.985735+00:00"
+      "created_at": "2026-12-17T16:30:41.919236+00:00"
     },
     {
-      "id": "48ec95a8-3cb9-4ba9-8814-bd6c13644de2",
-      "document_id": "4b46cefa-4dcd-47bd-923d-8ed1eb588905",
+      "id": "58b4b5bc-92a3-4141-ac25-97b6531806f6",
+      "document_id": "64dab125-dd75-44fd-aed2-c517edfefbf2",
       "document_name": "car_pass.pdf",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "field_name": "vin",
       "field_label": "VIN",
       "value": "VR3FG1462NR731976",
@@ -747,13 +747,13 @@
       "source": "rules",
       "verification_status": "unverified",
       "verified_at": null,
-      "created_at": "2026-12-17T14:45:30.869003+00:00"
+      "created_at": "2026-12-17T16:30:41.833138+00:00"
     },
     {
-      "id": "44803edc-679d-4618-842a-54b036f88843",
-      "document_id": "5fb98768-0141-4e76-90ad-1548b0110fe3",
+      "id": "04008922-5fbe-4895-938a-1301e652d161",
+      "document_id": "233848bd-6101-40e8-8484-6bed9de6a179",
       "document_name": "registration.pdf",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "field_name": "vin",
       "field_label": "VIN",
       "value": "VR3FG1462NR731976",
@@ -766,13 +766,13 @@
       "source": "rules",
       "verification_status": "unverified",
       "verified_at": null,
-      "created_at": "2026-12-17T14:45:30.909072+00:00"
+      "created_at": "2026-12-17T16:30:41.858885+00:00"
     },
     {
-      "id": "3e9940b1-4bcb-40e4-8112-23523f81cb60",
-      "document_id": "b1f0aca5-b51f-45c2-92ac-5cc200d77251",
+      "id": "dd6edba2-6bcc-47d0-9495-e49b8306065a",
+      "document_id": "10a14f54-80e2-4a10-a619-87ecbba30611",
       "document_name": "inspection.pdf",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "field_name": "vin",
       "field_label": "VIN",
       "value": "VR3FG1462NR731976",
@@ -785,13 +785,13 @@
       "source": "rules",
       "verification_status": "unverified",
       "verified_at": null,
-      "created_at": "2026-12-17T14:45:30.945983+00:00"
+      "created_at": "2026-12-17T16:30:41.886422+00:00"
     },
     {
-      "id": "3db4ea47-dee0-469f-a0c1-73db745b5b89",
-      "document_id": "1e4698ff-8919-417a-917c-d683d3211a9e",
+      "id": "d73cf8ff-af19-4b9b-abdb-76e837f39850",
+      "document_id": "0367e847-f106-47fd-9ec6-388cb4ebf203",
       "document_name": "sales_contract.pdf",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "field_name": "vin",
       "field_label": "VIN",
       "value": "VR3FG1462NR731976",
@@ -804,13 +804,13 @@
       "source": "rules",
       "verification_status": "unverified",
       "verified_at": null,
-      "created_at": "2026-12-17T14:45:30.985703+00:00"
+      "created_at": "2026-12-17T16:30:41.919211+00:00"
     }
   ],
   "findings": [
     {
-      "id": "9b156915-fede-43f9-92ff-cfe49ef8a107",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "id": "96550120-95a5-495f-bc03-ee19bda58802",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "category": "compliance",
       "code": "rule_cannot_verify",
       "severity": "warning",
@@ -836,11 +836,11 @@
       "resolved_at": null,
       "resolution_note": null,
       "advertisement_id": null,
-      "created_at": "2026-12-17T14:45:32.734406+00:00"
+      "created_at": "2026-12-17T16:30:43.586119+00:00"
     },
     {
-      "id": "d3f13399-3b53-47a6-b16e-ffd34fac2e51",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "id": "2874534c-471b-4586-a3c1-778c98652eae",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "category": "compliance",
       "code": "rule_cannot_verify",
       "severity": "warning",
@@ -866,11 +866,11 @@
       "resolved_at": null,
       "resolution_note": null,
       "advertisement_id": null,
-      "created_at": "2026-12-17T14:45:32.734403+00:00"
+      "created_at": "2026-12-17T16:30:43.586117+00:00"
     },
     {
-      "id": "6fc2b6b4-9cdd-43a2-85c3-f62a2f3bf4fc",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "id": "2863bb0e-e960-4fd1-bd4b-b0248635d6a2",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "category": "crosscheck",
       "code": "low_confidence_fields",
       "severity": "info",
@@ -878,71 +878,71 @@
       "description": "Some values were read with low confidence or could not be found literally in the document text: brand, document_date, fuel_type, price, transmission.",
       "recommended_action": "Check these values against the original documents.",
       "source_document_ids": [
-        "1e4698ff-8919-417a-917c-d683d3211a9e",
-        "4b46cefa-4dcd-47bd-923d-8ed1eb588905",
-        "5fb98768-0141-4e76-90ad-1548b0110fe3",
-        "b1f0aca5-b51f-45c2-92ac-5cc200d77251"
+        "0367e847-f106-47fd-9ec6-388cb4ebf203",
+        "10a14f54-80e2-4a10-a619-87ecbba30611",
+        "233848bd-6101-40e8-8484-6bed9de6a179",
+        "64dab125-dd75-44fd-aed2-c517edfefbf2"
       ],
       "source_names": [
         "sales_contract.pdf",
-        "car_pass.pdf",
+        "inspection.pdf",
         "registration.pdf",
-        "inspection.pdf"
+        "car_pass.pdf"
       ],
       "source_refs": [
         {
           "page": 1,
           "field": "brand",
-          "document_id": "5fb98768-0141-4e76-90ad-1548b0110fe3",
+          "document_id": "233848bd-6101-40e8-8484-6bed9de6a179",
           "document_name": "registration.pdf"
         },
         {
           "page": 1,
           "field": "fuel_type",
-          "document_id": "5fb98768-0141-4e76-90ad-1548b0110fe3",
+          "document_id": "233848bd-6101-40e8-8484-6bed9de6a179",
           "document_name": "registration.pdf"
         },
         {
           "page": 1,
           "field": "brand",
-          "document_id": "4b46cefa-4dcd-47bd-923d-8ed1eb588905",
-          "document_name": "car_pass.pdf"
-        },
-        {
-          "page": 1,
-          "field": "document_date",
-          "document_id": "4b46cefa-4dcd-47bd-923d-8ed1eb588905",
-          "document_name": "car_pass.pdf"
-        },
-        {
-          "page": 1,
-          "field": "fuel_type",
-          "document_id": "b1f0aca5-b51f-45c2-92ac-5cc200d77251",
-          "document_name": "inspection.pdf"
-        },
-        {
-          "page": 1,
-          "field": "brand",
-          "document_id": "1e4698ff-8919-417a-917c-d683d3211a9e",
+          "document_id": "0367e847-f106-47fd-9ec6-388cb4ebf203",
           "document_name": "sales_contract.pdf"
         },
         {
           "page": 1,
           "field": "fuel_type",
-          "document_id": "1e4698ff-8919-417a-917c-d683d3211a9e",
+          "document_id": "0367e847-f106-47fd-9ec6-388cb4ebf203",
           "document_name": "sales_contract.pdf"
         },
         {
           "page": 1,
           "field": "transmission",
-          "document_id": "1e4698ff-8919-417a-917c-d683d3211a9e",
+          "document_id": "0367e847-f106-47fd-9ec6-388cb4ebf203",
           "document_name": "sales_contract.pdf"
         },
         {
           "page": 1,
           "field": "price",
-          "document_id": "1e4698ff-8919-417a-917c-d683d3211a9e",
+          "document_id": "0367e847-f106-47fd-9ec6-388cb4ebf203",
           "document_name": "sales_contract.pdf"
+        },
+        {
+          "page": 1,
+          "field": "brand",
+          "document_id": "64dab125-dd75-44fd-aed2-c517edfefbf2",
+          "document_name": "car_pass.pdf"
+        },
+        {
+          "page": 1,
+          "field": "document_date",
+          "document_id": "64dab125-dd75-44fd-aed2-c517edfefbf2",
+          "document_name": "car_pass.pdf"
+        },
+        {
+          "page": 1,
+          "field": "fuel_type",
+          "document_id": "10a14f54-80e2-4a10-a619-87ecbba30611",
+          "document_name": "inspection.pdf"
         }
       ],
       "conflicting_values": [],
@@ -952,11 +952,11 @@
       "resolved_at": null,
       "resolution_note": null,
       "advertisement_id": null,
-      "created_at": "2026-12-17T14:45:32.731850+00:00"
+      "created_at": "2026-12-17T16:30:43.583832+00:00"
     },
     {
-      "id": "531cf8e2-f84f-4e75-850b-8c017d3f824f",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "id": "21c2b813-88f2-458c-8382-c905f9f403a8",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "category": "crosscheck",
       "code": "fields_awaiting_verification",
       "severity": "info",
@@ -973,11 +973,11 @@
       "resolved_at": null,
       "resolution_note": null,
       "advertisement_id": null,
-      "created_at": "2026-12-17T14:45:32.731847+00:00"
+      "created_at": "2026-12-17T16:30:43.583828+00:00"
     },
     {
-      "id": "cb46e866-fea1-4b32-8b19-67ca26ec0082",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "id": "865b2788-5e13-4788-b8cd-dd38534fac3d",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "category": "compliance",
       "code": "rule_met",
       "severity": "verified",
@@ -1003,11 +1003,11 @@
       "resolved_at": null,
       "resolution_note": null,
       "advertisement_id": null,
-      "created_at": "2026-12-17T14:45:32.734400+00:00"
+      "created_at": "2026-12-17T16:30:43.586114+00:00"
     },
     {
-      "id": "1db9ce06-2238-490d-848c-a7402b6a73c0",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "id": "aae56224-8310-44b4-9862-dca8a692f7e2",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "category": "compliance",
       "code": "rule_met",
       "severity": "verified",
@@ -1033,11 +1033,11 @@
       "resolved_at": null,
       "resolution_note": null,
       "advertisement_id": null,
-      "created_at": "2026-12-17T14:45:32.734397+00:00"
+      "created_at": "2026-12-17T16:30:43.586111+00:00"
     },
     {
-      "id": "0c03f321-e079-4ba6-81c8-3fbad21dc0cf",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "id": "e2f0a5da-2fad-41a3-908b-644e376182bb",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "category": "compliance",
       "code": "rule_met",
       "severity": "verified",
@@ -1063,11 +1063,11 @@
       "resolved_at": null,
       "resolution_note": null,
       "advertisement_id": null,
-      "created_at": "2026-12-17T14:45:32.734395+00:00"
+      "created_at": "2026-12-17T16:30:43.586109+00:00"
     },
     {
-      "id": "3efcf413-a862-4ab2-92ca-7fbb65edee92",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "id": "30eda742-3462-4bbd-853a-d2fd53a78d24",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "category": "compliance",
       "code": "rule_met",
       "severity": "verified",
@@ -1075,14 +1075,14 @@
       "description": "Check passed based on the available data.",
       "recommended_action": "No action needed.",
       "source_document_ids": [
-        "b1f0aca5-b51f-45c2-92ac-5cc200d77251"
+        "10a14f54-80e2-4a10-a619-87ecbba30611"
       ],
       "source_names": [
         "inspection.pdf"
       ],
       "source_refs": [
         {
-          "document_id": "b1f0aca5-b51f-45c2-92ac-5cc200d77251",
+          "document_id": "10a14f54-80e2-4a10-a619-87ecbba30611",
           "page": null,
           "field": null,
           "document_name": "inspection.pdf"
@@ -1104,11 +1104,11 @@
       "resolved_at": null,
       "resolution_note": null,
       "advertisement_id": null,
-      "created_at": "2026-12-17T14:45:32.734392+00:00"
+      "created_at": "2026-12-17T16:30:43.586105+00:00"
     },
     {
-      "id": "f69fca21-0255-43f3-a91b-889a0fa45576",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "id": "8f90090d-0d58-4d81-a6fc-a51b16409e59",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "category": "compliance",
       "code": "rule_met",
       "severity": "verified",
@@ -1116,14 +1116,14 @@
       "description": "Check passed based on the available data.",
       "recommended_action": "No action needed.",
       "source_document_ids": [
-        "4b46cefa-4dcd-47bd-923d-8ed1eb588905"
+        "64dab125-dd75-44fd-aed2-c517edfefbf2"
       ],
       "source_names": [
         "car_pass.pdf"
       ],
       "source_refs": [
         {
-          "document_id": "4b46cefa-4dcd-47bd-923d-8ed1eb588905",
+          "document_id": "64dab125-dd75-44fd-aed2-c517edfefbf2",
           "page": null,
           "field": null,
           "document_name": "car_pass.pdf"
@@ -1145,11 +1145,11 @@
       "resolved_at": null,
       "resolution_note": null,
       "advertisement_id": null,
-      "created_at": "2026-12-17T14:45:32.734389+00:00"
+      "created_at": "2026-12-17T16:30:43.586103+00:00"
     },
     {
-      "id": "bbc8aa05-2db5-4025-80f5-f39844f25b7d",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "id": "02cac61c-8369-43fc-aa25-dd1cd41a9312",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "category": "compliance",
       "code": "rule_met",
       "severity": "verified",
@@ -1157,14 +1157,14 @@
       "description": "Check passed based on the available data. Document is 36 days old.",
       "recommended_action": "No action needed.",
       "source_document_ids": [
-        "4b46cefa-4dcd-47bd-923d-8ed1eb588905"
+        "64dab125-dd75-44fd-aed2-c517edfefbf2"
       ],
       "source_names": [
         "car_pass.pdf"
       ],
       "source_refs": [
         {
-          "document_id": "4b46cefa-4dcd-47bd-923d-8ed1eb588905",
+          "document_id": "64dab125-dd75-44fd-aed2-c517edfefbf2",
           "page": null,
           "field": null,
           "document_name": "car_pass.pdf"
@@ -1186,11 +1186,11 @@
       "resolved_at": null,
       "resolution_note": null,
       "advertisement_id": null,
-      "created_at": "2026-12-17T14:45:32.734385+00:00"
+      "created_at": "2026-12-17T16:30:43.586099+00:00"
     },
     {
-      "id": "6a5307e2-fb7a-4f08-bf2b-25878f68d426",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "id": "0b52a450-f1e1-4a3b-81b9-6a9e1615e70c",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "category": "compliance",
       "code": "rule_met",
       "severity": "verified",
@@ -1198,14 +1198,14 @@
       "description": "Check passed based on the available data.",
       "recommended_action": "No action needed.",
       "source_document_ids": [
-        "4b46cefa-4dcd-47bd-923d-8ed1eb588905"
+        "64dab125-dd75-44fd-aed2-c517edfefbf2"
       ],
       "source_names": [
         "car_pass.pdf"
       ],
       "source_refs": [
         {
-          "document_id": "4b46cefa-4dcd-47bd-923d-8ed1eb588905",
+          "document_id": "64dab125-dd75-44fd-aed2-c517edfefbf2",
           "page": null,
           "field": null,
           "document_name": "car_pass.pdf"
@@ -1227,11 +1227,11 @@
       "resolved_at": null,
       "resolution_note": null,
       "advertisement_id": null,
-      "created_at": "2026-12-17T14:45:32.734378+00:00"
+      "created_at": "2026-12-17T16:30:43.586093+00:00"
     },
     {
-      "id": "66a933be-b968-4708-80ef-e6e5bff9f973",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "id": "6eb33a37-6e39-4b38-93bb-9a73e287fb7a",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "category": "crosscheck",
       "code": "mileage_consistent",
       "severity": "verified",
@@ -1239,50 +1239,50 @@
       "description": "6 dated mileage records were found and they increase over time. This only shows the documents are consistent with each other; it does not prove that the mileage is genuine.",
       "recommended_action": "No action needed. Keep the Car-Pass with the vehicle file.",
       "source_document_ids": [
-        "1e4698ff-8919-417a-917c-d683d3211a9e",
-        "4b46cefa-4dcd-47bd-923d-8ed1eb588905",
-        "b1f0aca5-b51f-45c2-92ac-5cc200d77251"
+        "0367e847-f106-47fd-9ec6-388cb4ebf203",
+        "10a14f54-80e2-4a10-a619-87ecbba30611",
+        "64dab125-dd75-44fd-aed2-c517edfefbf2"
       ],
       "source_names": [
         "sales_contract.pdf",
-        "car_pass.pdf",
-        "inspection.pdf"
+        "inspection.pdf",
+        "car_pass.pdf"
       ],
       "source_refs": [
         {
           "page": 1,
           "field": "mileage",
-          "document_id": "4b46cefa-4dcd-47bd-923d-8ed1eb588905",
+          "document_id": "64dab125-dd75-44fd-aed2-c517edfefbf2",
           "document_name": "car_pass.pdf"
         },
         {
           "page": 1,
           "field": "mileage",
-          "document_id": "4b46cefa-4dcd-47bd-923d-8ed1eb588905",
+          "document_id": "64dab125-dd75-44fd-aed2-c517edfefbf2",
           "document_name": "car_pass.pdf"
         },
         {
           "page": 1,
           "field": "mileage",
-          "document_id": "4b46cefa-4dcd-47bd-923d-8ed1eb588905",
+          "document_id": "64dab125-dd75-44fd-aed2-c517edfefbf2",
           "document_name": "car_pass.pdf"
         },
         {
           "page": 1,
           "field": "mileage",
-          "document_id": "4b46cefa-4dcd-47bd-923d-8ed1eb588905",
+          "document_id": "64dab125-dd75-44fd-aed2-c517edfefbf2",
           "document_name": "car_pass.pdf"
         },
         {
           "page": 1,
           "field": "mileage",
-          "document_id": "b1f0aca5-b51f-45c2-92ac-5cc200d77251",
+          "document_id": "10a14f54-80e2-4a10-a619-87ecbba30611",
           "document_name": "inspection.pdf"
         },
         {
           "page": 1,
           "field": "mileage",
-          "document_id": "1e4698ff-8919-417a-917c-d683d3211a9e",
+          "document_id": "0367e847-f106-47fd-9ec6-388cb4ebf203",
           "document_name": "sales_contract.pdf"
         }
       ],
@@ -1293,11 +1293,11 @@
       "resolved_at": null,
       "resolution_note": null,
       "advertisement_id": null,
-      "created_at": "2026-12-17T14:45:32.731844+00:00"
+      "created_at": "2026-12-17T16:30:43.583825+00:00"
     },
     {
-      "id": "530735a2-39a1-4db8-8930-2eb358f26ae7",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "id": "58598dba-9e32-4817-bd4f-fc70483e6810",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "category": "crosscheck",
       "code": "field_consistent",
       "severity": "verified",
@@ -1305,7 +1305,7 @@
       "description": "All sources that mention Transmission contain the same value (manual). Consistency between documents does not by itself prove that the value is correct.",
       "recommended_action": "No action needed.",
       "source_document_ids": [
-        "1e4698ff-8919-417a-917c-d683d3211a9e"
+        "0367e847-f106-47fd-9ec6-388cb4ebf203"
       ],
       "source_names": [
         "sales_contract.pdf"
@@ -1314,7 +1314,7 @@
         {
           "page": 1,
           "field": "transmission",
-          "document_id": "1e4698ff-8919-417a-917c-d683d3211a9e",
+          "document_id": "0367e847-f106-47fd-9ec6-388cb4ebf203",
           "document_name": "sales_contract.pdf"
         }
       ],
@@ -1325,11 +1325,11 @@
       "resolved_at": null,
       "resolution_note": null,
       "advertisement_id": null,
-      "created_at": "2026-12-17T14:45:32.731842+00:00"
+      "created_at": "2026-12-17T16:30:43.583822+00:00"
     },
     {
-      "id": "d7196365-5d95-4a5d-b6a5-89b6500cde88",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "id": "e72c47a8-50ab-4a34-90c6-ec7a0e692183",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "category": "crosscheck",
       "code": "field_consistent",
       "severity": "verified",
@@ -1337,33 +1337,33 @@
       "description": "All sources that mention Fuel type contain the same value (petrol). Consistency between documents does not by itself prove that the value is correct.",
       "recommended_action": "No action needed.",
       "source_document_ids": [
-        "1e4698ff-8919-417a-917c-d683d3211a9e",
-        "5fb98768-0141-4e76-90ad-1548b0110fe3",
-        "b1f0aca5-b51f-45c2-92ac-5cc200d77251"
+        "0367e847-f106-47fd-9ec6-388cb4ebf203",
+        "10a14f54-80e2-4a10-a619-87ecbba30611",
+        "233848bd-6101-40e8-8484-6bed9de6a179"
       ],
       "source_names": [
         "sales_contract.pdf",
-        "registration.pdf",
-        "inspection.pdf"
+        "inspection.pdf",
+        "registration.pdf"
       ],
       "source_refs": [
         {
           "page": 1,
           "field": "fuel_type",
-          "document_id": "5fb98768-0141-4e76-90ad-1548b0110fe3",
+          "document_id": "233848bd-6101-40e8-8484-6bed9de6a179",
           "document_name": "registration.pdf"
         },
         {
           "page": 1,
           "field": "fuel_type",
-          "document_id": "b1f0aca5-b51f-45c2-92ac-5cc200d77251",
-          "document_name": "inspection.pdf"
+          "document_id": "0367e847-f106-47fd-9ec6-388cb4ebf203",
+          "document_name": "sales_contract.pdf"
         },
         {
           "page": 1,
           "field": "fuel_type",
-          "document_id": "1e4698ff-8919-417a-917c-d683d3211a9e",
-          "document_name": "sales_contract.pdf"
+          "document_id": "10a14f54-80e2-4a10-a619-87ecbba30611",
+          "document_name": "inspection.pdf"
         }
       ],
       "conflicting_values": [],
@@ -1373,11 +1373,11 @@
       "resolved_at": null,
       "resolution_note": null,
       "advertisement_id": null,
-      "created_at": "2026-12-17T14:45:32.731839+00:00"
+      "created_at": "2026-12-17T16:30:43.583818+00:00"
     },
     {
-      "id": "614da955-e8ed-4681-9f6f-b4e6d087d4b4",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "id": "06655686-efa1-4fc2-9f73-6f182a7696b4",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "category": "crosscheck",
       "code": "field_consistent",
       "severity": "verified",
@@ -1385,41 +1385,41 @@
       "description": "All sources that mention First registration contain the same value (2021-03-02). Consistency between documents does not by itself prove that the value is correct.",
       "recommended_action": "No action needed.",
       "source_document_ids": [
-        "1e4698ff-8919-417a-917c-d683d3211a9e",
-        "4b46cefa-4dcd-47bd-923d-8ed1eb588905",
-        "5fb98768-0141-4e76-90ad-1548b0110fe3",
-        "b1f0aca5-b51f-45c2-92ac-5cc200d77251"
+        "0367e847-f106-47fd-9ec6-388cb4ebf203",
+        "10a14f54-80e2-4a10-a619-87ecbba30611",
+        "233848bd-6101-40e8-8484-6bed9de6a179",
+        "64dab125-dd75-44fd-aed2-c517edfefbf2"
       ],
       "source_names": [
         "sales_contract.pdf",
-        "car_pass.pdf",
+        "inspection.pdf",
         "registration.pdf",
-        "inspection.pdf"
+        "car_pass.pdf"
       ],
       "source_refs": [
         {
           "page": 1,
           "field": "first_registration_date",
-          "document_id": "5fb98768-0141-4e76-90ad-1548b0110fe3",
+          "document_id": "233848bd-6101-40e8-8484-6bed9de6a179",
           "document_name": "registration.pdf"
         },
         {
           "page": 1,
           "field": "first_registration_date",
-          "document_id": "4b46cefa-4dcd-47bd-923d-8ed1eb588905",
+          "document_id": "0367e847-f106-47fd-9ec6-388cb4ebf203",
+          "document_name": "sales_contract.pdf"
+        },
+        {
+          "page": 1,
+          "field": "first_registration_date",
+          "document_id": "64dab125-dd75-44fd-aed2-c517edfefbf2",
           "document_name": "car_pass.pdf"
         },
         {
           "page": 1,
           "field": "first_registration_date",
-          "document_id": "b1f0aca5-b51f-45c2-92ac-5cc200d77251",
+          "document_id": "10a14f54-80e2-4a10-a619-87ecbba30611",
           "document_name": "inspection.pdf"
-        },
-        {
-          "page": 1,
-          "field": "first_registration_date",
-          "document_id": "1e4698ff-8919-417a-917c-d683d3211a9e",
-          "document_name": "sales_contract.pdf"
         }
       ],
       "conflicting_values": [],
@@ -1429,11 +1429,11 @@
       "resolved_at": null,
       "resolution_note": null,
       "advertisement_id": null,
-      "created_at": "2026-12-17T14:45:32.731836+00:00"
+      "created_at": "2026-12-17T16:30:43.583814+00:00"
     },
     {
-      "id": "101e8ac2-6ec0-4f2f-9dda-8f008c151326",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "id": "a68c488d-24c5-47db-9626-3d5a59f24d36",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "category": "crosscheck",
       "code": "field_consistent",
       "severity": "verified",
@@ -1441,33 +1441,33 @@
       "description": "All sources that mention Brand contain the same value (PEUGEOT). Consistency between documents does not by itself prove that the value is correct.",
       "recommended_action": "No action needed.",
       "source_document_ids": [
-        "1e4698ff-8919-417a-917c-d683d3211a9e",
-        "4b46cefa-4dcd-47bd-923d-8ed1eb588905",
-        "5fb98768-0141-4e76-90ad-1548b0110fe3"
+        "0367e847-f106-47fd-9ec6-388cb4ebf203",
+        "233848bd-6101-40e8-8484-6bed9de6a179",
+        "64dab125-dd75-44fd-aed2-c517edfefbf2"
       ],
       "source_names": [
         "sales_contract.pdf",
-        "car_pass.pdf",
-        "registration.pdf"
+        "registration.pdf",
+        "car_pass.pdf"
       ],
       "source_refs": [
         {
           "page": 1,
           "field": "brand",
-          "document_id": "5fb98768-0141-4e76-90ad-1548b0110fe3",
+          "document_id": "233848bd-6101-40e8-8484-6bed9de6a179",
           "document_name": "registration.pdf"
         },
         {
           "page": 1,
           "field": "brand",
-          "document_id": "4b46cefa-4dcd-47bd-923d-8ed1eb588905",
-          "document_name": "car_pass.pdf"
+          "document_id": "0367e847-f106-47fd-9ec6-388cb4ebf203",
+          "document_name": "sales_contract.pdf"
         },
         {
           "page": 1,
           "field": "brand",
-          "document_id": "1e4698ff-8919-417a-917c-d683d3211a9e",
-          "document_name": "sales_contract.pdf"
+          "document_id": "64dab125-dd75-44fd-aed2-c517edfefbf2",
+          "document_name": "car_pass.pdf"
         }
       ],
       "conflicting_values": [],
@@ -1477,11 +1477,11 @@
       "resolved_at": null,
       "resolution_note": null,
       "advertisement_id": null,
-      "created_at": "2026-12-17T14:45:32.731833+00:00"
+      "created_at": "2026-12-17T16:30:43.583810+00:00"
     },
     {
-      "id": "27d135ed-059e-45b1-91c6-bad879aacedb",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "id": "9816f055-7abd-432b-b5ac-ffdd1eddbd25",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "category": "crosscheck",
       "code": "field_consistent",
       "severity": "verified",
@@ -1489,32 +1489,32 @@
       "description": "All sources that mention Registration number contain the same value (2-HHM-831). Consistency between documents does not by itself prove that the value is correct.",
       "recommended_action": "No action needed.",
       "source_document_ids": [
-        "1e4698ff-8919-417a-917c-d683d3211a9e",
-        "5fb98768-0141-4e76-90ad-1548b0110fe3",
-        "b1f0aca5-b51f-45c2-92ac-5cc200d77251"
+        "0367e847-f106-47fd-9ec6-388cb4ebf203",
+        "10a14f54-80e2-4a10-a619-87ecbba30611",
+        "233848bd-6101-40e8-8484-6bed9de6a179"
       ],
       "source_names": [
         "sales_contract.pdf",
-        "registration.pdf",
-        "inspection.pdf"
+        "inspection.pdf",
+        "registration.pdf"
       ],
       "source_refs": [
         {
           "page": 1,
           "field": "registration_number",
-          "document_id": "5fb98768-0141-4e76-90ad-1548b0110fe3",
+          "document_id": "233848bd-6101-40e8-8484-6bed9de6a179",
           "document_name": "registration.pdf"
         },
         {
           "page": 1,
           "field": "registration_number",
-          "document_id": "1e4698ff-8919-417a-917c-d683d3211a9e",
+          "document_id": "0367e847-f106-47fd-9ec6-388cb4ebf203",
           "document_name": "sales_contract.pdf"
         },
         {
           "page": 1,
           "field": "registration_number",
-          "document_id": "b1f0aca5-b51f-45c2-92ac-5cc200d77251",
+          "document_id": "10a14f54-80e2-4a10-a619-87ecbba30611",
           "document_name": "inspection.pdf"
         }
       ],
@@ -1525,11 +1525,11 @@
       "resolved_at": null,
       "resolution_note": null,
       "advertisement_id": null,
-      "created_at": "2026-12-17T14:45:32.731830+00:00"
+      "created_at": "2026-12-17T16:30:43.583806+00:00"
     },
     {
-      "id": "041b223e-4f5b-4b1e-a0ab-cc9756e24eab",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "id": "b091fa36-914e-49ae-a7ce-af74f5ffabac",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "category": "crosscheck",
       "code": "field_consistent",
       "severity": "verified",
@@ -1537,40 +1537,40 @@
       "description": "All sources that mention VIN contain the same value (VR3FG1462NR731976). Consistency between documents does not by itself prove that the value is correct.",
       "recommended_action": "No action needed.",
       "source_document_ids": [
-        "1e4698ff-8919-417a-917c-d683d3211a9e",
-        "4b46cefa-4dcd-47bd-923d-8ed1eb588905",
-        "5fb98768-0141-4e76-90ad-1548b0110fe3",
-        "b1f0aca5-b51f-45c2-92ac-5cc200d77251"
+        "0367e847-f106-47fd-9ec6-388cb4ebf203",
+        "10a14f54-80e2-4a10-a619-87ecbba30611",
+        "233848bd-6101-40e8-8484-6bed9de6a179",
+        "64dab125-dd75-44fd-aed2-c517edfefbf2"
       ],
       "source_names": [
         "sales_contract.pdf",
-        "car_pass.pdf",
+        "inspection.pdf",
         "registration.pdf",
-        "inspection.pdf"
+        "car_pass.pdf"
       ],
       "source_refs": [
         {
           "page": 1,
           "field": "vin",
-          "document_id": "5fb98768-0141-4e76-90ad-1548b0110fe3",
+          "document_id": "233848bd-6101-40e8-8484-6bed9de6a179",
           "document_name": "registration.pdf"
         },
         {
           "page": 1,
           "field": "vin",
-          "document_id": "1e4698ff-8919-417a-917c-d683d3211a9e",
+          "document_id": "0367e847-f106-47fd-9ec6-388cb4ebf203",
           "document_name": "sales_contract.pdf"
         },
         {
           "page": 1,
           "field": "vin",
-          "document_id": "4b46cefa-4dcd-47bd-923d-8ed1eb588905",
+          "document_id": "64dab125-dd75-44fd-aed2-c517edfefbf2",
           "document_name": "car_pass.pdf"
         },
         {
           "page": 1,
           "field": "vin",
-          "document_id": "b1f0aca5-b51f-45c2-92ac-5cc200d77251",
+          "document_id": "10a14f54-80e2-4a10-a619-87ecbba30611",
           "document_name": "inspection.pdf"
         }
       ],
@@ -1581,14 +1581,14 @@
       "resolved_at": null,
       "resolution_note": null,
       "advertisement_id": null,
-      "created_at": "2026-12-17T14:45:32.731823+00:00"
+      "created_at": "2026-12-17T16:30:43.583800+00:00"
     }
   ],
   "advertisement": {
     "extracted_text": "SYNTHETIC TEST DOCUMENT – NOT VALID FOR OFFICIAL USE\nwww.garage-mirage.example.com – 09.12.2026\nPeugeot 208 – 1.2 PureTech Active\nPrix demandé: 14 600 € TVA comprise\nMise en circulation: 03/2021\nCompteur: 28 900 km\nÉnergie: Essence\nTransmission: Manuelle\nPremier propriétaire belge, carnet d'entretien.\nCar-Pass fourni. Garantie 12 mois.\nGarage du Mirage Liège, Liège – 04 000 00 05\nSYNTHETIC TEST DOCUMENT\nNOT VALID FOR OFFICIAL USE\nSYNTHETIC TEST DOCUMENT – NOT VALID FOR OFFICIAL USE",
     "result": {
-      "id": "ee2fe47e-8efc-40bc-916e-3e7118f55c2c",
-      "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+      "id": "b872a8b0-fe13-433f-9e75-75143b7caa70",
+      "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
       "language": "fr",
       "version": 1,
       "source_text": "SYNTHETIC TEST DOCUMENT – NOT VALID FOR OFFICIAL USE\nwww.garage-mirage.example.com – 09.12.2026\nPeugeot 208 – 1.2 PureTech Active\nPrix demandé: 14 600 € TVA comprise\nMise en circulation: 03/2021\nCompteur: 28 900 km\nÉnergie: Essence\nTransmission: Manuelle\nPremier propriétaire belge, carnet d'entretien.\nCar-Pass fourni. Garantie 12 mois.\nGarage du Mirage Liège, Liège – 04 000 00 05\nSYNTHETIC TEST DOCUMENT\nNOT VALID FOR OFFICIAL USE\nSYNTHETIC TEST DOCUMENT – NOT VALID FOR OFFICIAL USE",
@@ -1601,11 +1601,11 @@
       "improved_text": "Peugeot 208 1.2 PureTech Active\nPremière immatriculation: 2021-03-02\nKilométrage: 28.900 km\nCarburant: essence\nTransmission: manuelle\nPuissance: 74 kW\n\n✓ Car-Pass disponible\nPrix: € 14.600 (TVA comprise)\nVendu par: Garage du Mirage SRL – 0310.526.304",
       "improved_by": "template",
       "issue_count": 1,
-      "created_at": "2026-12-17T14:45:33.007903+00:00",
+      "created_at": "2026-12-17T16:30:43.930917+00:00",
       "findings": [
         {
-          "id": "ce7c59fb-6473-4830-a98e-013d92366724",
-          "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+          "id": "60291912-6912-4ea6-a123-6fd2e6307b33",
+          "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
           "category": "advertisement",
           "code": "ad_missing_info",
           "severity": "info",
@@ -1621,12 +1621,12 @@
           "is_current": true,
           "resolved_at": null,
           "resolution_note": null,
-          "advertisement_id": "ee2fe47e-8efc-40bc-916e-3e7118f55c2c",
-          "created_at": "2026-12-17T14:45:33.015085+00:00"
+          "advertisement_id": "b872a8b0-fe13-433f-9e75-75143b7caa70",
+          "created_at": "2026-12-17T16:30:43.937028+00:00"
         },
         {
-          "id": "bb439f37-a323-4330-b172-79f7a631c752",
-          "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+          "id": "10f18942-85c8-4fef-9c49-32ebae6108c8",
+          "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
           "category": "advertisement",
           "code": "ad_consistent",
           "severity": "verified",
@@ -1642,12 +1642,12 @@
           "is_current": true,
           "resolved_at": null,
           "resolution_note": null,
-          "advertisement_id": "ee2fe47e-8efc-40bc-916e-3e7118f55c2c",
-          "created_at": "2026-12-17T14:45:33.015095+00:00"
+          "advertisement_id": "b872a8b0-fe13-433f-9e75-75143b7caa70",
+          "created_at": "2026-12-17T16:30:43.937037+00:00"
         },
         {
-          "id": "503716e0-0e4e-46b4-9d9f-d3bb0d044bd8",
-          "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+          "id": "f3bac1f3-7f76-4306-b1bd-f24e06057e1b",
+          "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
           "category": "compliance",
           "code": "rule_met",
           "severity": "verified",
@@ -1672,12 +1672,12 @@
           "is_current": true,
           "resolved_at": null,
           "resolution_note": null,
-          "advertisement_id": "ee2fe47e-8efc-40bc-916e-3e7118f55c2c",
-          "created_at": "2026-12-17T14:45:33.016680+00:00"
+          "advertisement_id": "b872a8b0-fe13-433f-9e75-75143b7caa70",
+          "created_at": "2026-12-17T16:30:43.938055+00:00"
         },
         {
-          "id": "5d71933d-1649-4e4a-ad52-6c98de6e35ad",
-          "vehicle_id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+          "id": "de981f03-85aa-42f9-bc31-eef88cd832fd",
+          "vehicle_id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
           "category": "compliance",
           "code": "rule_met",
           "severity": "verified",
@@ -1702,15 +1702,15 @@
           "is_current": true,
           "resolved_at": null,
           "resolution_note": null,
-          "advertisement_id": "ee2fe47e-8efc-40bc-916e-3e7118f55c2c",
-          "created_at": "2026-12-17T14:45:33.016689+00:00"
+          "advertisement_id": "b872a8b0-fe13-433f-9e75-75143b7caa70",
+          "created_at": "2026-12-17T16:30:43.938064+00:00"
         }
       ]
     }
   },
   "analyses": [
     {
-      "id": "fddf4fa4-9773-45ea-b9f6-bc75c4b0dacb",
+      "id": "c8b5690c-2642-44f6-8c2f-9a9e51d2f5f1",
       "kind": "cross_check",
       "status": "done",
       "engine": "rules-v1",
@@ -1727,17 +1727,17 @@
         "compliance_rules_evaluated": 9
       },
       "error": null,
-      "created_at": "2026-12-17T14:45:31.379558+00:00",
-      "finished_at": "2026-12-17T14:45:32.729406+00:00",
+      "created_at": "2026-12-17T16:30:42.316978+00:00",
+      "finished_at": "2026-12-17T16:30:43.581921+00:00",
       "vehicle": {
-        "id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+        "id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
         "reference": "AC-2026-0001",
         "label": "Peugeot 208"
       },
       "document": null
     },
     {
-      "id": "228c9d4d-682f-4ab3-898b-13e07ceeb071",
+      "id": "277df572-95aa-4909-b103-62b1bce4bcdd",
       "kind": "cross_check",
       "status": "done",
       "engine": "rules-v1",
@@ -1754,17 +1754,17 @@
         "compliance_rules_evaluated": 9
       },
       "error": null,
-      "created_at": "2026-12-17T14:45:30.984487+00:00",
-      "finished_at": "2026-12-17T14:45:31.193600+00:00",
+      "created_at": "2026-12-17T16:30:41.918304+00:00",
+      "finished_at": "2026-12-17T16:30:42.041034+00:00",
       "vehicle": {
-        "id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+        "id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
         "reference": "AC-2026-0001",
         "label": "Peugeot 208"
       },
       "document": null
     },
     {
-      "id": "07e34a6f-253b-4148-b8f2-e45e6aec09e0",
+      "id": "543a6585-d3ad-456d-93df-9601153c4840",
       "kind": "cross_check",
       "status": "done",
       "engine": "rules-v1",
@@ -1781,17 +1781,17 @@
         "compliance_rules_evaluated": 9
       },
       "error": null,
-      "created_at": "2026-12-17T14:45:30.944926+00:00",
-      "finished_at": "2026-12-17T14:45:31.165320+00:00",
+      "created_at": "2026-12-17T16:30:41.885294+00:00",
+      "finished_at": "2026-12-17T16:30:42.008097+00:00",
       "vehicle": {
-        "id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+        "id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
         "reference": "AC-2026-0001",
         "label": "Peugeot 208"
       },
       "document": null
     },
     {
-      "id": "71571306-97b4-410c-8b1f-b164112dc91d",
+      "id": "00504294-cbfa-4baa-b1c4-e6de58665317",
       "kind": "cross_check",
       "status": "done",
       "engine": "rules-v1",
@@ -1808,17 +1808,17 @@
         "compliance_rules_evaluated": 9
       },
       "error": null,
-      "created_at": "2026-12-17T14:45:30.908088+00:00",
-      "finished_at": "2026-12-17T14:45:31.128549+00:00",
+      "created_at": "2026-12-17T16:30:41.858069+00:00",
+      "finished_at": "2026-12-17T16:30:41.981022+00:00",
       "vehicle": {
-        "id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+        "id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
         "reference": "AC-2026-0001",
         "label": "Peugeot 208"
       },
       "document": null
     },
     {
-      "id": "54d6cb89-fa7f-4197-84cc-7feebab4c913",
+      "id": "0e35f908-c10e-4f23-a9be-ef4b982671bd",
       "kind": "cross_check",
       "status": "done",
       "engine": "rules-v1",
@@ -1835,17 +1835,17 @@
         "compliance_rules_evaluated": 9
       },
       "error": null,
-      "created_at": "2026-12-17T14:45:30.868151+00:00",
-      "finished_at": "2026-12-17T14:45:31.016259+00:00",
+      "created_at": "2026-12-17T16:30:41.832341+00:00",
+      "finished_at": "2026-12-17T16:30:41.950318+00:00",
       "vehicle": {
-        "id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+        "id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
         "reference": "AC-2026-0001",
         "label": "Peugeot 208"
       },
       "document": null
     },
     {
-      "id": "de8754cf-f5bc-4da9-94f8-dd6c233afd3f",
+      "id": "053cff44-9706-4471-b422-c660050265f1",
       "kind": "document_extraction",
       "status": "done",
       "engine": "rules-v1",
@@ -1858,20 +1858,20 @@
         "unreadable_reason": null
       },
       "error": null,
-      "created_at": "2026-12-17T14:45:30.816256+00:00",
-      "finished_at": "2026-12-17T14:45:30.983185+00:00",
+      "created_at": "2026-12-17T16:30:41.759502+00:00",
+      "finished_at": "2026-12-17T16:30:41.917252+00:00",
       "vehicle": {
-        "id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+        "id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
         "reference": "AC-2026-0001",
         "label": "Peugeot 208"
       },
       "document": {
-        "id": "1e4698ff-8919-417a-917c-d683d3211a9e",
+        "id": "0367e847-f106-47fd-9ec6-388cb4ebf203",
         "name": "sales_contract.pdf"
       }
     },
     {
-      "id": "07e08df7-bffd-40eb-85b9-43012d007153",
+      "id": "75b0a2c9-b387-4880-a5e0-29bc3c96cb1b",
       "kind": "document_extraction",
       "status": "done",
       "engine": "rules-v1",
@@ -1884,20 +1884,20 @@
         "unreadable_reason": null
       },
       "error": null,
-      "created_at": "2026-12-17T14:45:30.788161+00:00",
-      "finished_at": "2026-12-17T14:45:30.943679+00:00",
+      "created_at": "2026-12-17T16:30:41.730876+00:00",
+      "finished_at": "2026-12-17T16:30:41.883950+00:00",
       "vehicle": {
-        "id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+        "id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
         "reference": "AC-2026-0001",
         "label": "Peugeot 208"
       },
       "document": {
-        "id": "b1f0aca5-b51f-45c2-92ac-5cc200d77251",
+        "id": "10a14f54-80e2-4a10-a619-87ecbba30611",
         "name": "inspection.pdf"
       }
     },
     {
-      "id": "2bceaa67-f337-4361-8c92-a40141be6d64",
+      "id": "9e18f88a-cdaf-4bac-95c7-81c7fdaac276",
       "kind": "document_extraction",
       "status": "done",
       "engine": "rules-v1",
@@ -1910,20 +1910,20 @@
         "unreadable_reason": null
       },
       "error": null,
-      "created_at": "2026-12-17T14:45:30.752957+00:00",
-      "finished_at": "2026-12-17T14:45:30.906417+00:00",
+      "created_at": "2026-12-17T16:30:41.703151+00:00",
+      "finished_at": "2026-12-17T16:30:41.857179+00:00",
       "vehicle": {
-        "id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+        "id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
         "reference": "AC-2026-0001",
         "label": "Peugeot 208"
       },
       "document": {
-        "id": "5fb98768-0141-4e76-90ad-1548b0110fe3",
+        "id": "233848bd-6101-40e8-8484-6bed9de6a179",
         "name": "registration.pdf"
       }
     },
     {
-      "id": "2cddb792-215c-4420-9f77-84d2ab0d52a1",
+      "id": "2354387f-7f94-47f7-abb6-3b8935752ef5",
       "kind": "document_extraction",
       "status": "done",
       "engine": "rules-v1",
@@ -1936,15 +1936,15 @@
         "unreadable_reason": null
       },
       "error": null,
-      "created_at": "2026-12-17T14:45:30.718030+00:00",
-      "finished_at": "2026-12-17T14:45:30.867114+00:00",
+      "created_at": "2026-12-17T16:30:41.671983+00:00",
+      "finished_at": "2026-12-17T16:30:41.831276+00:00",
       "vehicle": {
-        "id": "029f05a9-e908-446a-82e6-9b308fdcecec",
+        "id": "a98e07ff-f917-4429-bd14-fe10cc4379b4",
         "reference": "AC-2026-0001",
         "label": "Peugeot 208"
       },
       "document": {
-        "id": "4b46cefa-4dcd-47bd-923d-8ed1eb588905",
+        "id": "64dab125-dd75-44fd-aed2-c517edfefbf2",
         "name": "car_pass.pdf"
       }
     }
@@ -1952,9 +1952,9 @@
   "report": {
     "status": 200,
     "content_type": "application/pdf",
-    "bytes": 11093,
+    "bytes": 11085,
     "pages": 4,
-    "text": "AutoCheck AI\nGarage du Mirage\nGenerated on 17/12/2026 14:45\n1\nVehicle Compliance Report\nPeugeot 208 1.2 PureTech Active\nAC-2026-0001 · Dealer: Garage du Mirage SRL · 0310.526.304\nSummary\n0\nCritical\n2\nWarning\n2\nInformation\n14\nVerified\nVehicle data\nBrand\nPeugeot\nModel\n208\nVersion\n1.2 PureTech Active\nVIN\nVR3FG1462NR731976\nRegistration number\n2HHM831\nFirst registration\n2021-03-02\nManufacturing year\n2021\nMileage\n28900\nFuel type\npetrol\nTransmission\nmanual\nEngine power (kW)\n74\nSale price\n14600.0\nFindings\n[INFORMATION] 9 values with low confidence\nSome values were read with low confidence or could not be found literally in the document text: brand, document_date,\nfuel_type, price, transmission.\nSource: registration.pdf p.1, car_pass.pdf p.1, inspection.pdf p.1, sales_contract.pdf p.1\nRecommended action: Check these values against the original documents.\n[INFORMATION] 29 extracted values awaiting review\nAutomatically extracted values are not confirmed until a staff member has reviewed them.\nRecommended action: Review and confirm the extracted data in the vehicle file.\n[VERIFIED] Mileage records chronologically consistent\n6 dated mileage records were found and they increase over time. This only shows the documents are consistent with each\nother; it does not prove that the mileage is genuine.\nSource: car_pass.pdf p.1, inspection.pdf p.1, sales_contract.pdf p.1\nRecommended action: No action needed. Keep the Car-Pass with the vehicle file.\n[VERIFIED] Transmission consistent across 2 sources\nAll sources that mention Transmission contain the same value (manual). Consistency between documents does not by itself\nprove that the value is correct.\nSource: sales_contract.pdf p.1\nRecommended action: No action needed.\n[VERIFIED] Fuel type consistent across 4 sources\nAll sources that mention Fuel type contain the same value (petrol). Consistency between documents does not by itself prove\nthat the value is correct.\nSource: registration.pdf p.1, inspection.pdf p.1, sales_contract.pdf p.1\nRecommended action: No action needed.\n\nAutoCheck AI\nGarage du Mirage\nGenerated on 17/12/2026 14:45\n2\n[VERIFIED] First registration consistent across 5 sources\nAll sources that mention First registration contain the same value (2021-03-02). Consistency between documents does not by\nitself prove that the value is correct.\nSource: registration.pdf p.1, car_pass.pdf p.1, inspection.pdf p.1, sales_contract.pdf p.1\nRecommended action: No action needed.\n[VERIFIED] Brand consistent across 4 sources\nAll sources that mention Brand contain the same value (PEUGEOT). Consistency between documents does not by itself\nprove that the value is correct.\nSource: registration.pdf p.1, car_pass.pdf p.1, sales_contract.pdf p.1\nRecommended action: No action needed.\n[VERIFIED] Registration number consistent across 4 sources\nAll sources that mention Registration number contain the same value (2-HHM-831). Consistency between documents does\nnot by itself prove that the value is correct.\nSource: registration.pdf p.1, sales_contract.pdf p.1, inspection.pdf p.1\nRecommended action: No action needed.\n[VERIFIED] VIN consistent across 5 sources\nAll sources that mention VIN contain the same value (VR3FG1462NR731976). Consistency between documents does not by\nitself prove that the value is correct.\nSource: registration.pdf p.1, sales_contract.pdf p.1, car_pass.pdf p.1, inspection.pdf p.1\nRecommended action: No action needed.\nCompliance checklist\nStatus\nFindings\nSource\nWarning\nCannot verify: Sales agreement identifies parties, vehicle and price\nThis requirement could not be verified automatically. No contract\nprepared yet.\nOud Burgerlijk Wetboek / Ancien Code civil, art.\n1582–1583; WER/CDE art. VI.2 – content list to\nbe confirmed by legal review\nRule pending legal review\nWarning\nCannot verify: Legal warranty respected (consumer sale)\nThis requirement could not be verified automatically. No contract\nprepared yet.\nOud Burgerlijk Wetboek / Ancien Code civil, art.\n1649bis–1649octies (as amended by the Law of\n20 March 2022)\nRule pending legal review\nVerified\nDealer identification complete\nCheck passed based on the available data.\nWetboek van economisch recht / Code de droit\néconomique, art. III.25 (vermelding\nondernemingsnummer / mention du numéro\nd'entreprise); art. VI.2\nRule pending legal review\nVerified\nTotal sale price recorded\nCheck passed based on the available data.\nWetboek van economisch recht / Code de droit\néconomique, art. VI.3–VI.7\nRule pending legal review\nVerified\nMain vehicle characteristics recorded\nCheck passed based on the available data.\nWetboek van economisch recht / Code de droit\néconomique, art. VI.2\nRule pending legal review\nVerified\nTechnical inspection document available\nCheck passed based on the available data.\nKB/AR 15 maart/mars 1968 (algemeen\nreglement technische eisen / règlement général\ndes conditions techniques), art. 23 e.v.; regional\nrules (Vlaanderen, Wallonie, Bruxelles) – to be\nconfirmed by legal review\nRule pending legal review\nVerified\nCurrent mileage not lower than Car-Pass\nCheck passed based on the available data.\nWet van 11 juni 2004 (kilometerfraude / fraude\nkilométrique) – data consistency check\nRule pending legal review\nVerified\nCar-Pass is recent\nCheck passed based on the available data. Document is 36 days old.\nKB/AR 26 augustus/août 2006 betreffende de\nCar-Pass (uitvoering Wet 11 juni 2004) –\nmaximum validity to be confirmed by legal\nreview\nRule pending legal review\n\nAutoCheck AI\nGarage du Mirage\nGenerated on 17/12/2026 14:45\n3\nStatus\nFindings\nSource\nVerified\nCar-Pass available for the sale\nCheck passed based on the available data.\nWet van 11 juni 2004 tot beteugeling van de\nfraude met de kilometerstand van voertuigen /\nLoi du 11 juin 2004 réprimant la fraude relative\nau kilométrage des véhicules; KB/AR 26\naugustus/août 2006\nRule pending legal review\nDocuments\nFile\nType\nStatus\ncar_pass.pdf\nCar-Pass\ndone\ninspection.pdf\nTechnical inspection\ndone\nregistration.pdf\nRegistration certificate\ndone\nsales_contract.pdf\nSales contract\ndone\nExtracted data\nField\nValue\nSource\nPage\nConfidence\nStatus\nBrand\nPEUGEOT\ncar_pass.pdf\n1\n55%\nunverified\nBrand\nPEUGEOT\nregistration.pdf\n1\n55%\nunverified\nBrand\nPEUGEOT\nsales_contract.pdf\n1\n55%\nunverified\nDocument date\n11.11.2026\ncar_pass.pdf\n1\n50%\nunverified\nDocument date\n17.12.2026\nsales_contract.pdf\n1\n60%\nunverified\nFirst registration\n02.03.2021\ncar_pass.pdf\n1\n75%\nunverified\nFirst registration\n02/03/2021\nregistration.pdf\n1\n75%\nunverified\nFirst registration\n02.03.2021\ninspection.pdf\n1\n75%\nunverified\nFirst registration\n02.03.2021\nsales_contract.pdf\n1\n75%\nunverified\nFuel type\npetrol\nregistration.pdf\n1\n50%\nunverified\nFuel type\npetrol\ninspection.pdf\n1\n50%\nunverified\nFuel type\npetrol\nsales_contract.pdf\n1\n50%\nunverified\nInspection date\n30.11.2026\ninspection.pdf\n1\n75%\nunverified\nInspection valid until\n30.11.2027\ninspection.pdf\n1\n75%\nunverified\nMileage\n28 670 km\ninspection.pdf\n1\n75%\nunverified\nMileage\n28.900 km\nsales_contract.pdf\n1\n75%\nunverified\nMileage record\n2023-12-28: 14.080 km\ncar_pass.pdf\n1\n65%\nunverified\nMileage record\n2024-03-10: 15.080 km\ncar_pass.pdf\n1\n65%\nunverified\nMileage record\n2024-09-17: 17.690 km\ncar_pass.pdf\n1\n65%\nunverified\nMileage record\n2025-08-25: 22.360 km\ncar_pass.pdf\n1\n65%\nunverified\nPrice\n14.600\nsales_contract.pdf\n1\n50%\nunverified\nRegistration number\n2-HHM-831\nregistration.pdf\n1\n60%\nunverified\nRegistration number\n2-HHM-831\ninspection.pdf\n1\n60%\nunverified\nRegistration number\n2-HHM-831\nsales_contract.pdf\n1\n60%\nunverified\nTransmission\nManuelle\nsales_contract.pdf\n1\n50%\nunverified\nVIN\nVR3FG1462NR731976\ncar_pass.pdf\n1\n80%\nunverified\nVIN\nVR3FG1462NR731976\nregistration.pdf\n1\n80%\nunverified\nVIN\nVR3FG1462NR731976\ninspection.pdf\n1\n80%\nunverified\nVIN\nVR3FG1462NR731976\nsales_contract.pdf\n1\n80%\nunverified\n\nAutoCheck AI\nGarage du Mirage\nGenerated on 17/12/2026 14:45\n4\nAutoCheck AI is an administrative assistance tool. Its results are based on the documents provided and automated checks; they are not legal advice\nand do not certify that a vehicle or sale is legally compliant or that a mileage is genuine. Have important matters reviewed by a qualified professional.\n",
+    "text": "AutoCheck AI\nGarage du Mirage\nGenerated on 17/12/2026 16:30\n1\nVehicle Compliance Report\nPeugeot 208 1.2 PureTech Active\nAC-2026-0001 · Dealer: Garage du Mirage SRL · 0310.526.304\nSummary\n0\nCritical\n2\nWarning\n2\nInformation\n14\nVerified\nVehicle data\nBrand\nPeugeot\nModel\n208\nVersion\n1.2 PureTech Active\nVIN\nVR3FG1462NR731976\nRegistration number\n2HHM831\nFirst registration\n2021-03-02\nManufacturing year\n2021\nMileage\n28900\nFuel type\npetrol\nTransmission\nmanual\nEngine power (kW)\n74\nSale price\n14600.0\nFindings\n[INFORMATION] 9 values with low confidence\nSome values were read with low confidence or could not be found literally in the document text: brand, document_date,\nfuel_type, price, transmission.\nSource: registration.pdf p.1, sales_contract.pdf p.1, car_pass.pdf p.1, inspection.pdf p.1\nRecommended action: Check these values against the original documents.\n[INFORMATION] 29 extracted values awaiting review\nAutomatically extracted values are not confirmed until a staff member has reviewed them.\nRecommended action: Review and confirm the extracted data in the vehicle file.\n[VERIFIED] Mileage records chronologically consistent\n6 dated mileage records were found and they increase over time. This only shows the documents are consistent with each\nother; it does not prove that the mileage is genuine.\nSource: car_pass.pdf p.1, inspection.pdf p.1, sales_contract.pdf p.1\nRecommended action: No action needed. Keep the Car-Pass with the vehicle file.\n[VERIFIED] Transmission consistent across 2 sources\nAll sources that mention Transmission contain the same value (manual). Consistency between documents does not by itself\nprove that the value is correct.\nSource: sales_contract.pdf p.1\nRecommended action: No action needed.\n[VERIFIED] Fuel type consistent across 4 sources\nAll sources that mention Fuel type contain the same value (petrol). Consistency between documents does not by itself prove\nthat the value is correct.\nSource: registration.pdf p.1, sales_contract.pdf p.1, inspection.pdf p.1\nRecommended action: No action needed.\n\nAutoCheck AI\nGarage du Mirage\nGenerated on 17/12/2026 16:30\n2\n[VERIFIED] First registration consistent across 5 sources\nAll sources that mention First registration contain the same value (2021-03-02). Consistency between documents does not by\nitself prove that the value is correct.\nSource: registration.pdf p.1, sales_contract.pdf p.1, car_pass.pdf p.1, inspection.pdf p.1\nRecommended action: No action needed.\n[VERIFIED] Brand consistent across 4 sources\nAll sources that mention Brand contain the same value (PEUGEOT). Consistency between documents does not by itself\nprove that the value is correct.\nSource: registration.pdf p.1, sales_contract.pdf p.1, car_pass.pdf p.1\nRecommended action: No action needed.\n[VERIFIED] Registration number consistent across 4 sources\nAll sources that mention Registration number contain the same value (2-HHM-831). Consistency between documents does\nnot by itself prove that the value is correct.\nSource: registration.pdf p.1, sales_contract.pdf p.1, inspection.pdf p.1\nRecommended action: No action needed.\n[VERIFIED] VIN consistent across 5 sources\nAll sources that mention VIN contain the same value (VR3FG1462NR731976). Consistency between documents does not by\nitself prove that the value is correct.\nSource: registration.pdf p.1, sales_contract.pdf p.1, car_pass.pdf p.1, inspection.pdf p.1\nRecommended action: No action needed.\nCompliance checklist\nStatus\nFindings\nSource\nWarning\nCannot verify: Sales agreement identifies parties, vehicle and price\nThis requirement could not be verified automatically. No contract\nprepared yet.\nOud Burgerlijk Wetboek / Ancien Code civil, art.\n1582–1583; WER/CDE art. VI.2 – content list to\nbe confirmed by legal review\nRule pending legal review\nWarning\nCannot verify: Legal warranty respected (consumer sale)\nThis requirement could not be verified automatically. No contract\nprepared yet.\nOud Burgerlijk Wetboek / Ancien Code civil, art.\n1649bis–1649octies (as amended by the Law of\n20 March 2022)\nRule pending legal review\nVerified\nDealer identification complete\nCheck passed based on the available data.\nWetboek van economisch recht / Code de droit\néconomique, art. III.25 (vermelding\nondernemingsnummer / mention du numéro\nd'entreprise); art. VI.2\nRule pending legal review\nVerified\nTotal sale price recorded\nCheck passed based on the available data.\nWetboek van economisch recht / Code de droit\néconomique, art. VI.3–VI.7\nRule pending legal review\nVerified\nMain vehicle characteristics recorded\nCheck passed based on the available data.\nWetboek van economisch recht / Code de droit\néconomique, art. VI.2\nRule pending legal review\nVerified\nTechnical inspection document available\nCheck passed based on the available data.\nKB/AR 15 maart/mars 1968 (algemeen\nreglement technische eisen / règlement général\ndes conditions techniques), art. 23 e.v.; regional\nrules (Vlaanderen, Wallonie, Bruxelles) – to be\nconfirmed by legal review\nRule pending legal review\nVerified\nCurrent mileage not lower than Car-Pass\nCheck passed based on the available data.\nWet van 11 juni 2004 (kilometerfraude / fraude\nkilométrique) – data consistency check\nRule pending legal review\nVerified\nCar-Pass is recent\nCheck passed based on the available data. Document is 36 days old.\nKB/AR 26 augustus/août 2006 betreffende de\nCar-Pass (uitvoering Wet 11 juni 2004) –\nmaximum validity to be confirmed by legal\nreview\nRule pending legal review\n\nAutoCheck AI\nGarage du Mirage\nGenerated on 17/12/2026 16:30\n3\nStatus\nFindings\nSource\nVerified\nCar-Pass available for the sale\nCheck passed based on the available data.\nWet van 11 juni 2004 tot beteugeling van de\nfraude met de kilometerstand van voertuigen /\nLoi du 11 juin 2004 réprimant la fraude relative\nau kilométrage des véhicules; KB/AR 26\naugustus/août 2006\nRule pending legal review\nDocuments\nFile\nType\nStatus\ncar_pass.pdf\nCar-Pass\ndone\nregistration.pdf\nRegistration certificate\ndone\ninspection.pdf\nTechnical inspection\ndone\nsales_contract.pdf\nSales contract\ndone\nExtracted data\nField\nValue\nSource\nPage\nConfidence\nStatus\nBrand\nPEUGEOT\ncar_pass.pdf\n1\n55%\nunverified\nBrand\nPEUGEOT\nregistration.pdf\n1\n55%\nunverified\nBrand\nPEUGEOT\nsales_contract.pdf\n1\n55%\nunverified\nDocument date\n11.11.2026\ncar_pass.pdf\n1\n50%\nunverified\nDocument date\n17.12.2026\nsales_contract.pdf\n1\n60%\nunverified\nFirst registration\n02.03.2021\ncar_pass.pdf\n1\n75%\nunverified\nFirst registration\n02/03/2021\nregistration.pdf\n1\n75%\nunverified\nFirst registration\n02.03.2021\ninspection.pdf\n1\n75%\nunverified\nFirst registration\n02.03.2021\nsales_contract.pdf\n1\n75%\nunverified\nFuel type\npetrol\nregistration.pdf\n1\n50%\nunverified\nFuel type\npetrol\ninspection.pdf\n1\n50%\nunverified\nFuel type\npetrol\nsales_contract.pdf\n1\n50%\nunverified\nInspection date\n30.11.2026\ninspection.pdf\n1\n75%\nunverified\nInspection valid until\n30.11.2027\ninspection.pdf\n1\n75%\nunverified\nMileage\n28 670 km\ninspection.pdf\n1\n75%\nunverified\nMileage\n28.900 km\nsales_contract.pdf\n1\n75%\nunverified\nMileage record\n2023-12-28: 14.080 km\ncar_pass.pdf\n1\n65%\nunverified\nMileage record\n2024-03-10: 15.080 km\ncar_pass.pdf\n1\n65%\nunverified\nMileage record\n2024-09-17: 17.690 km\ncar_pass.pdf\n1\n65%\nunverified\nMileage record\n2025-08-25: 22.360 km\ncar_pass.pdf\n1\n65%\nunverified\nPrice\n14.600\nsales_contract.pdf\n1\n50%\nunverified\nRegistration number\n2-HHM-831\nregistration.pdf\n1\n60%\nunverified\nRegistration number\n2-HHM-831\ninspection.pdf\n1\n60%\nunverified\nRegistration number\n2-HHM-831\nsales_contract.pdf\n1\n60%\nunverified\nTransmission\nManuelle\nsales_contract.pdf\n1\n50%\nunverified\nVIN\nVR3FG1462NR731976\ncar_pass.pdf\n1\n80%\nunverified\nVIN\nVR3FG1462NR731976\nregistration.pdf\n1\n80%\nunverified\nVIN\nVR3FG1462NR731976\ninspection.pdf\n1\n80%\nunverified\nVIN\nVR3FG1462NR731976\nsales_contract.pdf\n1\n80%\nunverified\n\nAutoCheck AI\nGarage du Mirage\nGenerated on 17/12/2026 16:30\n4\nAutoCheck AI is an administrative assistance tool. Its results are based on the documents provided and automated checks; they are not legal advice\nand do not certify that a vehicle or sale is legally compliant or that a mileage is genuine. Have important matters reviewed by a qualified professional.\n",
     "file": "H02_report.pdf"
   },
   "duration_s": 2.5,

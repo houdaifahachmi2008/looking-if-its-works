@@ -32,6 +32,7 @@ class DocInfo:
     text: str = ""
     error: str | None = None
     method: str | None = None  # pdf_text | ocr | vision | none
+    ai_flagged_injection: bool = False
 
 
 @dataclass
@@ -101,7 +102,7 @@ def run_crosscheck(vehicle: dict, docs: list[DocInfo], fields: list[FieldInfo], 
                                     [d.id, seen_hash[d.sha256].id]))
         else:
             seen_hash[d.sha256] = d
-        if d.text and detect_injection(d.text):
+        if (d.text and detect_injection(d.text)) or d.ai_flagged_injection:
             findings.append(Finding("document_contains_instructions", "warning", {"doc": d.name}, [d.id]))
 
     usable = [f for f in fields if f.normalized and f.verification_status != "rejected"]

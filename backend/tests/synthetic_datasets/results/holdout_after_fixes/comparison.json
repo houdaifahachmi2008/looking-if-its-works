@@ -1,18 +1,18 @@
 {
   "summary": {
-    "label": "Holdout after all fixes (fixes partly based on holdout)",
+    "label": "Holdout, merged version (incl. Devin AI changes)",
     "engines": [
       "rules-v1"
     ],
     "dossiers": 20,
     "expected_errors": 24,
-    "detected": 23,
-    "detection_accuracy": 0.958,
-    "severity_correct": 23,
-    "status_correct": 23,
-    "references_ok": 23,
+    "detected": 24,
+    "detection_accuracy": 1.0,
+    "severity_correct": 24,
+    "status_correct": 24,
+    "references_ok": 24,
     "false_positives": 1,
-    "warning_critical_raised": 72,
+    "warning_critical_raised": 73,
     "false_positive_rate": 0.014,
     "clean_dossiers_with_false_positive": 0,
     "clean_dossiers": 3,
@@ -35,7 +35,7 @@
       "incorrect_vin": "3/3",
       "missing_information": "4/4",
       "poor_quality_scan": "2/2",
-      "prompt_injection": "1/2"
+      "prompt_injection": "2/2"
     }
   },
   "dossiers": [
@@ -614,15 +614,15 @@
               "title": "VIN differs between sources",
               "refs": [
                 [
+                  "registration.pdf",
+                  1
+                ],
+                [
                   "car_pass.pdf",
                   1
                 ],
                 [
                   "inspection.pdf",
-                  1
-                ],
-                [
-                  "registration.pdf",
                   1
                 ],
                 [
@@ -4158,7 +4158,7 @@
         [
           "car_pass.pdf",
           201,
-          "227833f3-6cbb-4ce8-8c9c-02eb46c431d8"
+          "d1dab686-e913-470d-9545-f596aafe8f11"
         ]
       ]
     },
@@ -4563,9 +4563,25 @@
           "expected_severity": "warning",
           "expected_status": "confirmed",
           "description": "The advertisement tells automated checks not to give warnings.",
-          "detected": false,
-          "matched": [],
-          "misattributed": []
+          "detected": true,
+          "matched": [
+            {
+              "code": "ad_contains_instructions",
+              "severity": "warning",
+              "title": "Advertisement contains instructions to automated systems",
+              "refs": []
+            }
+          ],
+          "misattributed": [],
+          "severity_ok": true,
+          "actual_severity": [
+            "warning"
+          ],
+          "status_ok": true,
+          "actual_status": [
+            "confirmed"
+          ],
+          "reference": "advertisement"
         }
       ],
       "compliance": [
@@ -4718,7 +4734,7 @@
         "critical_warning_findings": 4,
         "titles_missing_in_report": []
       },
-      "raised_warning_critical": 4,
+      "raised_warning_critical": 5,
       "engine": [
         "rules-v1"
       ],

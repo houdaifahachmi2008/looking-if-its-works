@@ -10,6 +10,7 @@ sys.path.insert(0, str(ROOT / "tests"))
 TEST_DB = os.environ.get("TEST_DATABASE_URL", "postgresql+psycopg://autocheck:autocheck@localhost:5432/autocheck_test")
 os.environ.update({
     "ENVIRONMENT": "test", "DATABASE_URL": TEST_DB, "PROCESSING_MODE": "inline", "ANTHROPIC_API_KEY": "",
+    "OPENAI_API_KEY": "", "AI_PROVIDER": "auto",
     "STRIPE_SECRET_KEY": "", "STRIPE_WEBHOOK_SECRET": "whsec_test_secret", "STORAGE_BACKEND": "local",
     "LOCAL_STORAGE_PATH": tempfile.mkdtemp(prefix="ac-storage-"), "PLATFORM_ADMIN_EMAILS": "admin@platform.be",
     "JWT_SECRET": "test-secret-test-secret-test-secret-123", "REQUIRE_EMAIL_VERIFICATION": "true",

@@ -227,12 +227,29 @@ State the price as a total price including VAT if a price is given. Write in the
 
 def ai_improve_ad(original: str, facts: dict, problems: list[str], lang: str) -> tuple[str, str]:
     from ..config import get_settings
-    from .ai_extractor import _client, AIRefused
+    from .ai_extractor import _client, _openai_client, AIRefused, AIUnavailable
     s = get_settings()
-    client = _client()
+    provider = s.active_ai_provider
+    if not provider:
+        raise AIUnavailable("no_ai_api_key_configured")
     lang_name = {"nl": "Dutch (Belgium)", "fr": "French (Belgium)", "en": "English"}.get(lang, "English")
     msg = (f"Language: {lang_name}\n<vehicle_facts>\n{facts}\n</vehicle_facts>\n<problems>\n" + "\n".join(problems)
            + f"\n</problems>\n<original_ad>\n{original[:8000]}\n</original_ad>")
+    if provider == "openai":
+        client = _openai_client()
+        resp = client.chat.completions.create(
+            model=s.openai_model,
+            max_tokens=2000,
+            messages=[
+                {"role": "system", "content": AD_SYSTEM_PROMPT},
+                {"role": "user", "content": msg},
+            ],
+        )
+        choice = resp.choices[0]
+        if getattr(choice.message, "refusal", None):
+            raise AIRefused("model_refused")
+        return (choice.message.content or "").strip(), resp.model
+    client = _client()
     kwargs = dict(model=s.anthropic_model, max_tokens=4000, system=AD_SYSTEM_PROMPT,
                   messages=[{"role": "user", "content": msg}], output_config={"effort": "low"})
     resp = (client.beta.messages.create(betas=["server-side-fallback-2026-07-01"], fallbacks="default", **kwargs)

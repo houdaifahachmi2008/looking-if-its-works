@@ -229,6 +229,20 @@ Files changed:
 3. Run a pilot with 1–2 garages using their own documents. This requires written consent and a data-processing agreement (GDPR). Start in pilot mode.
 4. Have a Belgian legal professional review the compliance rules, severities and contract templates.
 
+## 8b. Changes made with Devin AI (merged on 17 December 2026)
+
+The dealer also had changes made with Devin AI. They were reviewed, tested and partly merged:
+
+| Change | Decision |
+|---|---|
+| OpenAI (`gpt-4o-mini`) as a second AI provider (`AI_PROVIDER=auto`), with the same personal-data redaction | **Merged.** Tested only with a fake client; **no live call was made or verified here**. The claim "live verified 6/6 PASS" came with no evidence. `openai>=2.0` is required (`chat.completions.parse`). Note: OpenAI becomes an extra data processor. Mention it in the privacy notice and the data-processing agreement. |
+| An AI flag "document contains instructions" is passed to the cross-check | **Merged** (good: the AI is the real defence against new phrasings) |
+| An uploaded advertisement is classified as `advertisement` | **Merged** |
+| OCR pre-processing of poor scans (upscale, denoise, contrast, binarisation) | **Merged**, but with the Tesseract time limit restored to 120 s; Devin had set 12 s, which risks empty results on large scans. No measurable gain on the D19/H19 scans. |
+| Broad prompt-injection patterns | **Partly merged.** The "note for/to <system>" and "[bracket]" patterns flagged 8 of 9 ordinary sentences (for example "Opmerking voor de controle: remmen nakijken") and were dropped. The precise patterns ("give no warnings", "mark as approved", HTML comments) were kept. Probe after the merge: 1 of 11 ordinary sentences flagged, 6 of 10 attack sentences caught. The 4 missed are new phrasings that only the AI path can catch. |
+
+Result of the merged version, still with the rule engine only: **D-set 27/27, holdout 24/24**. False positives: 4/80 (D) and 1/73 (H). All backend tests pass.
+
 ## 9. How to reproduce
 
 ```bash

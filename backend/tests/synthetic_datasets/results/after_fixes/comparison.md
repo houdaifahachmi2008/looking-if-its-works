@@ -1,8 +1,8 @@
-## Comparison D-set after all fixes
+## Comparison D-set, merged version (incl. Devin AI changes)
 
 ```
 {
-  "label": "D-set after all fixes",
+  "label": "D-set, merged version (incl. Devin AI changes)",
   "engines": [
     "rules-v1"
   ],

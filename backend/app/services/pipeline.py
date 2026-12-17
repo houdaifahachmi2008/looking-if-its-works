@@ -18,7 +18,7 @@ from ..config import get_settings
 from ..models import (AIAnalysis, ComplianceFinding, ComplianceRule, Contract, ExtractedField, Organisation, Subscription,
                       Vehicle, VehicleDocument)
 from . import rule_extractor
-from .ai_extractor import AIRefused, AIUnavailable, extract_with_claude
+from .ai_extractor import AIRefused, AIUnavailable, extract_with_ai
 from .compliance_engine import ComplianceContext, evaluate_rules, unidentified_doc_ids
 from .crosscheck import DocInfo, FieldInfo, run_crosscheck
 from .events import audit, notify, record_error, usage
@@ -113,7 +113,7 @@ def process_document(db: Session, analysis: AIAnalysis) -> None:
         try:
             # Only send rendered images when the text layer is weak (scans)
             images = extraction.page_images if extraction.quality < 0.6 else []
-            ai, meta = extract_with_claude(text, images, doc.original_filename)
+            ai, meta = extract_with_ai(text, images, doc.original_filename)
             engine = meta["model"]
             analysis.input_tokens, analysis.output_tokens = meta["input_tokens"], meta["output_tokens"]
             result_meta["redactions"] = meta["redactions"]
@@ -195,8 +195,19 @@ def load_vehicle_inputs(db: Session, vehicle: Vehicle):
         norm = normalize_field(r.field_name, val) if r.verification_status == "corrected" else r.normalized_value
         fields.append(FieldInfo(str(r.document_id), r.field_name, val or "", norm, float(r.confidence), r.grounded,
                                 r.verification_status, r.page_number))
+    # Check if AI flagged embedded instructions on any document's latest extraction
+    doc_inj: dict[uuid.UUID, bool] = {}
+    if live_doc_ids:
+        ai_rows = db.scalars(
+            select(AIAnalysis)
+            .where(AIAnalysis.document_id.in_(live_doc_ids), AIAnalysis.kind == "document_extraction", AIAnalysis.status == "done")
+            .order_by(AIAnalysis.created_at.desc())
+        ).all()
+        for a in ai_rows:
+            if a.document_id not in doc_inj:
+                doc_inj[a.document_id] = bool((a.result or {}).get("embedded_instructions"))
     doc_infos = [DocInfo(str(d.id), d.original_filename, d.doc_type, d.processing_status, d.sha256, d.extracted_text or "",
-                         d.processing_error, d.text_extraction_method) for d in docs]
+                         d.processing_error, d.text_extraction_method, doc_inj.get(d.id, False)) for d in docs]
     doc_types: dict[str, list[str]] = {}
     for d in docs:
         if d.processing_status in ("done",) and d.doc_type:

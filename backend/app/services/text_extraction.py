@@ -46,17 +46,96 @@ def ocr_available() -> bool:
     return shutil.which(get_settings().tesseract_cmd) is not None
 
 
-def ocr_png(png: bytes) -> str:
+def _run_tesseract(png: bytes, psm: str = "3") -> str:
+    import os
     s = get_settings()
+    env = {**os.environ, "OMP_THREAD_LIMIT": "1"}
     with tempfile.NamedTemporaryFile(suffix=".png") as f:
         f.write(png)
         f.flush()
         try:
-            r = subprocess.run([s.tesseract_cmd, f.name, "stdout", "-l", s.ocr_languages, "--psm", "3"],
-                               capture_output=True, timeout=120)
+            r = subprocess.run([s.tesseract_cmd, f.name, "stdout", "-l", s.ocr_languages, "--psm", psm],
+                               capture_output=True, timeout=120, env=env)
         except (subprocess.TimeoutExpired, FileNotFoundError):
             return ""
     return r.stdout.decode("utf-8", "ignore").strip()
+
+
+def _otsu_threshold(gray_img) -> int:
+    """Fast 256-bin Otsu threshold in pure Python (no numpy/opencv required)."""
+    hist = gray_img.histogram()[:256]
+    total = sum(hist)
+    if total == 0:
+        return 128
+    sum_total = sum(i * h for i, h in enumerate(hist))
+    sum_b = 0.0
+    w_b = 0
+    max_var = -1.0
+    best_t = 128
+    for t in range(256):
+        w_b += hist[t]
+        if w_b == 0:
+            continue
+        w_f = total - w_b
+        if w_f == 0:
+            break
+        sum_b += t * hist[t]
+        m_b = sum_b / w_b
+        m_f = (sum_total - sum_b) / w_f
+        var_between = w_b * w_f * (m_b - m_f) ** 2
+        if var_between > max_var:
+            max_var = var_between
+            best_t = t
+    return best_t
+
+
+def _img_to_png(img) -> bytes:
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    return buf.getvalue()
+
+
+def preprocess_scan_variants(data: bytes) -> list[bytes]:
+    """Generate enhanced grayscale + despeckled binary variants for degraded photos and low-res scans."""
+    from PIL import Image, ImageFilter, ImageOps
+    try:
+        img = Image.open(io.BytesIO(data))
+        img = ImageOps.exif_transpose(img).convert("L")
+    except Exception:
+        return []
+    # Upscale only genuinely low-res images; cap very large ones for speed
+    if img.width < 1200:
+        scale = min(2.5, 1600.0 / max(1, img.width))
+        img = img.resize((int(img.width * scale), int(img.height * scale)), Image.Resampling.LANCZOS)
+    elif img.width > 2200:
+        scale = 2000.0 / img.width
+        img = img.resize((int(img.width * scale), int(img.height * scale)), Image.Resampling.LANCZOS)
+    denoised = img.filter(ImageFilter.MedianFilter(size=3))
+    enhanced = ImageOps.autocontrast(denoised, cutoff=1).filter(ImageFilter.UnsharpMask(radius=2, percent=150, threshold=3))
+    t = _otsu_threshold(enhanced)
+    # Keep threshold below noisy white background so binarization does not create salt-and-pepper speckles
+    thr = min(185, max(120, t - 20))
+    binarized = enhanced.point(lambda p, th=thr: 255 if p > th else 0, mode="1").convert("L")
+    binarized = binarized.filter(ImageFilter.MedianFilter(size=3))
+    return [_img_to_png(enhanced), _img_to_png(binarized)]
+
+
+def ocr_png(png: bytes) -> str:
+    """Run Tesseract OCR, falling back to image preprocessing (upscale/denoise/contrast/binarize)
+    when the initial pass returns empty or low-quality text."""
+    best = _run_tesseract(png, psm="3")
+    best_score = (text_quality(best), len(best))
+    if best_score[0] >= 0.70 and best_score[1] >= 100:
+        return best
+    variants = preprocess_scan_variants(png)
+    for variant in variants:
+        cand = _run_tesseract(variant, psm="3")
+        score = (text_quality(cand), len(cand))
+        if score > best_score:
+            best, best_score = cand, score
+        if best_score[0] >= 0.75 and best_score[1] >= 120:
+            return best
+    return best
 
 
 def render_pdf_page(data: bytes, index: int, scale: float = 2.5) -> bytes:

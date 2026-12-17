@@ -1,6 +1,6 @@
 {
   "summary": {
-    "label": "D-set after all fixes",
+    "label": "D-set, merged version (incl. Devin AI changes)",
     "engines": [
       "rules-v1"
     ],
@@ -614,11 +614,11 @@
               "title": "VIN differs between sources",
               "refs": [
                 [
-                  "registration.pdf",
+                  "car_pass.pdf",
                   1
                 ],
                 [
-                  "car_pass.pdf",
+                  "registration.pdf",
                   1
                 ],
                 [
@@ -4285,7 +4285,7 @@
         [
           "registration.pdf",
           201,
-          "1aab78f9-e80c-4d11-9f23-cc563c26f03b"
+          "98a909c2-3aa0-42a1-a811-68e7712ce010"
         ]
       ]
     },
