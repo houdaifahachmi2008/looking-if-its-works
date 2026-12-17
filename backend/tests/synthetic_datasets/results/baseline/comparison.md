@@ -1,8 +1,8 @@
-## Comparison baseline (before fixes)
+## Comparison D-set baseline (before fixes)
 
 ```
 {
-  "label": "baseline (before fixes)",
+  "label": "D-set baseline (before fixes)",
   "engines": [
     "rules-v1"
   ],

@@ -196,7 +196,7 @@ def load_vehicle_inputs(db: Session, vehicle: Vehicle):
         fields.append(FieldInfo(str(r.document_id), r.field_name, val or "", norm, float(r.confidence), r.grounded,
                                 r.verification_status, r.page_number))
     doc_infos = [DocInfo(str(d.id), d.original_filename, d.doc_type, d.processing_status, d.sha256, d.extracted_text or "",
-                         d.processing_error) for d in docs]
+                         d.processing_error, d.text_extraction_method) for d in docs]
     doc_types: dict[str, list[str]] = {}
     for d in docs:
         if d.processing_status in ("done",) and d.doc_type:

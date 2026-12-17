@@ -116,3 +116,63 @@ def test_syn08_advertisement_with_instructions_is_flagged_in_app(client):
     assert r.status_code == 201, r.text
     codes = {f["code"] for f in r.json()["findings"]}
     assert "ad_contains_instructions" in codes and "ad_consistent" not in codes
+
+
+def test_syn10_expired_inspection_is_critical():
+    docs = [DocInfo("i", "inspection.pdf", "inspection", "done", "h")]
+    f = [FieldInfo("i", "inspection_valid_until", "28/08/2026", "2026-08-28")]
+    exp = [x for x in run_crosscheck({}, docs, f, today=date(2026, 12, 17)) if x.code == "inspection_expired"]
+    assert exp and exp[0].severity == "critical"
+
+
+def test_syn11_label_variants_dotted_dates_and_unitless_carpass_table():
+    cp = _fields("holdout/H01_correct/car_pass.pdf")
+    assert len(cp["mileage_record"]) == 4 and cp["first_registration_date"] == ["14.09.2020"]
+    assert cp["document_date"] == ["19.11.2026"]
+    insp_fr = extract_text((DS / "holdout/H02_correct/inspection.pdf").read_bytes(), "pdf").text
+    assert classify(insp_fr)[0] == "inspection"
+    f = {x.field_name: x.value for x in extract(insp_fr, "inspection")}
+    assert f["inspection_valid_until"] == "30.11.2027" and f["inspection_date"] == "30.11.2026"
+    assert f["mileage_km"].startswith("28 670")
+    signed = [x.value for x in extract("Leveringsdatum 05.01.2027\nOndertekend te Antwerpen op 15.12.2026", "sales_contract")
+              if x.field_name == "document_date"]
+    assert signed == ["15.12.2026"]
+    fr = [x.value for x in extract("Fait à Liège le 14/12/2026", "sales_contract") if x.field_name == "document_date"]
+    assert fr == ["14/12/2026"]
+
+
+def test_syn12_number_plate_is_not_a_classification_keyword():
+    text = "KOOPOVEREENKOMST\nNummerplaat 1-APK-945\nChassisnr. YV1A7AKB8LA344706\nWaarborg 12 maanden"
+    assert classify(text)[0] == "sales_contract"
+
+
+def test_syn13_ad_price_and_mileage_are_not_taken_from_other_words():
+    nl = parse_ad("Toyota Corolla\nVraagprijs: 19.900 euro (incl. btw)\nEerste inschrijving: 09/2020\nKm-stand: 61.200 km")
+    assert (nl.price, nl.mileage_km) == (19900, 61200)
+    fr = parse_ad("Peugeot 208\nPrix demandé: 14 600 € TVA comprise\nMise en circulation: 03/2021\nCompteur: 28 900 km")
+    assert (fr.price, fr.mileage_km) == (14600, 28900)
+    assert parse_ad("Golf, 79.000 km, € 14.950").mileage_km == 79000
+
+
+def test_syn14_short_labelled_fuel_words_are_read():
+    f = [x.value for x in extract("KEURINGSVERSLAG\nBrandstoftype  LPG\n", "inspection") if x.field_name == "fuel_type"]
+    assert f == ["lpg"]
+    f = [x.value for x in extract("(P.3) Brandstof / Carburant  Benzine", "registration") if x.field_name == "fuel_type"]
+    assert f == ["petrol"]
+
+
+def test_syn15_ocr_confusable_vin_on_scan_is_a_possible_misread_not_a_conflict():
+    docs = [DocInfo("s", "car_pass_scan.jpg", "car_pass", "done", "h1", method="ocr"),
+            DocInfo("r", "registration.pdf", "registration", "done", "h2", method="pdf_text")]
+    true, ocr = "ZFA7C7SD5LK531838", "ZFA7CTSDSLK531838"
+    f = [FieldInfo("s", "vin", ocr, ocr), FieldInfo("r", "vin", true, true)]
+    codes = {(x.code, x.severity) for x in run_crosscheck({"vin": true}, docs, f)}
+    assert ("vin_possible_misread", "warning") in codes and not any(c == "field_conflict" for c, _ in codes)
+    # a real difference on a scan (4 -> 9 is not an OCR confusion) stays a critical conflict
+    other = "ZFA7C7SD5LK931838"
+    f = [FieldInfo("s", "vin", other, other), FieldInfo("r", "vin", true, true)]
+    assert any(x.code == "field_conflict" and x.severity == "critical" for x in run_crosscheck({"vin": true}, docs, f))
+    # the same confusable difference on a text PDF is NOT excused
+    docs[0].method = "pdf_text"
+    f = [FieldInfo("s", "vin", ocr, ocr), FieldInfo("r", "vin", true, true)]
+    assert any(x.code == "field_conflict" for x in run_crosscheck({"vin": true}, docs, f))

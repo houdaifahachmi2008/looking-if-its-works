@@ -1,0 +1,170 @@
+{
+  "dossier_id": "H19",
+  "set": "holdout",
+  "scenario": [
+    "poor_quality_scans"
+  ],
+  "language": "nl",
+  "reference_date": "2026-12-17",
+  "synthetic": true,
+  "watermark": "SYNTHETIC TEST DOCUMENT – NOT VALID FOR OFFICIAL USE",
+  "correct_vehicle": {
+    "brand": "Fiat",
+    "model": "Tipo",
+    "version": "1.6 MultiJet Lounge",
+    "vin": "ZFA7C7SD5LK531838",
+    "registration_number": "1-LZV-393",
+    "first_registration_date": "2018-12-04",
+    "fuel_type": "diesel",
+    "transmission": "manual",
+    "engine_power_kw": 88,
+    "mileage_km_at_sale": 109900,
+    "sale_price_eur": 10800,
+    "carpass_records": [
+      [
+        "2021-08-16",
+        36920
+      ],
+      [
+        "2021-08-24",
+        37220
+      ],
+      [
+        "2023-10-29",
+        67030
+      ],
+      [
+        "2025-12-30",
+        96720
+      ]
+    ],
+    "inspection": {
+      "date": "2026-12-02",
+      "valid_until": "2027-01-31",
+      "mileage_km": 109340
+    }
+  },
+  "dealer": {
+    "legal_name": "Autohandel Denkbeeld BV",
+    "enterprise_number": "0923.476.154",
+    "address": "Schijnstraat 12",
+    "postal_code": "8000",
+    "city": "Brugge"
+  },
+  "files": {
+    "car_pass": "car_pass_scan.jpg",
+    "registration": "registration.pdf",
+    "inspection": "inspection_scan.jpg",
+    "advertisement": "advertisement.pdf",
+    "sales_contract": "sales_contract_scan.jpg"
+  },
+  "upload_order": [
+    "car_pass_scan.jpg",
+    "registration.pdf",
+    "inspection_scan.jpg",
+    "sales_contract_scan.jpg"
+  ],
+  "advertisement_file": "advertisement.pdf",
+  "printed_values": {
+    "car_pass": {
+      "vin": "ZFA7C7SD5LK531838",
+      "first_registration_date": "2018-12-04",
+      "mileage_records": [
+        [
+          "2021-08-16",
+          36920
+        ],
+        [
+          "2021-08-24",
+          37220
+        ],
+        [
+          "2023-10-29",
+          67030
+        ],
+        [
+          "2025-12-30",
+          96720
+        ]
+      ],
+      "document_date": "2026-11-07"
+    },
+    "registration": {
+      "vin": "ZFA7C7SD5LK531838",
+      "registration_number": "1-LZV-393",
+      "first_registration_date": "2018-12-04",
+      "fuel_type": "diesel"
+    },
+    "inspection": {
+      "vin": "ZFA7C7SD5LK531838",
+      "registration_number": "1-LZV-393",
+      "inspection_date": "2026-12-02",
+      "inspection_valid_until": "2027-01-31",
+      "mileage_km": 109340,
+      "fuel_type": "diesel",
+      "first_registration_date": "2018-12-04"
+    },
+    "sales_contract": {
+      "vin": "ZFA7C7SD5LK531838",
+      "registration_number": "1-LZV-393",
+      "first_registration_date": "2018-12-04",
+      "mileage_km": 109900,
+      "fuel_type": "diesel",
+      "document_date": "2026-12-16"
+    },
+    "advertisement": {
+      "price": 10800,
+      "mileage_km": 109900,
+      "fuel_type": "diesel",
+      "first_registration": "12/2018"
+    }
+  },
+  "errors": [
+    {
+      "id": "E1",
+      "type": "poor_quality_scan",
+      "document": "inspection",
+      "field": null,
+      "value_in_document": "illegible photo",
+      "correct_value": "legible copy",
+      "expected_finding": {
+        "codes": [
+          "document_unreadable",
+          "low_confidence_fields"
+        ]
+      },
+      "expected_severity": "warning",
+      "expected_status": "unverifiable",
+      "description": "The inspection report is an illegible photo; its validity cannot be verified."
+    },
+    {
+      "id": "E2",
+      "type": "poor_quality_scan",
+      "document": "sales_contract",
+      "field": null,
+      "value_in_document": "illegible photo",
+      "correct_value": "legible copy",
+      "expected_finding": {
+        "codes": [
+          "document_unreadable",
+          "low_confidence_fields"
+        ]
+      },
+      "expected_severity": "warning",
+      "expected_status": "unverifiable",
+      "description": "The sales contract is an illegible photo."
+    }
+  ],
+  "expected_compliance": {
+    "BE-CARPASS-PRESENT": "met",
+    "BE-INSPECTION-SALE": "cannot_verify",
+    "BE-VEHICLE-MAIN-CHARACTERISTICS": "met",
+    "BE-PRICE-TOTAL": "met",
+    "BE-BUSINESS-IDENTIFICATION": "met",
+    "BE-ADVERT-NOT-MISLEADING": "met",
+    "BE-ADVERT-PRICE": "met",
+    "BE-CARPASS-MILEAGE": "met",
+    "BE-CARPASS-RECENT": "met"
+  },
+  "notes": "Holdout set: written before the application was run on it. Never edit to make the application pass."
+}

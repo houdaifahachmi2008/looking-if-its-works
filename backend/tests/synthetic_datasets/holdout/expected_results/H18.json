@@ -1,0 +1,161 @@
+{
+  "dossier_id": "H18",
+  "set": "holdout",
+  "scenario": [
+    "duplicate_documents"
+  ],
+  "language": "nl",
+  "reference_date": "2026-12-17",
+  "synthetic": true,
+  "watermark": "SYNTHETIC TEST DOCUMENT – NOT VALID FOR OFFICIAL USE",
+  "correct_vehicle": {
+    "brand": "Volvo",
+    "model": "XC40",
+    "version": "T3 Momentum",
+    "vin": "YV1A7AKB8LA344706",
+    "registration_number": "1-APK-945",
+    "first_registration_date": "2019-11-29",
+    "fuel_type": "petrol",
+    "transmission": "automatic",
+    "engine_power_kw": 120,
+    "mileage_km_at_sale": 66700,
+    "sale_price_eur": 26400,
+    "carpass_records": [
+      [
+        "2022-06-06",
+        23830
+      ],
+      [
+        "2024-09-18",
+        45460
+      ],
+      [
+        "2025-06-17",
+        52510
+      ],
+      [
+        "2025-06-19",
+        52560
+      ],
+      [
+        "2025-07-11",
+        53130
+      ]
+    ],
+    "inspection": {
+      "date": "2026-12-08",
+      "valid_until": "2027-12-08",
+      "mileage_km": 66470
+    }
+  },
+  "dealer": {
+    "legal_name": "Wagens Luchtkasteel NV",
+    "enterprise_number": "0717.229.650",
+    "address": "Droomlei 88",
+    "postal_code": "2000",
+    "city": "Antwerpen"
+  },
+  "files": {
+    "car_pass": "car_pass.pdf",
+    "registration": "registration.pdf",
+    "inspection": "inspection.pdf",
+    "advertisement": "advertisement.pdf",
+    "sales_contract": "sales_contract.pdf"
+  },
+  "upload_order": [
+    "car_pass.pdf",
+    "registration.pdf",
+    "inspection.pdf",
+    "sales_contract.pdf",
+    "car_pass.pdf"
+  ],
+  "advertisement_file": "advertisement.pdf",
+  "printed_values": {
+    "car_pass": {
+      "vin": "YV1A7AKB8LA344706",
+      "first_registration_date": "2019-11-29",
+      "mileage_records": [
+        [
+          "2022-06-06",
+          23830
+        ],
+        [
+          "2024-09-18",
+          45460
+        ],
+        [
+          "2025-06-17",
+          52510
+        ],
+        [
+          "2025-06-19",
+          52560
+        ],
+        [
+          "2025-07-11",
+          53130
+        ]
+      ],
+      "document_date": "2026-11-14"
+    },
+    "registration": {
+      "vin": "YV1A7AKB8LA344706",
+      "registration_number": "1-APK-945",
+      "first_registration_date": "2019-11-29",
+      "fuel_type": "petrol"
+    },
+    "inspection": {
+      "vin": "YV1A7AKB8LA344706",
+      "registration_number": "1-APK-945",
+      "inspection_date": "2026-12-08",
+      "inspection_valid_until": "2027-12-08",
+      "mileage_km": 66470,
+      "fuel_type": "petrol",
+      "first_registration_date": "2019-11-29"
+    },
+    "sales_contract": {
+      "vin": "YV1A7AKB8LA344706",
+      "registration_number": "1-APK-945",
+      "first_registration_date": "2019-11-29",
+      "mileage_km": 66700,
+      "fuel_type": "petrol",
+      "document_date": "2026-12-15"
+    },
+    "advertisement": {
+      "price": 26400,
+      "mileage_km": 66700,
+      "fuel_type": "petrol",
+      "first_registration": "11/2019"
+    }
+  },
+  "errors": [
+    {
+      "id": "E1",
+      "type": "duplicate_document",
+      "document": "car_pass",
+      "field": null,
+      "value_in_document": "uploaded twice",
+      "correct_value": "uploaded once",
+      "expected_finding": {
+        "codes": [
+          "duplicate_document"
+        ]
+      },
+      "expected_severity": "info",
+      "expected_status": "confirmed",
+      "description": "The same Car-Pass file was uploaded twice."
+    }
+  ],
+  "expected_compliance": {
+    "BE-CARPASS-PRESENT": "met",
+    "BE-INSPECTION-SALE": "met",
+    "BE-VEHICLE-MAIN-CHARACTERISTICS": "met",
+    "BE-PRICE-TOTAL": "met",
+    "BE-BUSINESS-IDENTIFICATION": "met",
+    "BE-ADVERT-NOT-MISLEADING": "met",
+    "BE-ADVERT-PRICE": "met",
+    "BE-CARPASS-MILEAGE": "met",
+    "BE-CARPASS-RECENT": "met"
+  },
+  "notes": "Holdout set: written before the application was run on it. Never edit to make the application pass."
+}

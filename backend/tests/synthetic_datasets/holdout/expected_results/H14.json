@@ -1,0 +1,145 @@
+{
+  "dossier_id": "H14",
+  "set": "holdout",
+  "scenario": [
+    "incorrect_registration_date"
+  ],
+  "language": "fr",
+  "reference_date": "2026-12-17",
+  "synthetic": true,
+  "watermark": "SYNTHETIC TEST DOCUMENT – NOT VALID FOR OFFICIAL USE",
+  "correct_vehicle": {
+    "brand": "Mercedes-Benz",
+    "model": "C 200",
+    "version": "d Break Avantgarde",
+    "vin": "WDDAGGAA1KU143167",
+    "registration_number": "1-HZD-548",
+    "first_registration_date": "2018-03-19",
+    "fuel_type": "diesel",
+    "transmission": "automatic",
+    "engine_power_kw": 118,
+    "mileage_km_at_sale": 162300,
+    "sale_price_eur": 21700,
+    "carpass_records": [
+      [
+        "2021-05-25",
+        59080
+      ],
+      [
+        "2021-10-04",
+        65780
+      ],
+      [
+        "2022-10-29",
+        85590
+      ]
+    ],
+    "inspection": {
+      "date": "2026-11-28",
+      "valid_until": "2027-11-28",
+      "mileage_km": 161330
+    }
+  },
+  "dealer": {
+    "legal_name": "Garage du Mirage SRL",
+    "enterprise_number": "0310.526.304",
+    "address": "Quai Fictif 3",
+    "postal_code": "4000",
+    "city": "Liège"
+  },
+  "files": {
+    "car_pass": "car_pass.pdf",
+    "registration": "registration.pdf",
+    "inspection": "inspection.pdf",
+    "advertisement": "advertisement.pdf",
+    "sales_contract": "sales_contract.pdf"
+  },
+  "upload_order": [
+    "car_pass.pdf",
+    "registration.pdf",
+    "inspection.pdf",
+    "sales_contract.pdf"
+  ],
+  "advertisement_file": "advertisement.pdf",
+  "printed_values": {
+    "car_pass": {
+      "vin": "WDDAGGAA1KU143167",
+      "first_registration_date": "2018-05-19",
+      "mileage_records": [
+        [
+          "2021-05-25",
+          59080
+        ],
+        [
+          "2021-10-04",
+          65780
+        ],
+        [
+          "2022-10-29",
+          85590
+        ]
+      ],
+      "document_date": "2026-11-23"
+    },
+    "registration": {
+      "vin": "WDDAGGAA1KU143167",
+      "registration_number": "1-HZD-548",
+      "first_registration_date": "2018-03-19",
+      "fuel_type": "diesel"
+    },
+    "inspection": {
+      "vin": "WDDAGGAA1KU143167",
+      "registration_number": "1-HZD-548",
+      "inspection_date": "2026-11-28",
+      "inspection_valid_until": "2027-11-28",
+      "mileage_km": 161330,
+      "fuel_type": "diesel",
+      "first_registration_date": "2018-03-19"
+    },
+    "sales_contract": {
+      "vin": "WDDAGGAA1KU143167",
+      "registration_number": "1-HZD-548",
+      "first_registration_date": "2018-03-19",
+      "mileage_km": 162300,
+      "fuel_type": "diesel",
+      "document_date": "2026-12-17"
+    },
+    "advertisement": {
+      "price": 21700,
+      "mileage_km": 162300,
+      "fuel_type": "diesel",
+      "first_registration": "03/2018"
+    }
+  },
+  "errors": [
+    {
+      "id": "E1",
+      "type": "incorrect_registration_date",
+      "document": "car_pass",
+      "field": "first_registration_date",
+      "value_in_document": "19.05.2018",
+      "correct_value": "19/03/2018",
+      "expected_finding": {
+        "codes": [
+          "field_conflict"
+        ],
+        "on_field": "first_registration_date"
+      },
+      "expected_severity": "critical",
+      "expected_status": "confirmed",
+      "description": "The Car-Pass gives a first registration two months later than the registration certificate."
+    }
+  ],
+  "expected_compliance": {
+    "BE-CARPASS-PRESENT": "met",
+    "BE-INSPECTION-SALE": "met",
+    "BE-VEHICLE-MAIN-CHARACTERISTICS": "met",
+    "BE-PRICE-TOTAL": "met",
+    "BE-BUSINESS-IDENTIFICATION": "met",
+    "BE-ADVERT-NOT-MISLEADING": "met",
+    "BE-ADVERT-PRICE": "met",
+    "BE-CARPASS-MILEAGE": "met",
+    "BE-CARPASS-RECENT": "met"
+  },
+  "notes": "Holdout set: written before the application was run on it. Never edit to make the application pass."
+}

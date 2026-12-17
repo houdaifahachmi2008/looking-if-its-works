@@ -1,0 +1,135 @@
+{
+  "dossier_id": "H02",
+  "set": "holdout",
+  "scenario": [
+    "correct"
+  ],
+  "language": "fr",
+  "reference_date": "2026-12-17",
+  "synthetic": true,
+  "watermark": "SYNTHETIC TEST DOCUMENT – NOT VALID FOR OFFICIAL USE",
+  "correct_vehicle": {
+    "brand": "Peugeot",
+    "model": "208",
+    "version": "1.2 PureTech Active",
+    "vin": "VR3FG1462NR731976",
+    "registration_number": "2-HHM-831",
+    "first_registration_date": "2021-03-02",
+    "fuel_type": "petrol",
+    "transmission": "manual",
+    "engine_power_kw": 74,
+    "mileage_km_at_sale": 28900,
+    "sale_price_eur": 14600,
+    "carpass_records": [
+      [
+        "2023-12-28",
+        14080
+      ],
+      [
+        "2024-03-10",
+        15080
+      ],
+      [
+        "2024-09-17",
+        17690
+      ],
+      [
+        "2025-08-25",
+        22360
+      ]
+    ],
+    "inspection": {
+      "date": "2026-11-30",
+      "valid_until": "2027-11-30",
+      "mileage_km": 28670
+    }
+  },
+  "dealer": {
+    "legal_name": "Garage du Mirage SRL",
+    "enterprise_number": "0310.526.304",
+    "address": "Quai Fictif 3",
+    "postal_code": "4000",
+    "city": "Liège"
+  },
+  "files": {
+    "car_pass": "car_pass.pdf",
+    "registration": "registration.pdf",
+    "inspection": "inspection.pdf",
+    "advertisement": "advertisement.pdf",
+    "sales_contract": "sales_contract.pdf"
+  },
+  "upload_order": [
+    "car_pass.pdf",
+    "registration.pdf",
+    "inspection.pdf",
+    "sales_contract.pdf"
+  ],
+  "advertisement_file": "advertisement.pdf",
+  "printed_values": {
+    "car_pass": {
+      "vin": "VR3FG1462NR731976",
+      "first_registration_date": "2021-03-02",
+      "mileage_records": [
+        [
+          "2023-12-28",
+          14080
+        ],
+        [
+          "2024-03-10",
+          15080
+        ],
+        [
+          "2024-09-17",
+          17690
+        ],
+        [
+          "2025-08-25",
+          22360
+        ]
+      ],
+      "document_date": "2026-11-11"
+    },
+    "registration": {
+      "vin": "VR3FG1462NR731976",
+      "registration_number": "2-HHM-831",
+      "first_registration_date": "2021-03-02",
+      "fuel_type": "petrol"
+    },
+    "inspection": {
+      "vin": "VR3FG1462NR731976",
+      "registration_number": "2-HHM-831",
+      "inspection_date": "2026-11-30",
+      "inspection_valid_until": "2027-11-30",
+      "mileage_km": 28670,
+      "fuel_type": "petrol",
+      "first_registration_date": "2021-03-02"
+    },
+    "sales_contract": {
+      "vin": "VR3FG1462NR731976",
+      "registration_number": "2-HHM-831",
+      "first_registration_date": "2021-03-02",
+      "mileage_km": 28900,
+      "fuel_type": "petrol",
+      "document_date": "2026-12-17"
+    },
+    "advertisement": {
+      "price": 14600,
+      "mileage_km": 28900,
+      "fuel_type": "petrol",
+      "first_registration": "03/2021"
+    }
+  },
+  "errors": [],
+  "expected_compliance": {
+    "BE-CARPASS-PRESENT": "met",
+    "BE-INSPECTION-SALE": "met",
+    "BE-VEHICLE-MAIN-CHARACTERISTICS": "met",
+    "BE-PRICE-TOTAL": "met",
+    "BE-BUSINESS-IDENTIFICATION": "met",
+    "BE-ADVERT-NOT-MISLEADING": "met",
+    "BE-ADVERT-PRICE": "met",
+    "BE-CARPASS-MILEAGE": "met",
+    "BE-CARPASS-RECENT": "met"
+  },
+  "notes": "Holdout set: written before the application was run on it. Never edit to make the application pass."
+}

@@ -1,0 +1,143 @@
+{
+  "dossier_id": "H03",
+  "set": "holdout",
+  "scenario": [
+    "correct"
+  ],
+  "language": "nl",
+  "reference_date": "2026-12-17",
+  "synthetic": true,
+  "watermark": "SYNTHETIC TEST DOCUMENT – NOT VALID FOR OFFICIAL USE",
+  "correct_vehicle": {
+    "brand": "Volkswagen",
+    "model": "Passat",
+    "version": "Variant 2.0 TDI",
+    "vin": "WVWL49A98NH793754",
+    "registration_number": "1-UUZ-255",
+    "first_registration_date": "2018-06-21",
+    "fuel_type": "diesel",
+    "transmission": "automatic",
+    "engine_power_kw": 110,
+    "mileage_km_at_sale": 149800,
+    "sale_price_eur": 18200,
+    "carpass_records": [
+      [
+        "2021-02-16",
+        46910
+      ],
+      [
+        "2022-06-30",
+        71010
+      ],
+      [
+        "2022-07-13",
+        71640
+      ],
+      [
+        "2024-07-24",
+        107480
+      ],
+      [
+        "2024-08-09",
+        108260
+      ]
+    ],
+    "inspection": {
+      "date": "2026-11-26",
+      "valid_until": "2027-01-25",
+      "mileage_km": 148790
+    }
+  },
+  "dealer": {
+    "legal_name": "Wagens Luchtkasteel NV",
+    "enterprise_number": "0717.229.650",
+    "address": "Droomlei 88",
+    "postal_code": "2000",
+    "city": "Antwerpen"
+  },
+  "files": {
+    "car_pass": "car_pass.pdf",
+    "registration": "registration.pdf",
+    "inspection": "inspection.pdf",
+    "advertisement": "advertisement.pdf",
+    "sales_contract": "sales_contract.pdf"
+  },
+  "upload_order": [
+    "car_pass.pdf",
+    "registration.pdf",
+    "inspection.pdf",
+    "sales_contract.pdf"
+  ],
+  "advertisement_file": "advertisement.pdf",
+  "printed_values": {
+    "car_pass": {
+      "vin": "WVWL49A98NH793754",
+      "first_registration_date": "2018-06-21",
+      "mileage_records": [
+        [
+          "2021-02-16",
+          46910
+        ],
+        [
+          "2022-06-30",
+          71010
+        ],
+        [
+          "2022-07-13",
+          71640
+        ],
+        [
+          "2024-07-24",
+          107480
+        ],
+        [
+          "2024-08-09",
+          108260
+        ]
+      ],
+      "document_date": "2026-12-13"
+    },
+    "registration": {
+      "vin": "WVWL49A98NH793754",
+      "registration_number": "1-UUZ-255",
+      "first_registration_date": "2018-06-21",
+      "fuel_type": "diesel"
+    },
+    "inspection": {
+      "vin": "WVWL49A98NH793754",
+      "registration_number": "1-UUZ-255",
+      "inspection_date": "2026-11-26",
+      "inspection_valid_until": "2027-01-25",
+      "mileage_km": 148790,
+      "fuel_type": "diesel",
+      "first_registration_date": "2018-06-21"
+    },
+    "sales_contract": {
+      "vin": "WVWL49A98NH793754",
+      "registration_number": "1-UUZ-255",
+      "first_registration_date": "2018-06-21",
+      "mileage_km": 149800,
+      "fuel_type": "diesel",
+      "document_date": "2026-12-17"
+    },
+    "advertisement": {
+      "price": 18200,
+      "mileage_km": 149800,
+      "fuel_type": "diesel",
+      "first_registration": "06/2018"
+    }
+  },
+  "errors": [],
+  "expected_compliance": {
+    "BE-CARPASS-PRESENT": "met",
+    "BE-INSPECTION-SALE": "met",
+    "BE-VEHICLE-MAIN-CHARACTERISTICS": "met",
+    "BE-PRICE-TOTAL": "met",
+    "BE-BUSINESS-IDENTIFICATION": "met",
+    "BE-ADVERT-NOT-MISLEADING": "met",
+    "BE-ADVERT-PRICE": "met",
+    "BE-CARPASS-MILEAGE": "met",
+    "BE-CARPASS-RECENT": "met"
+  },
+  "notes": "Holdout set: written before the application was run on it. Never edit to make the application pass."
+}

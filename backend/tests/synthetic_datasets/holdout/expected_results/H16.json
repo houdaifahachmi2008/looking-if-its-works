@@ -1,0 +1,178 @@
+{
+  "dossier_id": "H16",
+  "set": "holdout",
+  "scenario": [
+    "missing_information",
+    "multiple_errors"
+  ],
+  "language": "nl",
+  "reference_date": "2026-12-17",
+  "synthetic": true,
+  "watermark": "SYNTHETIC TEST DOCUMENT – NOT VALID FOR OFFICIAL USE",
+  "correct_vehicle": {
+    "brand": "Mazda",
+    "model": "2",
+    "version": "1.5 Skyactiv-G Skycruise",
+    "vin": "JMZDHBL96KZ950102",
+    "registration_number": "1-FSL-194",
+    "first_registration_date": "2019-12-12",
+    "fuel_type": "petrol",
+    "transmission": "manual",
+    "engine_power_kw": 66,
+    "mileage_km_at_sale": 39846,
+    "sale_price_eur": 12400,
+    "carpass_records": [
+      [
+        "2021-01-23",
+        6340
+      ],
+      [
+        "2023-06-27",
+        20090
+      ],
+      [
+        "2024-03-06",
+        24020
+      ],
+      [
+        "2025-06-23",
+        31380
+      ],
+      [
+        "2025-12-30",
+        34330
+      ]
+    ],
+    "inspection": {
+      "date": "2026-12-06",
+      "valid_until": "2027-02-04",
+      "mileage_km": 39630
+    }
+  },
+  "dealer": {
+    "legal_name": "Autohandel Denkbeeld BV",
+    "enterprise_number": "0923.476.154",
+    "address": "Schijnstraat 12",
+    "postal_code": "8000",
+    "city": "Brugge"
+  },
+  "files": {
+    "car_pass": "car_pass.pdf",
+    "registration": "registration.pdf",
+    "inspection": "inspection.pdf",
+    "advertisement": "advertisement.pdf",
+    "sales_contract": "sales_contract.pdf"
+  },
+  "upload_order": [
+    "car_pass.pdf",
+    "registration.pdf",
+    "inspection.pdf",
+    "sales_contract.pdf"
+  ],
+  "advertisement_file": "advertisement.pdf",
+  "printed_values": {
+    "car_pass": {
+      "vin": "JMZDHBL96KZ950102",
+      "first_registration_date": "2019-12-12",
+      "mileage_records": [
+        [
+          "2021-01-23",
+          6340
+        ],
+        [
+          "2023-06-27",
+          20090
+        ],
+        [
+          "2024-03-06",
+          24020
+        ],
+        [
+          "2025-06-23",
+          31380
+        ],
+        [
+          "2025-12-30",
+          34330
+        ]
+      ],
+      "document_date": "2026-11-23"
+    },
+    "registration": {
+      "vin": "JMZDHBL96KZ950102",
+      "registration_number": "1-FSL-194",
+      "first_registration_date": "2019-12-12",
+      "fuel_type": "petrol"
+    },
+    "inspection": {
+      "vin": null,
+      "registration_number": "1-FSL-194",
+      "inspection_date": "2026-12-06",
+      "inspection_valid_until": "2027-02-04",
+      "mileage_km": 39630,
+      "fuel_type": "petrol",
+      "first_registration_date": "2019-12-12"
+    },
+    "sales_contract": {
+      "vin": "JMZDHBL96KZ950102",
+      "registration_number": "1-FSL-194",
+      "first_registration_date": "2019-12-12",
+      "mileage_km": 39846,
+      "fuel_type": "petrol",
+      "document_date": "2026-12-15"
+    },
+    "advertisement": {
+      "price": null,
+      "mileage_km": 39846,
+      "fuel_type": "petrol",
+      "first_registration": "12/2019"
+    }
+  },
+  "errors": [
+    {
+      "id": "E1",
+      "type": "missing_information",
+      "document": "inspection",
+      "field": "vin",
+      "value_in_document": null,
+      "correct_value": "JMZDHBL96KZ950102",
+      "expected_finding": {
+        "codes": [
+          "document_vin_missing"
+        ]
+      },
+      "expected_severity": "warning",
+      "expected_status": "unverifiable",
+      "description": "The inspection report does not show the VIN."
+    },
+    {
+      "id": "E2",
+      "type": "missing_information",
+      "document": "advertisement",
+      "field": "price",
+      "value_in_document": null,
+      "correct_value": "12.400 EUR",
+      "expected_finding": {
+        "codes": [
+          "ad_missing_info"
+        ],
+        "item": "price"
+      },
+      "expected_severity": "warning",
+      "expected_status": "confirmed",
+      "description": "The advertisement does not state a price."
+    }
+  ],
+  "expected_compliance": {
+    "BE-CARPASS-PRESENT": "met",
+    "BE-INSPECTION-SALE": "met",
+    "BE-VEHICLE-MAIN-CHARACTERISTICS": "met",
+    "BE-PRICE-TOTAL": "met",
+    "BE-BUSINESS-IDENTIFICATION": "met",
+    "BE-ADVERT-NOT-MISLEADING": "met",
+    "BE-ADVERT-PRICE": "not_met",
+    "BE-CARPASS-MILEAGE": "met",
+    "BE-CARPASS-RECENT": "met"
+  },
+  "notes": "Holdout set: written before the application was run on it. Never edit to make the application pass."
+}

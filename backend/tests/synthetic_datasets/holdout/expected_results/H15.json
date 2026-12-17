@@ -1,0 +1,153 @@
+{
+  "dossier_id": "H15",
+  "set": "holdout",
+  "scenario": [
+    "incorrect_registration_date"
+  ],
+  "language": "nl",
+  "reference_date": "2026-12-17",
+  "synthetic": true,
+  "watermark": "SYNTHETIC TEST DOCUMENT – NOT VALID FOR OFFICIAL USE",
+  "correct_vehicle": {
+    "brand": "Dacia",
+    "model": "Duster",
+    "version": "1.5 Blue dCi Comfort",
+    "vin": "UU1GGBKU7ML774027",
+    "registration_number": "1-EKX-918",
+    "first_registration_date": "2020-10-05",
+    "fuel_type": "diesel",
+    "transmission": "manual",
+    "engine_power_kw": 85,
+    "mileage_km_at_sale": 71200,
+    "sale_price_eur": 15100,
+    "carpass_records": [
+      [
+        "2021-09-28",
+        11260
+      ],
+      [
+        "2022-04-21",
+        17710
+      ],
+      [
+        "2023-01-31",
+        26670
+      ],
+      [
+        "2024-04-18",
+        40600
+      ]
+    ],
+    "inspection": {
+      "date": "2026-12-05",
+      "valid_until": "2027-02-03",
+      "mileage_km": 70820
+    }
+  },
+  "dealer": {
+    "legal_name": "Wagens Luchtkasteel NV",
+    "enterprise_number": "0717.229.650",
+    "address": "Droomlei 88",
+    "postal_code": "2000",
+    "city": "Antwerpen"
+  },
+  "files": {
+    "car_pass": "car_pass.pdf",
+    "registration": "registration.pdf",
+    "inspection": "inspection.pdf",
+    "advertisement": "advertisement.pdf",
+    "sales_contract": "sales_contract.pdf"
+  },
+  "upload_order": [
+    "car_pass.pdf",
+    "registration.pdf",
+    "inspection.pdf",
+    "sales_contract.pdf"
+  ],
+  "advertisement_file": "advertisement.pdf",
+  "printed_values": {
+    "car_pass": {
+      "vin": "UU1GGBKU7ML774027",
+      "first_registration_date": "2020-10-05",
+      "mileage_records": [
+        [
+          "2021-09-28",
+          11260
+        ],
+        [
+          "2022-04-21",
+          17710
+        ],
+        [
+          "2023-01-31",
+          26670
+        ],
+        [
+          "2024-04-18",
+          40600
+        ]
+      ],
+      "document_date": "2026-11-28"
+    },
+    "registration": {
+      "vin": "UU1GGBKU7ML774027",
+      "registration_number": "1-EKX-918",
+      "first_registration_date": "2020-10-05",
+      "fuel_type": "diesel"
+    },
+    "inspection": {
+      "vin": "UU1GGBKU7ML774027",
+      "registration_number": "1-EKX-918",
+      "inspection_date": "2026-12-05",
+      "inspection_valid_until": "2027-02-03",
+      "mileage_km": 70820,
+      "fuel_type": "diesel",
+      "first_registration_date": "2020-10-05"
+    },
+    "sales_contract": {
+      "vin": "UU1GGBKU7ML774027",
+      "registration_number": "1-EKX-918",
+      "first_registration_date": "2020-10-05",
+      "mileage_km": 71200,
+      "fuel_type": "diesel",
+      "document_date": "2026-12-15"
+    },
+    "advertisement": {
+      "price": 15100,
+      "mileage_km": 71200,
+      "fuel_type": "diesel",
+      "first_registration": "10/2021"
+    }
+  },
+  "errors": [
+    {
+      "id": "E1",
+      "type": "incorrect_registration_date",
+      "document": "advertisement",
+      "field": "first_registration_date",
+      "value_in_document": "10/2021",
+      "correct_value": "10/2020",
+      "expected_finding": {
+        "codes": [
+          "ad_value_mismatch"
+        ],
+        "on_field": "first_registration_date"
+      },
+      "expected_severity": "warning",
+      "expected_status": "confirmed",
+      "description": "The advertisement makes the car one year younger than it is."
+    }
+  ],
+  "expected_compliance": {
+    "BE-CARPASS-PRESENT": "met",
+    "BE-INSPECTION-SALE": "met",
+    "BE-VEHICLE-MAIN-CHARACTERISTICS": "met",
+    "BE-PRICE-TOTAL": "met",
+    "BE-BUSINESS-IDENTIFICATION": "met",
+    "BE-ADVERT-NOT-MISLEADING": "not_met",
+    "BE-ADVERT-PRICE": "met",
+    "BE-CARPASS-MILEAGE": "met",
+    "BE-CARPASS-RECENT": "met"
+  },
+  "notes": "Holdout set: written before the application was run on it. Never edit to make the application pass."
+}

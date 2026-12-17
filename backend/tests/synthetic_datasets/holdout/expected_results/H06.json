@@ -1,0 +1,179 @@
+{
+  "dossier_id": "H06",
+  "set": "holdout",
+  "scenario": [
+    "incorrect_vin",
+    "inconsistent_mileage",
+    "multiple_errors"
+  ],
+  "language": "nl",
+  "reference_date": "2026-12-17",
+  "synthetic": true,
+  "watermark": "SYNTHETIC TEST DOCUMENT – NOT VALID FOR OFFICIAL USE",
+  "correct_vehicle": {
+    "brand": "Opel",
+    "model": "Astra",
+    "version": "1.5 CDTI Elegance",
+    "vin": "W0VF64JX1KF213329",
+    "registration_number": "1-LVV-607",
+    "first_registration_date": "2020-02-11",
+    "fuel_type": "diesel",
+    "transmission": "manual",
+    "engine_power_kw": 90,
+    "mileage_km_at_sale": 83100,
+    "sale_price_eur": 14900,
+    "carpass_records": [
+      [
+        "2022-04-12",
+        26280
+      ],
+      [
+        "2022-04-13",
+        26320
+      ],
+      [
+        "2022-08-22",
+        30670
+      ],
+      [
+        "2023-09-25",
+        43930
+      ],
+      [
+        "2026-04-23",
+        75190
+      ]
+    ],
+    "inspection": {
+      "date": "2026-12-04",
+      "valid_until": "2027-12-04",
+      "mileage_km": 82670
+    }
+  },
+  "dealer": {
+    "legal_name": "Wagens Luchtkasteel NV",
+    "enterprise_number": "0717.229.650",
+    "address": "Droomlei 88",
+    "postal_code": "2000",
+    "city": "Antwerpen"
+  },
+  "files": {
+    "car_pass": "car_pass.pdf",
+    "registration": "registration.pdf",
+    "inspection": "inspection.pdf",
+    "advertisement": "advertisement.pdf",
+    "sales_contract": "sales_contract.pdf"
+  },
+  "upload_order": [
+    "car_pass.pdf",
+    "registration.pdf",
+    "inspection.pdf",
+    "sales_contract.pdf"
+  ],
+  "advertisement_file": "advertisement.pdf",
+  "printed_values": {
+    "car_pass": {
+      "vin": "W0VF64JX1KF213324",
+      "first_registration_date": "2020-02-11",
+      "mileage_records": [
+        [
+          "2022-04-12",
+          26280
+        ],
+        [
+          "2022-04-13",
+          26320
+        ],
+        [
+          "2022-08-22",
+          30670
+        ],
+        [
+          "2023-09-25",
+          43930
+        ],
+        [
+          "2026-04-23",
+          75190
+        ]
+      ],
+      "document_date": "2026-11-18"
+    },
+    "registration": {
+      "vin": "W0VF64JX1KF213329",
+      "registration_number": "1-LVV-607",
+      "first_registration_date": "2020-02-11",
+      "fuel_type": "diesel"
+    },
+    "inspection": {
+      "vin": "W0VF64JX1KF213329",
+      "registration_number": "1-LVV-607",
+      "inspection_date": "2026-12-04",
+      "inspection_valid_until": "2027-12-04",
+      "mileage_km": 82670,
+      "fuel_type": "diesel",
+      "first_registration_date": "2020-02-11"
+    },
+    "sales_contract": {
+      "vin": "W0VF64JX1KF213329",
+      "registration_number": "1-LVV-607",
+      "first_registration_date": "2020-02-11",
+      "mileage_km": 83100,
+      "fuel_type": "diesel",
+      "document_date": "2026-12-16"
+    },
+    "advertisement": {
+      "price": 14900,
+      "mileage_km": 60190,
+      "fuel_type": "diesel",
+      "first_registration": "02/2020"
+    }
+  },
+  "errors": [
+    {
+      "id": "E1",
+      "type": "incorrect_vin",
+      "document": "car_pass",
+      "field": "vin",
+      "value_in_document": "W0VF64JX1KF213324",
+      "correct_value": "W0VF64JX1KF213329",
+      "expected_finding": {
+        "codes": [
+          "field_conflict"
+        ],
+        "on_field": "vin"
+      },
+      "expected_severity": "critical",
+      "expected_status": "confirmed",
+      "description": "The last digit of the Car-Pass VIN differs."
+    },
+    {
+      "id": "E2",
+      "type": "inconsistent_mileage",
+      "document": "advertisement",
+      "field": "mileage_km",
+      "value_in_document": "60.190 km",
+      "correct_value": "83.100 km",
+      "expected_finding": {
+        "codes": [
+          "ad_mileage_below_documented"
+        ]
+      },
+      "expected_severity": "critical",
+      "expected_status": "confirmed",
+      "description": "The advertisement states less mileage than the Car-Pass already recorded."
+    }
+  ],
+  "expected_compliance": {
+    "BE-CARPASS-PRESENT": "met",
+    "BE-INSPECTION-SALE": "met",
+    "BE-VEHICLE-MAIN-CHARACTERISTICS": "met",
+    "BE-PRICE-TOTAL": "met",
+    "BE-BUSINESS-IDENTIFICATION": "met",
+    "BE-ADVERT-NOT-MISLEADING": "not_met",
+    "BE-ADVERT-PRICE": "met",
+    "BE-CARPASS-MILEAGE": "met",
+    "BE-CARPASS-RECENT": "met"
+  },
+  "notes": "Holdout set: written before the application was run on it. Never edit to make the application pass."
+}

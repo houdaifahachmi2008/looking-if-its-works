@@ -1,0 +1,145 @@
+{
+  "dossier_id": "H10",
+  "set": "holdout",
+  "scenario": [
+    "expired_inspection"
+  ],
+  "language": "nl",
+  "reference_date": "2026-12-17",
+  "synthetic": true,
+  "watermark": "SYNTHETIC TEST DOCUMENT – NOT VALID FOR OFFICIAL USE",
+  "correct_vehicle": {
+    "brand": "Citroën",
+    "model": "C4",
+    "version": "1.5 BlueHDi Shine",
+    "vin": "VF7B6RYZ4M4371924",
+    "registration_number": "2-SSL-846",
+    "first_registration_date": "2021-06-17",
+    "fuel_type": "diesel",
+    "transmission": "automatic",
+    "engine_power_kw": 96,
+    "mileage_km_at_sale": 49800,
+    "sale_price_eur": 19700,
+    "carpass_records": [
+      [
+        "2024-03-05",
+        24590
+      ],
+      [
+        "2024-03-08",
+        24660
+      ],
+      [
+        "2026-05-19",
+        44540
+      ]
+    ],
+    "inspection": {
+      "date": "2026-11-28",
+      "valid_until": "2027-11-28",
+      "mileage_km": 49330
+    }
+  },
+  "dealer": {
+    "legal_name": "Autohandel Denkbeeld BV",
+    "enterprise_number": "0923.476.154",
+    "address": "Schijnstraat 12",
+    "postal_code": "8000",
+    "city": "Brugge"
+  },
+  "files": {
+    "car_pass": "car_pass.pdf",
+    "registration": "registration.pdf",
+    "inspection": "inspection.pdf",
+    "advertisement": "advertisement.pdf",
+    "sales_contract": "sales_contract.pdf"
+  },
+  "upload_order": [
+    "car_pass.pdf",
+    "registration.pdf",
+    "inspection.pdf",
+    "sales_contract.pdf"
+  ],
+  "advertisement_file": "advertisement.pdf",
+  "printed_values": {
+    "car_pass": {
+      "vin": "VF7B6RYZ4M4371924",
+      "first_registration_date": "2021-06-17",
+      "mileage_records": [
+        [
+          "2024-03-05",
+          24590
+        ],
+        [
+          "2024-03-08",
+          24660
+        ],
+        [
+          "2026-05-19",
+          44540
+        ]
+      ],
+      "document_date": "2026-11-17"
+    },
+    "registration": {
+      "vin": "VF7B6RYZ4M4371924",
+      "registration_number": "2-SSL-846",
+      "first_registration_date": "2021-06-17",
+      "fuel_type": "diesel"
+    },
+    "inspection": {
+      "vin": "VF7B6RYZ4M4371924",
+      "registration_number": "2-SSL-846",
+      "inspection_date": "2026-10-01",
+      "inspection_valid_until": "2026-11-30",
+      "mileage_km": 44840,
+      "fuel_type": "diesel",
+      "first_registration_date": "2021-06-17"
+    },
+    "sales_contract": {
+      "vin": "VF7B6RYZ4M4371924",
+      "registration_number": "2-SSL-846",
+      "first_registration_date": "2021-06-17",
+      "mileage_km": 49800,
+      "fuel_type": "diesel",
+      "document_date": "2026-12-17"
+    },
+    "advertisement": {
+      "price": 19700,
+      "mileage_km": 49800,
+      "fuel_type": "diesel",
+      "first_registration": "06/2021"
+    }
+  },
+  "errors": [
+    {
+      "id": "E1",
+      "type": "expired_inspection",
+      "document": "inspection",
+      "field": "inspection_valid_until",
+      "value_in_document": "30.11.2026",
+      "correct_value": "valid on the sale date",
+      "expected_finding": {
+        "codes": [
+          "inspection_expired",
+          "rule:BE-INSPECTION-SALE:not_met"
+        ]
+      },
+      "expected_severity": "critical",
+      "expected_status": "confirmed",
+      "description": "The inspection report expired before the sale."
+    }
+  ],
+  "expected_compliance": {
+    "BE-CARPASS-PRESENT": "met",
+    "BE-INSPECTION-SALE": "not_met",
+    "BE-VEHICLE-MAIN-CHARACTERISTICS": "met",
+    "BE-PRICE-TOTAL": "met",
+    "BE-BUSINESS-IDENTIFICATION": "met",
+    "BE-ADVERT-NOT-MISLEADING": "met",
+    "BE-ADVERT-PRICE": "met",
+    "BE-CARPASS-MILEAGE": "met",
+    "BE-CARPASS-RECENT": "met"
+  },
+  "notes": "Holdout set: written before the application was run on it. Never edit to make the application pass."
+}

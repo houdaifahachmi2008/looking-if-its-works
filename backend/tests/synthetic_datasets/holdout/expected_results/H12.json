@@ -1,0 +1,161 @@
+{
+  "dossier_id": "H12",
+  "set": "holdout",
+  "scenario": [
+    "incorrect_fuel"
+  ],
+  "language": "nl",
+  "reference_date": "2026-12-17",
+  "synthetic": true,
+  "watermark": "SYNTHETIC TEST DOCUMENT – NOT VALID FOR OFFICIAL USE",
+  "correct_vehicle": {
+    "brand": "Audi",
+    "model": "A4",
+    "version": "Avant 35 TFSI",
+    "vin": "WAU4ESCL2M3485814",
+    "registration_number": "2-HTP-158",
+    "first_registration_date": "2019-01-28",
+    "fuel_type": "petrol",
+    "transmission": "automatic",
+    "engine_power_kw": 110,
+    "mileage_km_at_sale": 95100,
+    "sale_price_eur": 23900,
+    "carpass_records": [
+      [
+        "2020-10-31",
+        21200
+      ],
+      [
+        "2022-08-23",
+        43030
+      ],
+      [
+        "2024-10-17",
+        68980
+      ],
+      [
+        "2024-12-08",
+        70700
+      ],
+      [
+        "2025-02-14",
+        72940
+      ]
+    ],
+    "inspection": {
+      "date": "2026-12-02",
+      "valid_until": "2027-12-02",
+      "mileage_km": 94600
+    }
+  },
+  "dealer": {
+    "legal_name": "Wagens Luchtkasteel NV",
+    "enterprise_number": "0717.229.650",
+    "address": "Droomlei 88",
+    "postal_code": "2000",
+    "city": "Antwerpen"
+  },
+  "files": {
+    "car_pass": "car_pass.pdf",
+    "registration": "registration.pdf",
+    "inspection": "inspection.pdf",
+    "advertisement": "advertisement.pdf",
+    "sales_contract": "sales_contract.pdf"
+  },
+  "upload_order": [
+    "car_pass.pdf",
+    "registration.pdf",
+    "inspection.pdf",
+    "sales_contract.pdf"
+  ],
+  "advertisement_file": "advertisement.pdf",
+  "printed_values": {
+    "car_pass": {
+      "vin": "WAU4ESCL2M3485814",
+      "first_registration_date": "2019-01-28",
+      "mileage_records": [
+        [
+          "2020-10-31",
+          21200
+        ],
+        [
+          "2022-08-23",
+          43030
+        ],
+        [
+          "2024-10-17",
+          68980
+        ],
+        [
+          "2024-12-08",
+          70700
+        ],
+        [
+          "2025-02-14",
+          72940
+        ]
+      ],
+      "document_date": "2026-12-05"
+    },
+    "registration": {
+      "vin": "WAU4ESCL2M3485814",
+      "registration_number": "2-HTP-158",
+      "first_registration_date": "2019-01-28",
+      "fuel_type": "petrol"
+    },
+    "inspection": {
+      "vin": "WAU4ESCL2M3485814",
+      "registration_number": "2-HTP-158",
+      "inspection_date": "2026-12-02",
+      "inspection_valid_until": "2027-12-02",
+      "mileage_km": 94600,
+      "fuel_type": "lpg",
+      "first_registration_date": "2019-01-28"
+    },
+    "sales_contract": {
+      "vin": "WAU4ESCL2M3485814",
+      "registration_number": "2-HTP-158",
+      "first_registration_date": "2019-01-28",
+      "mileage_km": 95100,
+      "fuel_type": "petrol",
+      "document_date": "2026-12-15"
+    },
+    "advertisement": {
+      "price": 23900,
+      "mileage_km": 95100,
+      "fuel_type": "petrol",
+      "first_registration": "01/2019"
+    }
+  },
+  "errors": [
+    {
+      "id": "E1",
+      "type": "incorrect_fuel",
+      "document": "inspection",
+      "field": "fuel_type",
+      "value_in_document": "lpg",
+      "correct_value": "petrol",
+      "expected_finding": {
+        "codes": [
+          "field_conflict"
+        ],
+        "on_field": "fuel_type"
+      },
+      "expected_severity": "warning",
+      "expected_status": "confirmed",
+      "description": "The inspection report says LPG; registration and contract say petrol."
+    }
+  ],
+  "expected_compliance": {
+    "BE-CARPASS-PRESENT": "met",
+    "BE-INSPECTION-SALE": "met",
+    "BE-VEHICLE-MAIN-CHARACTERISTICS": "met",
+    "BE-PRICE-TOTAL": "met",
+    "BE-BUSINESS-IDENTIFICATION": "met",
+    "BE-ADVERT-NOT-MISLEADING": "met",
+    "BE-ADVERT-PRICE": "met",
+    "BE-CARPASS-MILEAGE": "met",
+    "BE-CARPASS-RECENT": "met"
+  },
+  "notes": "Holdout set: written before the application was run on it. Never edit to make the application pass."
+}

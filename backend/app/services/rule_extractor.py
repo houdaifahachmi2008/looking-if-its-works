@@ -5,7 +5,7 @@ values are only returned when a pattern literally matches the document text."""
 import re
 from dataclasses import dataclass
 
-from .normalize import KNOWN_BRANDS, FUEL_SYNONYMS, normalize_field, strip_accents
+from .normalize import KNOWN_BRANDS, FUEL_SYNONYMS, normalize_field, normalize_fuel, strip_accents
 
 DOC_TYPES = ["car_pass", "registration", "inspection", "purchase_invoice", "sales_contract", "warranty",
              "specifications", "advertisement", "other"]
@@ -15,7 +15,10 @@ CLASS_KEYWORDS = {
     "registration": [r"inschrijvingsbewijs", r"certificat d.immatriculation", r"kentekenbewijs", r"registration certificate",
                      r"zulassungsbescheinigung", r"\bdiv\b", r"inschrijving.{0,20}voertuig"],
     "inspection": [r"keuringsbewijs", r"\bkeuring", r"contr[oô]le technique", r"technical inspection", r"\bgoca\b",
-                   r"autos[ée]curit[ée]", r"proces-verbaal van keuring", r"\bapk\b"],
+                   r"autos[ée]curit[ée]", r"proces-verbaal van keuring", r"\bapk\b",
+                   # SYN-11: French report titles and station names
+                   r"proc[eè]s[- ]verbal de (contr[oô]le|visite)", r"certificat de visite", r"station de contr[oô]le",
+                   r"keuringsverslag", r"keuringsstation"],
     "purchase_invoice": [r"\bfactuur\b", r"\bfacture\b", r"\binvoice\b", r"aankoop", r"\bachat\b", r"purchase"],
     "sales_contract": [r"verkoopovereenkomst", r"koopovereenkomst", r"bon de commande", r"contrat de vente",
                        r"sales (contract|agreement)", r"bestelbon"],
@@ -30,6 +33,8 @@ WEIGHTS = {"car_pass": 3.0, "registration": 2.5, "inspection": 2.0, "sales_contr
 
 def classify(text: str) -> tuple[str, float]:
     t = strip_accents(text.lower())
+    # number plates are not keywords: plate "1-APK-945" made a contract look like an inspection ("APK") (SYN-12)
+    t = re.sub(r"\b[1-9][\s-]?[a-z]{3}[\s-]?\d{3}\b", " ", t)
     scores = {}
     for dt, pats in CLASS_KEYWORDS.items():
         hits = sum(1 for p in pats if re.search(strip_accents(p), t))
@@ -56,14 +61,17 @@ PLATE_RX = re.compile(r"\b([1-9][\s-]?[A-Z]{3}[\s-]?\d{3})\b")
 KM_RX = re.compile(r"(\d{1,3}(?:[.\s\u00a0\u202f']\d{3})+|\d{1,7})\s?km\b", re.I)
 DATE_RX = r"(\d{1,2}[/.\-]\d{1,2}[/.\-]\d{4}|\d{4}-\d{2}-\d{2})"
 LABELS = {
-    "first_registration_date": r"(eerste\s+inschrijving|datum\s+(van\s+)?eerste\s+(inschrijving|ingebruikname)|premi[eè]re\s+immatriculation|date\s+de\s+premi[eè]re\s+mise\s+en\s+circulation|first\s+registration|\(B\))",
-    "inspection_valid_until": r"(geldig\s+tot|valable\s+jusqu.au|valid\s+until)",
-    "inspection_date": r"(datum\s+(van\s+)?keuring|date\s+du\s+contr[oô]le|inspection\s+date)",
+    # SYN-11: label variants seen on real-world style documents (holdout set) - NL/FR/EN
+    "first_registration_date": r"(eerste\s+inschrijving|1e\s+inschrijving|datum\s+(van\s+)?eerste\s+(inschrijving|ingebruikname)|premi[eè]re\s+immatriculation|1re\s+immatriculation|(date\s+de\s+(premi[eè]re\s+)?)?mise\s+en\s+circulation|first\s+registration|\(B\))",
+    "inspection_valid_until": r"(geldig\s+tot|geldig\s+t/m|vervaldatum|einde\s+geldigheid|valable\s+jusqu.au|date\s+d.expiration|date\s+limite\s+de\s+validit[eé]|valid\s+until|expiry\s+date)",
+    "inspection_date": r"(datum\s+(van\s+(de\s+)?)?keuring|keuringsdatum|date\s+du\s+contr[oô]le|date\s+d.inspection|date\s+de\s+(la\s+)?visite|inspection\s+date)",
     # whole words only: "leveringsdatum" (delivery date) is NOT the document date (SYN-02); Car-Pass issue-date
     # labels added (SYN-02)
     "document_date": r"(\b(?:datum(?:\s+van\s+(?:afgifte|uitgifte))?|date(?:\s+de\s+d[ée]livrance|\s+d.[ée]mission)?|afgiftedatum|issue\s+date)\b|afgeleverd\s+op|d[ée]livr[ée]\s+le|issued\s+on)",
 }
-MILEAGE_LABEL = r"(kilometerstand|km[\s-]?stand|kilom[ée]trage|mileage|odometer)"
+MILEAGE_LABEL = r"(kilometerstand|km[\s-]?stand|kilom[ée]trage|compteur|tellerstand|mileage|odometer)"
+# Closing line of a contract: "Opgemaakt/Ondertekend te Gent op 13.12.2026", "Fait/Signé à Liège le 13/12/2026"
+SIGNED_RX = r"(?:opgemaakt|ondertekend|getekend|fait|sign[ée])\s+(?:te|[àa])\s+[^\n\d]{1,40}?\s*,?\s*(?:op|le|datum\s*:|date\s*:)\s*"
 POWER_RX = re.compile(r"(\d{2,3})\s?kw\b", re.I)
 WARRANTY_RX = re.compile(r"(\d{1,2})\s?(maanden|mois|months)\s+(garantie|waarborg|warranty|de\s+garantie)", re.I)
 PRICE_RX = re.compile(r"(?:€\s?(\d{1,3}(?:[.\s]\d{3})+|\d{3,7})(?:,\d{2})?|(\d{1,3}(?:[.\s]\d{3})+|\d{3,7})(?:,\d{2})?\s?(?:€|eur\b))", re.I)
@@ -106,7 +114,8 @@ def extract(text: str, doc_type: str) -> list[RuleField]:
         for name, label in LABELS.items():
             if name == "document_date":
                 continue
-            for m in re.finditer(strip_accents(label) + r"[^\d\n]{0,40}" + DATE_RX, low):
+            # first date after the label on the same line ("1re immatriculation" contains a digit itself)
+            for m in re.finditer(strip_accents(label) + r"[^\n]{0,45}?" + DATE_RX, low):
                 add(name, m.group(m.lastindex), page, 0.75)
         # labelled mileage
         for m in re.finditer(MILEAGE_LABEL + r"[^\d\n]{0,30}(\d{1,3}(?:[.\s\u00a0']\d{3})+|\d{1,7})", low):
@@ -118,14 +127,25 @@ def extract(text: str, doc_type: str) -> list[RuleField]:
                 k = KM_RX.search(line)
                 if d and k:
                     add("mileage_record", f"{d.group(1)}|{k.group(1)}", page, 0.7)
+                elif d and doc_type == "car_pass" and len(re.findall(DATE_RX, line)) == 1:
+                    # Car-Pass history tables often print the reading without a unit: "06.07.2022  17.680  Keuring"
+                    if u := re.match(r"\s*" + DATE_RX + r"\s+(\d{1,3}(?:[.\s\u00a0']\d{3})+|\d{4,7})(?!\s*[/.\-]\d)\b", line):
+                        add("mileage_record", f"{u.group(1)}|{u.group(2)}", page, 0.65)
         for brand in KNOWN_BRANDS:
             if re.search(rf"(?<![A-Z]){re.escape(brand)}(?![A-Z])", strip_accents(upper)):
                 add("brand", brand, page, 0.55)
                 break
-        for canon, words in FUEL_SYNONYMS.items():
-            if any(re.search(rf"(?<![a-z]){re.escape(strip_accents(w))}(?![a-z])", low) for w in words if len(w) > 3):
-                add("fuel_type", canon, page, 0.5)
-                break
+        # a labelled fuel value is read first, short words (LPG, CNG, EV) included (SYN-14); otherwise free-text scan
+        lab = re.search(r"(?:brandstof(?:type)?|carburant|energie|fuel(?:\s+type)?|\(p\.3\)[^\n:]{0,25}?)\s*[:\-]?\s*"
+                        r"(?:/\s*carburant\s*)?([a-z][a-z \-]{1,30})", low)
+        lab_fuel = normalize_fuel(lab.group(1)) if lab else None
+        if lab_fuel in FUEL_SYNONYMS:
+            add("fuel_type", lab_fuel, page, 0.7)
+        else:
+            for canon, words in FUEL_SYNONYMS.items():
+                if any(re.search(rf"(?<![a-z]){re.escape(strip_accents(w))}(?![a-z])", low) for w in words if len(w) > 3):
+                    add("fuel_type", canon, page, 0.5)
+                    break
         if m := POWER_RX.search(ptxt):
             add("engine_power_kw", m.group(1), page, 0.6)
         if m := TRANSMISSION_RX.search(ptxt):
@@ -137,7 +157,9 @@ def extract(text: str, doc_type: str) -> list[RuleField]:
         if doc_type == "car_pass":  # the reference must contain digits (SYN-09: "egistre" was captured)
             if m := re.search(r"(?:\bnr\b|\bn°|\bnummer\b|\bnum[ée]ro\b)[^\n\d]{0,12}(\d[\dA-Z\-]{5,})", ptxt, re.I):
                 add("document_reference", m.group(1), page, 0.6)
-        if m := re.search(strip_accents(LABELS["document_date"]) + r"\s*[:\-]?\s*" + DATE_RX, low):
+        if m := re.search(SIGNED_RX + DATE_RX, low):  # the signing date is the contract's date
+            add("document_date", m.group(1), page, 0.6)
+        elif m := re.search(strip_accents(LABELS["document_date"]) + r"\s*[:\-]?\s*" + DATE_RX, low):
             add("document_date", m.group(m.lastindex), page, 0.5)
     return out
 

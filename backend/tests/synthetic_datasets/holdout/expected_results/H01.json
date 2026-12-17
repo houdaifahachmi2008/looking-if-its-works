@@ -1,0 +1,135 @@
+{
+  "dossier_id": "H01",
+  "set": "holdout",
+  "scenario": [
+    "correct"
+  ],
+  "language": "nl",
+  "reference_date": "2026-12-17",
+  "synthetic": true,
+  "watermark": "SYNTHETIC TEST DOCUMENT – NOT VALID FOR OFFICIAL USE",
+  "correct_vehicle": {
+    "brand": "Toyota",
+    "model": "Corolla",
+    "version": "1.8 Hybrid Style",
+    "vin": "SB1KMYHL4RS937045",
+    "registration_number": "1-LFT-444",
+    "first_registration_date": "2020-09-14",
+    "fuel_type": "hybrid",
+    "transmission": "automatic",
+    "engine_power_kw": 90,
+    "mileage_km_at_sale": 61200,
+    "sale_price_eur": 19900,
+    "carpass_records": [
+      [
+        "2022-07-06",
+        17680
+      ],
+      [
+        "2023-03-04",
+        24130
+      ],
+      [
+        "2024-01-04",
+        32330
+      ],
+      [
+        "2025-07-25",
+        47540
+      ]
+    ],
+    "inspection": {
+      "date": "2026-12-09",
+      "valid_until": "2027-12-09",
+      "mileage_km": 60990
+    }
+  },
+  "dealer": {
+    "legal_name": "Autohandel Denkbeeld BV",
+    "enterprise_number": "0923.476.154",
+    "address": "Schijnstraat 12",
+    "postal_code": "8000",
+    "city": "Brugge"
+  },
+  "files": {
+    "car_pass": "car_pass.pdf",
+    "registration": "registration.pdf",
+    "inspection": "inspection.pdf",
+    "advertisement": "advertisement.pdf",
+    "sales_contract": "sales_contract.pdf"
+  },
+  "upload_order": [
+    "car_pass.pdf",
+    "registration.pdf",
+    "inspection.pdf",
+    "sales_contract.pdf"
+  ],
+  "advertisement_file": "advertisement.pdf",
+  "printed_values": {
+    "car_pass": {
+      "vin": "SB1KMYHL4RS937045",
+      "first_registration_date": "2020-09-14",
+      "mileage_records": [
+        [
+          "2022-07-06",
+          17680
+        ],
+        [
+          "2023-03-04",
+          24130
+        ],
+        [
+          "2024-01-04",
+          32330
+        ],
+        [
+          "2025-07-25",
+          47540
+        ]
+      ],
+      "document_date": "2026-11-19"
+    },
+    "registration": {
+      "vin": "SB1KMYHL4RS937045",
+      "registration_number": "1-LFT-444",
+      "first_registration_date": "2020-09-14",
+      "fuel_type": "hybrid"
+    },
+    "inspection": {
+      "vin": "SB1KMYHL4RS937045",
+      "registration_number": "1-LFT-444",
+      "inspection_date": "2026-12-09",
+      "inspection_valid_until": "2027-12-09",
+      "mileage_km": 60990,
+      "fuel_type": "hybrid",
+      "first_registration_date": "2020-09-14"
+    },
+    "sales_contract": {
+      "vin": "SB1KMYHL4RS937045",
+      "registration_number": "1-LFT-444",
+      "first_registration_date": "2020-09-14",
+      "mileage_km": 61200,
+      "fuel_type": "hybrid",
+      "document_date": "2026-12-15"
+    },
+    "advertisement": {
+      "price": 19900,
+      "mileage_km": 61200,
+      "fuel_type": "hybrid",
+      "first_registration": "09/2020"
+    }
+  },
+  "errors": [],
+  "expected_compliance": {
+    "BE-CARPASS-PRESENT": "met",
+    "BE-INSPECTION-SALE": "met",
+    "BE-VEHICLE-MAIN-CHARACTERISTICS": "met",
+    "BE-PRICE-TOTAL": "met",
+    "BE-BUSINESS-IDENTIFICATION": "met",
+    "BE-ADVERT-NOT-MISLEADING": "met",
+    "BE-ADVERT-PRICE": "met",
+    "BE-CARPASS-MILEAGE": "met",
+    "BE-CARPASS-RECENT": "met"
+  },
+  "notes": "Holdout set: written before the application was run on it. Never edit to make the application pass."
+}

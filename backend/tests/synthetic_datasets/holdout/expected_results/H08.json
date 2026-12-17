@@ -1,0 +1,152 @@
+{
+  "dossier_id": "H08",
+  "set": "holdout",
+  "scenario": [
+    "inconsistent_mileage"
+  ],
+  "language": "fr",
+  "reference_date": "2026-12-17",
+  "synthetic": true,
+  "watermark": "SYNTHETIC TEST DOCUMENT – NOT VALID FOR OFFICIAL USE",
+  "correct_vehicle": {
+    "brand": "BMW",
+    "model": "116",
+    "version": "d Advantage",
+    "vin": "WBAE1HMU8PJ921124",
+    "registration_number": "2-XAZ-932",
+    "first_registration_date": "2018-09-12",
+    "fuel_type": "diesel",
+    "transmission": "manual",
+    "engine_power_kw": 85,
+    "mileage_km_at_sale": 117600,
+    "sale_price_eur": 15300,
+    "carpass_records": [
+      [
+        "2020-10-14",
+        29730
+      ],
+      [
+        "2022-02-01",
+        48240
+      ],
+      [
+        "2022-04-16",
+        51120
+      ],
+      [
+        "2025-08-14",
+        98510
+      ]
+    ],
+    "inspection": {
+      "date": "2026-12-09",
+      "valid_until": "2027-12-09",
+      "mileage_km": 117290
+    }
+  },
+  "dealer": {
+    "legal_name": "Garage du Mirage SRL",
+    "enterprise_number": "0310.526.304",
+    "address": "Quai Fictif 3",
+    "postal_code": "4000",
+    "city": "Liège"
+  },
+  "files": {
+    "car_pass": "car_pass.pdf",
+    "registration": "registration.pdf",
+    "inspection": "inspection.pdf",
+    "advertisement": "advertisement.pdf",
+    "sales_contract": "sales_contract.pdf"
+  },
+  "upload_order": [
+    "car_pass.pdf",
+    "registration.pdf",
+    "inspection.pdf",
+    "sales_contract.pdf"
+  ],
+  "advertisement_file": "advertisement.pdf",
+  "printed_values": {
+    "car_pass": {
+      "vin": "WBAE1HMU8PJ921124",
+      "first_registration_date": "2018-09-12",
+      "mileage_records": [
+        [
+          "2020-10-14",
+          29730
+        ],
+        [
+          "2022-02-01",
+          48240
+        ],
+        [
+          "2022-04-16",
+          51120
+        ],
+        [
+          "2025-08-14",
+          98510
+        ]
+      ],
+      "document_date": "2026-11-11"
+    },
+    "registration": {
+      "vin": "WBAE1HMU8PJ921124",
+      "registration_number": "2-XAZ-932",
+      "first_registration_date": "2018-09-12",
+      "fuel_type": "diesel"
+    },
+    "inspection": {
+      "vin": "WBAE1HMU8PJ921124",
+      "registration_number": "2-XAZ-932",
+      "inspection_date": "2026-12-09",
+      "inspection_valid_until": "2027-12-09",
+      "mileage_km": 117290,
+      "fuel_type": "diesel",
+      "first_registration_date": "2018-09-12"
+    },
+    "sales_contract": {
+      "vin": "WBAE1HMU8PJ921124",
+      "registration_number": "2-XAZ-932",
+      "first_registration_date": "2018-09-12",
+      "mileage_km": 92110,
+      "fuel_type": "diesel",
+      "document_date": "2026-12-14"
+    },
+    "advertisement": {
+      "price": 15300,
+      "mileage_km": 117600,
+      "fuel_type": "diesel",
+      "first_registration": "09/2018"
+    }
+  },
+  "errors": [
+    {
+      "id": "E1",
+      "type": "inconsistent_mileage",
+      "document": "sales_contract",
+      "field": "mileage_km",
+      "value_in_document": "92.110 km",
+      "correct_value": "117.600 km",
+      "expected_finding": {
+        "codes": [
+          "mileage_decrease"
+        ]
+      },
+      "expected_severity": "critical",
+      "expected_status": "possible",
+      "description": "The contract states less mileage than the latest Car-Pass reading."
+    }
+  ],
+  "expected_compliance": {
+    "BE-CARPASS-PRESENT": "met",
+    "BE-INSPECTION-SALE": "met",
+    "BE-VEHICLE-MAIN-CHARACTERISTICS": "met",
+    "BE-PRICE-TOTAL": "met",
+    "BE-BUSINESS-IDENTIFICATION": "met",
+    "BE-ADVERT-NOT-MISLEADING": "met",
+    "BE-ADVERT-PRICE": "met",
+    "BE-CARPASS-MILEAGE": "met",
+    "BE-CARPASS-RECENT": "met"
+  },
+  "notes": "Holdout set: written before the application was run on it. Never edit to make the application pass."
+}

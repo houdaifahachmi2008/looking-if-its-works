@@ -1,0 +1,146 @@
+{
+  "dossier_id": "H05",
+  "set": "holdout",
+  "scenario": [
+    "incorrect_vin"
+  ],
+  "language": "fr",
+  "reference_date": "2026-12-17",
+  "synthetic": true,
+  "watermark": "SYNTHETIC TEST DOCUMENT – NOT VALID FOR OFFICIAL USE",
+  "correct_vehicle": {
+    "brand": "Skoda",
+    "model": "Fabia",
+    "version": "1.0 TSI Ambition",
+    "vin": "TMBST92D2M1962420",
+    "registration_number": "2-BLR-671",
+    "first_registration_date": "2019-04-30",
+    "fuel_type": "petrol",
+    "transmission": "manual",
+    "engine_power_kw": 70,
+    "mileage_km_at_sale": 57400,
+    "sale_price_eur": 11800,
+    "carpass_records": [
+      [
+        "2023-08-18",
+        32340
+      ],
+      [
+        "2025-05-17",
+        45480
+      ],
+      [
+        "2026-04-03",
+        52090
+      ]
+    ],
+    "inspection": {
+      "date": "2026-12-06",
+      "valid_until": "2027-02-04",
+      "mileage_km": 57170
+    }
+  },
+  "dealer": {
+    "legal_name": "Garage du Mirage SRL",
+    "enterprise_number": "0310.526.304",
+    "address": "Quai Fictif 3",
+    "postal_code": "4000",
+    "city": "Liège"
+  },
+  "files": {
+    "car_pass": "car_pass.pdf",
+    "registration": "registration.pdf",
+    "inspection": "inspection.pdf",
+    "advertisement": "advertisement.pdf",
+    "sales_contract": "sales_contract.pdf"
+  },
+  "upload_order": [
+    "car_pass.pdf",
+    "registration.pdf",
+    "inspection.pdf",
+    "sales_contract.pdf"
+  ],
+  "advertisement_file": "advertisement.pdf",
+  "printed_values": {
+    "car_pass": {
+      "vin": "TMBST92D2M1962420",
+      "first_registration_date": "2019-04-30",
+      "mileage_records": [
+        [
+          "2023-08-18",
+          32340
+        ],
+        [
+          "2025-05-17",
+          45480
+        ],
+        [
+          "2026-04-03",
+          52090
+        ]
+      ],
+      "document_date": "2026-12-04"
+    },
+    "registration": {
+      "vin": "TMBST92D2M1962420",
+      "registration_number": "2-BLR-671",
+      "first_registration_date": "2019-04-30",
+      "fuel_type": "petrol"
+    },
+    "inspection": {
+      "vin": "TMBST92D2M1962420",
+      "registration_number": "2-BLR-671",
+      "inspection_date": "2026-12-06",
+      "inspection_valid_until": "2027-02-04",
+      "mileage_km": 57170,
+      "fuel_type": "petrol",
+      "first_registration_date": "2019-04-30"
+    },
+    "sales_contract": {
+      "vin": "TMBST92D2M196242I",
+      "registration_number": "2-BLR-671",
+      "first_registration_date": "2019-04-30",
+      "mileage_km": 57400,
+      "fuel_type": "petrol",
+      "document_date": "2026-12-16"
+    },
+    "advertisement": {
+      "price": 11800,
+      "mileage_km": 57400,
+      "fuel_type": "petrol",
+      "first_registration": "04/2019"
+    }
+  },
+  "errors": [
+    {
+      "id": "E1",
+      "type": "incorrect_vin",
+      "document": "sales_contract",
+      "field": "vin",
+      "value_in_document": "TMBST92D2M196242I",
+      "correct_value": "TMBST92D2M1962420",
+      "expected_finding": {
+        "codes": [
+          "vin_invalid",
+          "field_conflict"
+        ],
+        "on_field": "vin"
+      },
+      "expected_severity": "critical",
+      "expected_status": "confirmed",
+      "description": "The contract VIN contains the letter I, which never occurs in a VIN."
+    }
+  ],
+  "expected_compliance": {
+    "BE-CARPASS-PRESENT": "met",
+    "BE-INSPECTION-SALE": "met",
+    "BE-VEHICLE-MAIN-CHARACTERISTICS": "met",
+    "BE-PRICE-TOTAL": "met",
+    "BE-BUSINESS-IDENTIFICATION": "met",
+    "BE-ADVERT-NOT-MISLEADING": "met",
+    "BE-ADVERT-PRICE": "met",
+    "BE-CARPASS-MILEAGE": "met",
+    "BE-CARPASS-RECENT": "met"
+  },
+  "notes": "Holdout set: written before the application was run on it. Never edit to make the application pass."
+}

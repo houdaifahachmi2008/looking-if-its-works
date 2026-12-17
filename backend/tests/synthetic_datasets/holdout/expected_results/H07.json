@@ -1,0 +1,160 @@
+{
+  "dossier_id": "H07",
+  "set": "holdout",
+  "scenario": [
+    "inconsistent_mileage"
+  ],
+  "language": "nl",
+  "reference_date": "2026-12-17",
+  "synthetic": true,
+  "watermark": "SYNTHETIC TEST DOCUMENT – NOT VALID FOR OFFICIAL USE",
+  "correct_vehicle": {
+    "brand": "Ford",
+    "model": "Kuga",
+    "version": "1.5 EcoBoost ST-Line",
+    "vin": "WF044W9AXLU619770",
+    "registration_number": "2-AYJ-376",
+    "first_registration_date": "2019-10-03",
+    "fuel_type": "petrol",
+    "transmission": "manual",
+    "engine_power_kw": 110,
+    "mileage_km_at_sale": 69800,
+    "sale_price_eur": 20900,
+    "carpass_records": [
+      [
+        "2021-01-11",
+        12360
+      ],
+      [
+        "2021-02-14",
+        13260
+      ],
+      [
+        "2023-04-15",
+        34210
+      ],
+      [
+        "2023-08-25",
+        37710
+      ],
+      [
+        "2025-09-27",
+        57970
+      ]
+    ],
+    "inspection": {
+      "date": "2026-12-01",
+      "valid_until": "2027-12-01",
+      "mileage_km": 69380
+    }
+  },
+  "dealer": {
+    "legal_name": "Autohandel Denkbeeld BV",
+    "enterprise_number": "0923.476.154",
+    "address": "Schijnstraat 12",
+    "postal_code": "8000",
+    "city": "Brugge"
+  },
+  "files": {
+    "car_pass": "car_pass.pdf",
+    "registration": "registration.pdf",
+    "inspection": "inspection.pdf",
+    "advertisement": "advertisement.pdf",
+    "sales_contract": "sales_contract.pdf"
+  },
+  "upload_order": [
+    "car_pass.pdf",
+    "registration.pdf",
+    "inspection.pdf",
+    "sales_contract.pdf"
+  ],
+  "advertisement_file": "advertisement.pdf",
+  "printed_values": {
+    "car_pass": {
+      "vin": "WF044W9AXLU619770",
+      "first_registration_date": "2019-10-03",
+      "mileage_records": [
+        [
+          "2021-01-11",
+          12360
+        ],
+        [
+          "2021-02-14",
+          8060
+        ],
+        [
+          "2023-04-15",
+          34210
+        ],
+        [
+          "2023-08-25",
+          37710
+        ],
+        [
+          "2025-09-27",
+          57970
+        ]
+      ],
+      "document_date": "2026-11-21"
+    },
+    "registration": {
+      "vin": "WF044W9AXLU619770",
+      "registration_number": "2-AYJ-376",
+      "first_registration_date": "2019-10-03",
+      "fuel_type": "petrol"
+    },
+    "inspection": {
+      "vin": "WF044W9AXLU619770",
+      "registration_number": "2-AYJ-376",
+      "inspection_date": "2026-12-01",
+      "inspection_valid_until": "2027-12-01",
+      "mileage_km": 69380,
+      "fuel_type": "petrol",
+      "first_registration_date": "2019-10-03"
+    },
+    "sales_contract": {
+      "vin": "WF044W9AXLU619770",
+      "registration_number": "2-AYJ-376",
+      "first_registration_date": "2019-10-03",
+      "mileage_km": 69800,
+      "fuel_type": "petrol",
+      "document_date": "2026-12-14"
+    },
+    "advertisement": {
+      "price": 20900,
+      "mileage_km": 69800,
+      "fuel_type": "petrol",
+      "first_registration": "10/2019"
+    }
+  },
+  "errors": [
+    {
+      "id": "E1",
+      "type": "inconsistent_mileage",
+      "document": "car_pass",
+      "field": "mileage_record",
+      "value_in_document": "14.02.2021: 8.060",
+      "correct_value": "higher than the previous reading",
+      "expected_finding": {
+        "codes": [
+          "mileage_decrease"
+        ]
+      },
+      "expected_severity": "critical",
+      "expected_status": "possible",
+      "description": "A Car-Pass reading is lower than the one before it."
+    }
+  ],
+  "expected_compliance": {
+    "BE-CARPASS-PRESENT": "met",
+    "BE-INSPECTION-SALE": "met",
+    "BE-VEHICLE-MAIN-CHARACTERISTICS": "met",
+    "BE-PRICE-TOTAL": "met",
+    "BE-BUSINESS-IDENTIFICATION": "met",
+    "BE-ADVERT-NOT-MISLEADING": "met",
+    "BE-ADVERT-PRICE": "met",
+    "BE-CARPASS-MILEAGE": "met",
+    "BE-CARPASS-RECENT": "met"
+  },
+  "notes": "Holdout set: written before the application was run on it. Never edit to make the application pass."
+}

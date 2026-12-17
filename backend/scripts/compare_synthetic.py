@@ -36,7 +36,7 @@ STATUS_OF = {"field_conflict": "confirmed", "vin_invalid": "confirmed", "inspect
              "ad_mileage_below_documented": "confirmed", "mileage_decrease": "possible",
              "mileage_same_date_conflict": "possible", "vehicle_mileage_below_documented": "possible",
              "document_unreadable": "unverifiable", "low_confidence_fields": "unverifiable",
-             "document_vin_missing": "unverifiable", "rule_not_met": "confirmed", "rule_cannot_verify": "unverifiable"}
+             "document_vin_missing": "unverifiable", "vin_possible_misread": "possible", "rule_not_met": "confirmed", "rule_cannot_verify": "unverifiable"}
 OUTCOME_RANK = {"met": 0, "cannot_verify": 1, "not_met": 2}
 REF_REQUIRED_PAGE = {"field_conflict", "vin_invalid", "mileage_decrease", "inspection_expired", "mileage_same_date_conflict",
                      "vehicle_mileage_below_documented"}
@@ -276,10 +276,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("run")
     ap.add_argument("--label", default="")
+    ap.add_argument("--dataset", default=str(DATASET))
     args = ap.parse_args()
     run = Path(args.run)
-    raws = {p.stem: json.loads(p.read_text()) for p in sorted(run.glob("D[0-9][0-9].json"))}
-    exps = {k: json.loads((DATASET / "expected_results" / f"{k}.json").read_text()) for k in raws}
+    raws = {p.stem: json.loads(p.read_text()) for p in sorted(run.glob("[DH][0-9][0-9].json"))}
+    exps = {k: json.loads((Path(args.dataset) / "expected_results" / f"{k}.json").read_text()) for k in raws}
     sig_count = Counter()
     for k, raw in raws.items():
         if exps[k]["scenario"] == ["correct"]:

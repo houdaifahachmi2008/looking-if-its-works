@@ -80,7 +80,7 @@ def test_fuel_synonyms_across_languages():
 
 def test_expired_inspection_and_rejected_values_ignored():
     fields = [F("d1", "inspection_valid_until", "01/01/2020")]
-    assert ("inspection_expired", "warning") in codes(run_crosscheck({}, DOCS, fields, today=date(2026, 1, 1)))
+    assert ("inspection_expired", "critical") in codes(run_crosscheck({}, DOCS, fields, today=date(2026, 1, 1)))
     rej = F("d2", "vin", "WVWZZZAUZKW654321")
     rej.verification_status = "rejected"
     f = run_crosscheck({}, DOCS, [F("d1", "vin", "WVWZZZAUZKW123456"), rej])

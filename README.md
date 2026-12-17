@@ -132,6 +132,12 @@ The backend suite covers (see `docs/AUDIT_REPORT.md` for the pre-launch audit an
   grace period, streaming GDPR export (bounded memory), alerting with cooldown, Sentry scrubbing against a local
   fake ingest server (SIMULATED), text and image redaction, body-size limit, minimal public health check
 
+- synthetic dossier regressions (`test_synthetic_regressions.py`): one test per bug found by the dossier test
+
+Synthetic dossier test (40 fictional, watermarked vehicle files run through the real API workflow on a LOCAL
+instance; rule engine only so far): see [docs/SYNTHETIC_TEST_REPORT.md](docs/SYNTHETIC_TEST_REPORT.md) and
+`backend/tests/synthetic_datasets/README.md`.
+
 Live AI check (real, billed calls with synthetic documents; refuses to run without a key):
 `cd backend && ANTHROPIC_API_KEY=… python -m scripts.live_ai_check --out live_ai_check.json`
 

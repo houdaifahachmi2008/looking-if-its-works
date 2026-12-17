@@ -169,6 +169,7 @@ def main() -> int:
     ap.add_argument("--api", default="http://localhost:8000")
     ap.add_argument("--out", default=str(DATASET / "results" / "raw"))
     ap.add_argument("--only", nargs="*", help="dossier ids, e.g. D01 D07")
+    ap.add_argument("--dataset", default=str(DATASET), help="dataset folder (default: the D-set; holdout: .../holdout)")
     args = ap.parse_args()
     host = urlparse(args.api).hostname
     if host not in ("localhost", "127.0.0.1"):
@@ -182,17 +183,18 @@ def main() -> int:
         print("API not reachable", file=sys.stderr)
         return 2
     run_id = uuid.uuid4().hex[:6]
-    index = json.loads((DATASET / "expected_results" / "index.json").read_text())
+    ds = Path(args.dataset)
+    index = json.loads((ds / "expected_results" / "index.json").read_text())
     dealers: dict[str, Dealer] = {}
     summary = []
     for item in index:
         if args.only and item["id"] not in args.only:
             continue
-        exp = json.loads((DATASET / "expected_results" / f"{item['id']}.json").read_text())
+        exp = json.loads((ds / "expected_results" / f"{item['id']}.json").read_text())
         key = exp["dealer"]["legal_name"]
         if key not in dealers:
             dealers[key] = Dealer(api, exp["dealer"], run_id)
-        res = run_dossier(dealers[key], DATASET / item["folder"], exp, out)
+        res = run_dossier(dealers[key], ds / item["folder"], exp, out)
         res["engine"] = sorted({a["engine"] for a in res["analyses"] if a["kind"] == "document_extraction" and a["engine"]})
         (out / f"{item['id']}.json").write_text(json.dumps(res, indent=2, ensure_ascii=False))
         print(f"{item['id']}  {res['duration_s']:5.1f}s  engine={','.join(res['engine'])}  "

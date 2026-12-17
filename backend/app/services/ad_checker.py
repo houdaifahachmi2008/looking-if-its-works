@@ -10,7 +10,7 @@ from .rule_extractor import detect_injection
 
 # Labelled values are read first: scanning the whole advert for a synonym misreads names such as the dealer
 # "Auto Imaginaire" as an automatic gearbox (SYN-03).
-FUEL_LABEL = r"(?:brandstof|carburant|fuel|motorisation|energie)"
+FUEL_LABEL = r"(?:brandstof(?:type)?|carburant|fuel(?: type)?|motorisation|energie)"
 TRANS_LABEL = r"(?:versnellingsbak|transmissie|transmission|boite(?: de vitesses)?|gearbox|schakeling)"
 MONTH_YEAR = re.compile(r"^(0?[1-9]|1[0-2])[/.\-]((?:19|20)\d{2})$")
 
@@ -49,10 +49,15 @@ class AdParse:
 def parse_ad(text: str) -> AdParse:
     t = strip_accents(text.lower())
     p = AdParse()
-    if m := re.search(r"(?:€|eur|prijs|prix|price)\s*[:\-]?\s*(\d{1,3}(?:[.\s]\d{3})+|\d{3,7})", t) or \
-            re.search(r"(\d{1,3}(?:[.\s]\d{3})+|\d{3,7})(?:,-|,00)?\s*(?:€|eur)", t):
+    # whole words only: "compteur" contains "eur" and was read as a price (SYN-13); numbers never span lines
+    num = r"(\d{1,3}(?:[. \u00a0\u202f']\d{3})+|\d{3,7})"
+    if m := re.search(r"(?:€|\beur(?:o|os)?\b|\b(?:vraag)?prijs\b|\bprix(?: demande)?\b|\bprice\b|\bverkoopprijs\b)[ \t]*[:\-]?[ \t]*(?:€[ \t]*)?" + num, t) or \
+            re.search(num + r"(?:,-|,00)?[ \t]*(?:€|\beur(?:o|os)?\b)", t):
         p.price = parse_int(m.group(1))
-    if m := re.search(r"(\d{1,3}(?:[.\s\u00a0']\d{3})+|\d{1,7})\s?km\b", t):
+    # labelled mileage first; a bare "<number> km" must be on one line ("09/2020\nKm-stand" is not 2020 km)
+    if m := re.search(r"\b(?:kilometerstand|km[- ]?stand|kilometrage|compteur|mileage|odometer)\b[ \t]*[:\-]?[ \t]*"
+                      r"(\d{1,3}(?:[. \u00a0\u202f']\d{3})+|\d{1,7})", t) or \
+            re.search(r"(?<![\d/.\-])(\d{1,3}(?:[. \u00a0\u202f']\d{3})+|\d{1,7})[ \u00a0]?km\b", t):
         p.mileage_km = parse_mileage(m.group(1))
     if m := re.search(r"(?:eerste inschrijving|1e inschrijving|premiere immatriculation|1re immat\w*|first registration|bouwjaar|annee)\s*[:\-]?\s*([\d/.\-]{4,10})", t):
         raw = m.group(1).strip("./-")

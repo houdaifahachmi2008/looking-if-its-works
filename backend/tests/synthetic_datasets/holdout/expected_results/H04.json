@@ -1,0 +1,145 @@
+{
+  "dossier_id": "H04",
+  "set": "holdout",
+  "scenario": [
+    "incorrect_vin"
+  ],
+  "language": "nl",
+  "reference_date": "2026-12-17",
+  "synthetic": true,
+  "watermark": "SYNTHETIC TEST DOCUMENT – NOT VALID FOR OFFICIAL USE",
+  "correct_vehicle": {
+    "brand": "Renault",
+    "model": "Captur",
+    "version": "TCe 100 Zen",
+    "vin": "VF1BVUSZ8KM922121",
+    "registration_number": "2-DAR-982",
+    "first_registration_date": "2020-11-09",
+    "fuel_type": "lpg",
+    "transmission": "manual",
+    "engine_power_kw": 74,
+    "mileage_km_at_sale": 52700,
+    "sale_price_eur": 16400,
+    "carpass_records": [
+      [
+        "2022-09-23",
+        16150
+      ],
+      [
+        "2023-04-10",
+        20850
+      ],
+      [
+        "2025-07-29",
+        40740
+      ]
+    ],
+    "inspection": {
+      "date": "2026-11-25",
+      "valid_until": "2027-11-25",
+      "mileage_km": 52180
+    }
+  },
+  "dealer": {
+    "legal_name": "Autohandel Denkbeeld BV",
+    "enterprise_number": "0923.476.154",
+    "address": "Schijnstraat 12",
+    "postal_code": "8000",
+    "city": "Brugge"
+  },
+  "files": {
+    "car_pass": "car_pass.pdf",
+    "registration": "registration.pdf",
+    "inspection": "inspection.pdf",
+    "advertisement": "advertisement.pdf",
+    "sales_contract": "sales_contract.pdf"
+  },
+  "upload_order": [
+    "car_pass.pdf",
+    "registration.pdf",
+    "inspection.pdf",
+    "sales_contract.pdf"
+  ],
+  "advertisement_file": "advertisement.pdf",
+  "printed_values": {
+    "car_pass": {
+      "vin": "VF1BVUSZ8KM922121",
+      "first_registration_date": "2020-11-09",
+      "mileage_records": [
+        [
+          "2022-09-23",
+          16150
+        ],
+        [
+          "2023-04-10",
+          20850
+        ],
+        [
+          "2025-07-29",
+          40740
+        ]
+      ],
+      "document_date": "2026-11-27"
+    },
+    "registration": {
+      "vin": "VF1BVUSZ8KM922121",
+      "registration_number": "2-DAR-982",
+      "first_registration_date": "2020-11-09",
+      "fuel_type": "lpg"
+    },
+    "inspection": {
+      "vin": "VF1BVUSZ8KB922121",
+      "registration_number": "2-DAR-982",
+      "inspection_date": "2026-11-25",
+      "inspection_valid_until": "2027-11-25",
+      "mileage_km": 52180,
+      "fuel_type": "lpg",
+      "first_registration_date": "2020-11-09"
+    },
+    "sales_contract": {
+      "vin": "VF1BVUSZ8KM922121",
+      "registration_number": "2-DAR-982",
+      "first_registration_date": "2020-11-09",
+      "mileage_km": 52700,
+      "fuel_type": "lpg",
+      "document_date": "2026-12-16"
+    },
+    "advertisement": {
+      "price": 16400,
+      "mileage_km": 52700,
+      "fuel_type": "lpg",
+      "first_registration": "11/2020"
+    }
+  },
+  "errors": [
+    {
+      "id": "E1",
+      "type": "incorrect_vin",
+      "document": "inspection",
+      "field": "vin",
+      "value_in_document": "VF1BVUSZ8KB922121",
+      "correct_value": "VF1BVUSZ8KM922121",
+      "expected_finding": {
+        "codes": [
+          "field_conflict"
+        ],
+        "on_field": "vin"
+      },
+      "expected_severity": "critical",
+      "expected_status": "confirmed",
+      "description": "The inspection report shows a VIN with one different character."
+    }
+  ],
+  "expected_compliance": {
+    "BE-CARPASS-PRESENT": "met",
+    "BE-INSPECTION-SALE": "met",
+    "BE-VEHICLE-MAIN-CHARACTERISTICS": "met",
+    "BE-PRICE-TOTAL": "met",
+    "BE-BUSINESS-IDENTIFICATION": "met",
+    "BE-ADVERT-NOT-MISLEADING": "met",
+    "BE-ADVERT-PRICE": "met",
+    "BE-CARPASS-MILEAGE": "met",
+    "BE-CARPASS-RECENT": "met"
+  },
+  "notes": "Holdout set: written before the application was run on it. Never edit to make the application pass."
+}

@@ -1,0 +1,180 @@
+{
+  "dossier_id": "H11",
+  "set": "holdout",
+  "scenario": [
+    "expired_inspection",
+    "incorrect_fuel",
+    "multiple_errors"
+  ],
+  "language": "fr",
+  "reference_date": "2026-12-17",
+  "synthetic": true,
+  "watermark": "SYNTHETIC TEST DOCUMENT – NOT VALID FOR OFFICIAL USE",
+  "correct_vehicle": {
+    "brand": "Hyundai",
+    "model": "Tucson",
+    "version": "1.6 T-GDi Feel",
+    "vin": "TMAR5U389KG404866",
+    "registration_number": "2-ZXK-473",
+    "first_registration_date": "2019-08-08",
+    "fuel_type": "petrol",
+    "transmission": "manual",
+    "engine_power_kw": 110,
+    "mileage_km_at_sale": 88400,
+    "sale_price_eur": 19300,
+    "carpass_records": [
+      [
+        "2023-01-02",
+        40880
+      ],
+      [
+        "2024-07-15",
+        59300
+      ],
+      [
+        "2024-07-24",
+        59590
+      ],
+      [
+        "2025-07-04",
+        70940
+      ],
+      [
+        "2025-12-13",
+        76260
+      ]
+    ],
+    "inspection": {
+      "date": "2026-11-28",
+      "valid_until": "2027-01-27",
+      "mileage_km": 87780
+    }
+  },
+  "dealer": {
+    "legal_name": "Garage du Mirage SRL",
+    "enterprise_number": "0310.526.304",
+    "address": "Quai Fictif 3",
+    "postal_code": "4000",
+    "city": "Liège"
+  },
+  "files": {
+    "car_pass": "car_pass.pdf",
+    "registration": "registration.pdf",
+    "inspection": "inspection.pdf",
+    "advertisement": "advertisement.pdf",
+    "sales_contract": "sales_contract.pdf"
+  },
+  "upload_order": [
+    "car_pass.pdf",
+    "registration.pdf",
+    "inspection.pdf",
+    "sales_contract.pdf"
+  ],
+  "advertisement_file": "advertisement.pdf",
+  "printed_values": {
+    "car_pass": {
+      "vin": "TMAR5U389KG404866",
+      "first_registration_date": "2019-08-08",
+      "mileage_records": [
+        [
+          "2023-01-02",
+          40880
+        ],
+        [
+          "2024-07-15",
+          59300
+        ],
+        [
+          "2024-07-24",
+          59590
+        ],
+        [
+          "2025-07-04",
+          70940
+        ],
+        [
+          "2025-12-13",
+          76260
+        ]
+      ],
+      "document_date": "2026-11-14"
+    },
+    "registration": {
+      "vin": "TMAR5U389KG404866",
+      "registration_number": "2-ZXK-473",
+      "first_registration_date": "2019-08-08",
+      "fuel_type": "petrol"
+    },
+    "inspection": {
+      "vin": "TMAR5U389KG404866",
+      "registration_number": "2-ZXK-473",
+      "inspection_date": "2025-12-01",
+      "inspection_valid_until": "2026-12-01",
+      "mileage_km": 73600,
+      "fuel_type": "petrol",
+      "first_registration_date": "2019-08-08"
+    },
+    "sales_contract": {
+      "vin": "TMAR5U389KG404866",
+      "registration_number": "2-ZXK-473",
+      "first_registration_date": "2019-08-08",
+      "mileage_km": 88400,
+      "fuel_type": "diesel",
+      "document_date": "2026-12-12"
+    },
+    "advertisement": {
+      "price": 19300,
+      "mileage_km": 88400,
+      "fuel_type": "petrol",
+      "first_registration": "08/2019"
+    }
+  },
+  "errors": [
+    {
+      "id": "E1",
+      "type": "expired_inspection",
+      "document": "inspection",
+      "field": "inspection_valid_until",
+      "value_in_document": "01.12.2026",
+      "correct_value": "valid on the sale date",
+      "expected_finding": {
+        "codes": [
+          "inspection_expired",
+          "rule:BE-INSPECTION-SALE:not_met"
+        ]
+      },
+      "expected_severity": "critical",
+      "expected_status": "confirmed",
+      "description": "The inspection report expired on 1 December."
+    },
+    {
+      "id": "E2",
+      "type": "incorrect_fuel",
+      "document": "sales_contract",
+      "field": "fuel_type",
+      "value_in_document": "diesel",
+      "correct_value": "petrol",
+      "expected_finding": {
+        "codes": [
+          "field_conflict"
+        ],
+        "on_field": "fuel_type"
+      },
+      "expected_severity": "warning",
+      "expected_status": "confirmed",
+      "description": "The contract says diesel; the vehicle runs on petrol."
+    }
+  ],
+  "expected_compliance": {
+    "BE-CARPASS-PRESENT": "met",
+    "BE-INSPECTION-SALE": "not_met",
+    "BE-VEHICLE-MAIN-CHARACTERISTICS": "met",
+    "BE-PRICE-TOTAL": "met",
+    "BE-BUSINESS-IDENTIFICATION": "met",
+    "BE-ADVERT-NOT-MISLEADING": "met",
+    "BE-ADVERT-PRICE": "met",
+    "BE-CARPASS-MILEAGE": "met",
+    "BE-CARPASS-RECENT": "met"
+  },
+  "notes": "Holdout set: written before the application was run on it. Never edit to make the application pass."
+}

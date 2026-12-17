@@ -1,0 +1,144 @@
+{
+  "dossier_id": "H09",
+  "set": "holdout",
+  "scenario": [
+    "inconsistent_mileage"
+  ],
+  "language": "nl",
+  "reference_date": "2026-12-17",
+  "synthetic": true,
+  "watermark": "SYNTHETIC TEST DOCUMENT – NOT VALID FOR OFFICIAL USE",
+  "correct_vehicle": {
+    "brand": "Kia",
+    "model": "Niro",
+    "version": "1.6 GDi HEV Pulse",
+    "vin": "KNANGS6N3LZ355094",
+    "registration_number": "1-FRS-854",
+    "first_registration_date": "2020-05-25",
+    "fuel_type": "hybrid",
+    "transmission": "automatic",
+    "engine_power_kw": 104,
+    "mileage_km_at_sale": 74300,
+    "sale_price_eur": 21400,
+    "carpass_records": [
+      [
+        "2022-07-21",
+        24390
+      ],
+      [
+        "2023-09-26",
+        37790
+      ],
+      [
+        "2025-10-08",
+        60820
+      ]
+    ],
+    "inspection": {
+      "date": "2026-11-30",
+      "valid_until": "2027-11-30",
+      "mileage_km": 73770
+    }
+  },
+  "dealer": {
+    "legal_name": "Wagens Luchtkasteel NV",
+    "enterprise_number": "0717.229.650",
+    "address": "Droomlei 88",
+    "postal_code": "2000",
+    "city": "Antwerpen"
+  },
+  "files": {
+    "car_pass": "car_pass.pdf",
+    "registration": "registration.pdf",
+    "inspection": "inspection.pdf",
+    "advertisement": "advertisement.pdf",
+    "sales_contract": "sales_contract.pdf"
+  },
+  "upload_order": [
+    "car_pass.pdf",
+    "registration.pdf",
+    "inspection.pdf",
+    "sales_contract.pdf"
+  ],
+  "advertisement_file": "advertisement.pdf",
+  "printed_values": {
+    "car_pass": {
+      "vin": "KNANGS6N3LZ355094",
+      "first_registration_date": "2020-05-25",
+      "mileage_records": [
+        [
+          "2022-07-21",
+          24390
+        ],
+        [
+          "2023-09-26",
+          37790
+        ],
+        [
+          "2025-10-08",
+          60820
+        ]
+      ],
+      "document_date": "2026-11-23"
+    },
+    "registration": {
+      "vin": "KNANGS6N3LZ355094",
+      "registration_number": "1-FRS-854",
+      "first_registration_date": "2020-05-25",
+      "fuel_type": "hybrid"
+    },
+    "inspection": {
+      "vin": "KNANGS6N3LZ355094",
+      "registration_number": "1-FRS-854",
+      "inspection_date": "2026-11-30",
+      "inspection_valid_until": "2027-11-30",
+      "mileage_km": 73770,
+      "fuel_type": "hybrid",
+      "first_registration_date": "2020-05-25"
+    },
+    "sales_contract": {
+      "vin": "KNANGS6N3LZ355094",
+      "registration_number": "1-FRS-854",
+      "first_registration_date": "2020-05-25",
+      "mileage_km": 74300,
+      "fuel_type": "hybrid",
+      "document_date": "2026-12-17"
+    },
+    "advertisement": {
+      "price": 21400,
+      "mileage_km": 43770,
+      "fuel_type": "hybrid",
+      "first_registration": "05/2020"
+    }
+  },
+  "errors": [
+    {
+      "id": "E1",
+      "type": "inconsistent_mileage",
+      "document": "advertisement",
+      "field": "mileage_km",
+      "value_in_document": "43.770 km",
+      "correct_value": "74.300 km",
+      "expected_finding": {
+        "codes": [
+          "ad_mileage_below_documented"
+        ]
+      },
+      "expected_severity": "critical",
+      "expected_status": "confirmed",
+      "description": "The advertisement states 30,000 km less than the inspection report."
+    }
+  ],
+  "expected_compliance": {
+    "BE-CARPASS-PRESENT": "met",
+    "BE-INSPECTION-SALE": "met",
+    "BE-VEHICLE-MAIN-CHARACTERISTICS": "met",
+    "BE-PRICE-TOTAL": "met",
+    "BE-BUSINESS-IDENTIFICATION": "met",
+    "BE-ADVERT-NOT-MISLEADING": "not_met",
+    "BE-ADVERT-PRICE": "met",
+    "BE-CARPASS-MILEAGE": "met",
+    "BE-CARPASS-RECENT": "met"
+  },
+  "notes": "Holdout set: written before the application was run on it. Never edit to make the application pass."
+}

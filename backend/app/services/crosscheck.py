@@ -31,6 +31,7 @@ class DocInfo:
     sha256: str
     text: str = ""
     error: str | None = None
+    method: str | None = None  # pdf_text | ocr | vision | none
 
 
 @dataclass
@@ -135,6 +136,15 @@ def run_crosscheck(vehicle: dict, docs: list[DocInfo], fields: list[FieldInfo], 
             nums = sorted(int(k) for k in groups)
             if nums[-1] - nums[0] <= 2:  # rounding tolerance
                 groups = {str(nums[0]): [e for g in groups.values() for e in g]}
+        if fname == "vin" and len(groups) > 1 and _vin_ocr_misread(groups, doc_map):
+            # Only OCR-confusable characters differ and the odd value comes from an OCR'd scan: most likely a reading
+            # error, not a different vehicle. Still reported - the dealer compares the document by eye (SYN-15).
+            findings.append(Finding(
+                "vin_possible_misread", "warning",
+                {"values": ", ".join(f"{_display(fname, k)} ({'; '.join(sorted({_loc(e, doc_map) for e in g}))})"
+                                     for k, g in groups.items())},
+                sorted({e.document_id for e in entries if e.document_id != SOURCE_VEHICLE}), source_refs=_refs(entries)))
+            continue
         if len(groups) > 1:
             values_desc = ", ".join(
                 f"{_display(fname, k)} ({'; '.join(sorted({_loc(e, doc_map) for e in g}))})"
@@ -184,7 +194,9 @@ def run_crosscheck(vehicle: dict, docs: list[DocInfo], fields: list[FieldInfo], 
         except ValueError:
             continue
         if d < today:
-            findings.append(Finding("inspection_expired", "warning", {"date": d.isoformat()}, [e.document_id],
+            # critical (SYN-10): with an expired certificate the buyer cannot register the vehicle, so the sale is
+            # blocked until a new inspection. The legal compliance rule keeps its own severity pending legal review.
+            findings.append(Finding("inspection_expired", "critical", {"date": d.isoformat()}, [e.document_id],
                                     source_refs=_refs([e])))
 
     # --- data quality
@@ -200,6 +212,28 @@ def run_crosscheck(vehicle: dict, docs: list[DocInfo], fields: list[FieldInfo], 
         if not f.source_refs and f.source_document_ids:
             f.source_refs = [{"document_id": d, "page": None, "field": None} for d in f.source_document_ids]
     return findings
+
+
+_OCR_CONFUSABLE = [set("0ODQ"), set("1IL7T"), set("5S"), set("2Z"), set("8B"), set("6G"), set("4A")]
+
+
+def _ocr_confusable(a: str, b: str) -> bool:
+    if len(a) != len(b):
+        return False
+    diff = [(x, y) for x, y in zip(a, b) if x != y]
+    return 0 < len(diff) <= 3 and all(any(x in g and y in g for g in _OCR_CONFUSABLE) for x, y in diff)
+
+
+def _vin_ocr_misread(groups: dict, doc_map: dict) -> bool:
+    """True if one group holds the value of every non-OCR source and every other group comes only from OCR'd
+    documents and differs from it only in OCR-confusable characters."""
+    def ocr_only(g):
+        return all(e.document_id in doc_map and doc_map[e.document_id].method == "ocr" for e in g)
+    trusted = [k for k, g in groups.items() if not ocr_only(g)]
+    if len(trusted) != 1:
+        return False
+    ref = trusted[0]
+    return all(_ocr_confusable(ref, k) for k in groups if k != ref)
 
 
 def _display(fname: str, norm: str) -> str:

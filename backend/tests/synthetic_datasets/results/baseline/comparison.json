@@ -1,6 +1,6 @@
 {
   "summary": {
-    "label": "baseline (before fixes)",
+    "label": "D-set baseline (before fixes)",
     "engines": [
       "rules-v1"
     ],
