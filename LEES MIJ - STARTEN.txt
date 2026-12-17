@@ -1,0 +1,30 @@
+AutoCheck AI - zo start je het programma (Windows)
+==================================================
+
+EENMALIG
+1. Installeer Docker Desktop (gratis): https://www.docker.com/products/docker-desktop/
+2. Start je computer opnieuw op en open Docker Desktop een keer (accepteer de voorwaarden).
+
+ELKE KEER
+- Dubbelklik op START.bat
+  De eerste keer duurt het 5 tot 15 minuten (alles wordt gedownload).
+  Daarna opent de app vanzelf in je browser: http://localhost:3000
+- Na de eerste keer staat er ook een icoon "AutoCheck AI" op je bureaublad.
+- Stoppen: dubbelklik op STOP.bat (je gegevens blijven bewaard).
+
+EERSTE GEBRUIK
+- Klik op "Registreren", vul je naam, garagenaam, e-mail en wachtwoord in.
+- Om te testen: neem nep-papieren uit de map backend\tests\synthetic_datasets
+  (bijvoorbeeld D04_incorrect_vin) en laad ze op bij een nieuwe auto.
+
+AI AANZETTEN (optioneel)
+- Maak naast START.bat een bestand met de naam .env en zet daarin een regel:
+    ANTHROPIC_API_KEY=jouw-sleutel      of      OPENAI_API_KEY=jouw-sleutel
+- Daarna STOP.bat en opnieuw START.bat.
+- Deel deze sleutel met niemand en zet hem nooit in een chat.
+
+LET OP
+- Dit is een TEST-installatie op je eigen computer. Er worden geen e-mails verstuurd.
+- Niet gebruiken voor echte klantgegevens. Voor echte garages moet het online gezet worden
+  (zie docs\STARTEN_EN_VERKOPEN.md).
+- De andere mappen (backend, frontend, docs) zijn de onderdelen van het programma. Die moet je niet openen.

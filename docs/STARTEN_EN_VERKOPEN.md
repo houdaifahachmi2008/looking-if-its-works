@@ -7,9 +7,14 @@
 - `backend/tests/synthetic_datasets/` – 40 nep-dossiers om te testen (niet echt, met watermerk)
 
 ## Starten op een computer (om te testen)
-Volg `README.md`, stap 2 tot 5. Kort samengevat heb je nodig:
-1. Python, Node.js, PostgreSQL en Tesseract (OCR)
-2. Daarna start je drie programma's: de server, de worker en de website
+**Makkelijkste manier (Windows):** installeer een keer Docker Desktop en dubbelklik dan op `START.bat`.
+Zie `LEES MIJ - STARTEN.txt`. Op Mac/Linux: `./start-mac-linux.sh`.
+
+Getest: de Docker-versie (database, server, worker, website, registreren, auto maken, papieren opladen,
+fout gevonden) werkte in een Linux-testomgeving. Niet getest: de installatie van de OCR-software in Docker
+(die download was daar geblokkeerd) en START.bat zelf op een echte Windows-pc.
+
+Zonder Docker: volg `README.md`, stap 2 tot 5 (Python, Node.js, PostgreSQL en Tesseract installeren).
 
 Zonder AI-sleutel werkt de app met vaste regels. Met een sleutel van Anthropic of OpenAI leest ze nieuwe en slechte papieren beter.
 

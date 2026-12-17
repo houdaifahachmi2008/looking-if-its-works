@@ -67,3 +67,21 @@ def test_invitation_flow(client, token_from_outbox):
     members = owner.get("/api/organisation/members").json()
     assert {m["email"]: m["role"] for m in members}["employee@dealer.be"] == "employee"
     assert client.post("/api/auth/invitations/accept", json={"token": tok, "password": PASSWORD}).status_code == 400
+
+
+def test_no_verification_banner_when_verification_is_switched_off(client, monkeypatch):
+    """Local Docker setup has no e-mail server: REQUIRE_EMAIL_VERIFICATION=false must not leave users stuck."""
+    from app.config import get_settings
+    monkeypatch.setenv("REQUIRE_EMAIL_VERIFICATION", "false")
+    get_settings.cache_clear()
+    try:
+        r = client.post("/api/auth/register", json={"email": "local-docker@garage-test.be", "password": "Synthetic-Pass-2026",
+                                                     "full_name": "Local Tester", "organisation_name": "Garage Local"})
+        assert r.status_code in (200, 201), r.text
+        r = client.post("/api/auth/login", json={"email": "local-docker@garage-test.be", "password": "Synthetic-Pass-2026"})
+        assert r.status_code == 200, r.text
+        me = client.get("/api/auth/me").json()
+        assert me["email_verified"] is True and me["is_platform_admin"] is False
+    finally:
+        monkeypatch.setenv("REQUIRE_EMAIL_VERIFICATION", "true")
+        get_settings.cache_clear()

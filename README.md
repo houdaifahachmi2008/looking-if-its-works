@@ -48,6 +48,15 @@ frontend/                    Next.js 16 (App Router) + React 19 + TypeScript + T
 
 The browser only talks to the Next.js server. The server proxies `/api/*` to the backend, so no API keys ever reach frontend code.
 
+## 1b. Quick start with Docker (local test only)
+
+Install Docker Desktop, then double-click `START.bat` (Windows) or run `./start-mac-linux.sh`. This runs
+`docker compose up -d --build` (PostgreSQL, API, worker, website) and opens http://localhost:3000. Stop with
+`STOP.bat` / `docker compose stop`. The setup uses fixed local passwords, does not send e-mails
+(`REQUIRE_EMAIL_VERIFICATION=false`) and must not be used for production or real customer data. Optional AI keys
+go in a `.env` file next to `docker-compose.yml` (`ANTHROPIC_API_KEY=` / `OPENAI_API_KEY=`). Plain-language guide:
+`LEES MIJ - STARTEN.txt`.
+
 ## 2. Installation
 
 Requirements: Python 3.12+, Node 20+, PostgreSQL 14+ (local or Supabase), and Tesseract with the `nld`, `fra` and `eng` language packs.

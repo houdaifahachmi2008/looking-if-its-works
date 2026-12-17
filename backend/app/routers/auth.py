@@ -141,6 +141,12 @@ def _match_pilot_code(given: str | None) -> str | None:
     return None
 
 
+
+def _verified(user) -> bool:
+    """For the UI: no "confirm your e-mail" banner when the installation does not require it (local Docker setup
+    without an e-mail server). Platform-admin rights still need a really confirmed address."""
+    return bool(user.email_verified_at) or not get_settings().require_email_verification
+
 @router.post("/register", status_code=201)
 def register(body: RegisterIn, request: Request, db: Session = Depends(get_db)):
     s = get_settings()
@@ -239,7 +245,7 @@ def login(body: LoginIn, request: Request, response: Response, db: Session = Dep
     token = _start_session(db, user, member.organisation_id if member else None)
     db.commit()
     _set_cookie(response, token)
-    return {"access_token": token, "token_type": "bearer", "email_verified": bool(user.email_verified_at)}
+    return {"access_token": token, "token_type": "bearer", "email_verified": _verified(user)}
 
 
 @router.post("/logout")
@@ -332,7 +338,7 @@ def me(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
                      "pilot_ends_at": org.pilot_ends_at.isoformat() if org.pilot_ends_at else None,
                      "subscription": subscription_summary(db, org.id, sub) if sub else None})
     return {"id": str(user.id), "email": user.email, "full_name": user.full_name, "language": user.language,
-            "email_verified": bool(user.email_verified_at), "is_platform_admin": user.is_platform_admin,
+            "email_verified": _verified(user), "is_platform_admin": user.is_platform_admin,
             "organisations": orgs}
 
 

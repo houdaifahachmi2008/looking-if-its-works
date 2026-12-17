@@ -16,3 +16,6 @@ frontend/next-env.d.ts
 .DS_Store
 *.log
 frontend/tsconfig.tsbuildinfo
+
+# local keys for the Docker setup (never commit)
+/.env

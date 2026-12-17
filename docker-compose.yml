@@ -1,0 +1,68 @@
+# AutoCheck AI - local test installation (NOT for production: fixed passwords, no HTTPS, e-mails are not sent).
+# Start: docker compose up -d --build   ->  open http://localhost:3000
+name: autocheck
+x-backend-env: &backend-env
+  ENVIRONMENT: development
+  FRONTEND_URL: http://localhost:3000
+  DATABASE_URL: postgresql+psycopg://autocheck:autocheck@db:5432/autocheck
+  JWT_SECRET: local-test-only-secret-change-before-any-real-use-0123456789
+  COOKIE_SECURE: "false"
+  REQUIRE_EMAIL_VERIFICATION: "false"   # no e-mail server in this local setup
+  STORAGE_BACKEND: local
+  LOCAL_STORAGE_PATH: /data/storage
+  PROCESSING_MODE: worker
+  PLATFORM_ADMIN_EMAILS: ${ADMIN_EMAIL:-}
+  # Optional: put your key in a file ".env" next to this file (ANTHROPIC_API_KEY=... or OPENAI_API_KEY=...)
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+  OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+  AI_PROVIDER: ${AI_PROVIDER:-auto}
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: local-postgres-admin
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+      - ./docker/db-init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U autocheck -d autocheck"]
+      interval: 3s
+      retries: 30
+
+  api:
+    build: ./backend
+    environment: *backend-env
+    volumes:
+      - storage:/data/storage
+    depends_on:
+      db: { condition: service_healthy }
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')\""]
+      interval: 5s
+      retries: 40
+
+  worker:
+    build: ./backend
+    command: ["python", "-m", "app.worker"]
+    environment: *backend-env
+    volumes:
+      - storage:/data/storage
+    depends_on:
+      api: { condition: service_healthy }
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        API_URL: http://api:8000
+    depends_on:
+      api: { condition: service_healthy }
+    ports:
+      - "127.0.0.1:3000:3000"
+
+volumes:
+  dbdata:
+  storage:
