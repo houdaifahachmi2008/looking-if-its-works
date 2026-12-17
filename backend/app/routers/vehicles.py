@@ -8,8 +8,9 @@ from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
+from ..ratelimit import client_ip
 from ..deps import (OrgContext, active_plan, enforce_ai_quota, enforce_vehicle_limit, get_org_context, require_feature,
-                    require_role)
+                    require_role, require_writable)
 from ..models import AIAnalysis, AuditLog, ComplianceFinding, ExtractedField, Vehicle, VehicleDocument
 from ..serializers import document_out, field_out, finding_out, iso, vehicle_out
 from ..services.events import audit, usage
@@ -130,7 +131,7 @@ def create_vehicle(body: VehicleIn, request: Request, ctx: OrgContext = Depends(
     v.confirmed_fields = [k for k, val in data.items() if val is not None]  # entered by a human
     ctx.db.add(v)
     ctx.db.flush()
-    audit(ctx.db, ctx.org_id, ctx.user.id, "vehicle.created", "vehicle", v.id, v.id, ip=request.client.host if request.client else None)
+    audit(ctx.db, ctx.org_id, ctx.user.id, "vehicle.created", "vehicle", v.id, v.id, ip=client_ip(request))
     ctx.db.commit()
     return vehicle_out(v)
 
@@ -146,10 +147,14 @@ def get_vehicle_detail(vehicle_id: str, ctx: OrgContext = Depends(get_org_contex
 
 
 @router.patch("/vehicles/{vehicle_id}")
-def update_vehicle(vehicle_id: str, body: VehicleIn, request: Request, ctx: OrgContext = Depends(get_org_context)):
+def update_vehicle(vehicle_id: str, body: VehicleIn, request: Request, ctx: OrgContext = Depends(require_writable)):
     v = get_vehicle(ctx, vehicle_id)
+    data = body.model_dump(exclude_unset=True)
+    # Re-activating a sold vehicle makes it count against the plan limit again (AUD-03).
+    if v.status == "sold" and data.get("status") not in (None, "sold") and not v.archived_at:
+        enforce_vehicle_limit(ctx)
     changes = {}
-    for k, new in body.model_dump(exclude_unset=True).items():
+    for k, new in data.items():
         old = getattr(v, k)
         if old != new:
             changes[k] = {"from": str(old) if old is not None else None, "to": str(new) if new is not None else None}
@@ -159,13 +164,13 @@ def update_vehicle(vehicle_id: str, body: VehicleIn, request: Request, ctx: OrgC
     v.confirmed_fields = sorted(set(v.confirmed_fields or []) | {k for k in changes if k in EDITABLE and k != "status"})
     if changes:
         audit(ctx.db, ctx.org_id, ctx.user.id, "vehicle.updated", "vehicle", v.id, v.id, {"changes": changes},
-              ip=request.client.host if request.client else None)
+              ip=client_ip(request))
     ctx.db.commit()
     return vehicle_out(v)
 
 
 @router.post("/vehicles/{vehicle_id}/archive")
-def archive(vehicle_id: str, ctx: OrgContext = Depends(get_org_context)):
+def archive(vehicle_id: str, ctx: OrgContext = Depends(require_writable)):
     v = get_vehicle(ctx, vehicle_id)
     v.archived_at = datetime.now(timezone.utc)
     audit(ctx.db, ctx.org_id, ctx.user.id, "vehicle.archived", "vehicle", v.id, v.id)
@@ -174,7 +179,7 @@ def archive(vehicle_id: str, ctx: OrgContext = Depends(get_org_context)):
 
 
 @router.post("/vehicles/{vehicle_id}/unarchive")
-def unarchive(vehicle_id: str, ctx: OrgContext = Depends(get_org_context)):
+def unarchive(vehicle_id: str, ctx: OrgContext = Depends(require_writable)):
     v = get_vehicle(ctx, vehicle_id)
     if v.status != "sold":
         enforce_vehicle_limit(ctx)
@@ -234,7 +239,7 @@ def _get_field(ctx: OrgContext, field_id: str) -> ExtractedField:
 
 
 @router.patch("/fields/{field_id}")
-def review_field(field_id: str, body: FieldReview, lang: str | None = None, ctx: OrgContext = Depends(get_org_context)):
+def review_field(field_id: str, body: FieldReview, lang: str | None = None, ctx: OrgContext = Depends(require_writable)):
     f = _get_field(ctx, field_id)
     before = f.verification_status
     if body.action == "correct":
@@ -263,7 +268,7 @@ class ApplyIn(BaseModel):
 
 
 @router.post("/fields/{field_id}/apply")
-def apply_field(field_id: str, body: ApplyIn, ctx: OrgContext = Depends(get_org_context)):
+def apply_field(field_id: str, body: ApplyIn, ctx: OrgContext = Depends(require_writable)):
     """Copy a reviewed extracted value into the vehicle record. Confirmed vehicle data is never overwritten
     without an explicit `force` from the user."""
     f = _get_field(ctx, field_id)
@@ -306,7 +311,7 @@ class ResolveIn(BaseModel):
 
 
 @router.post("/findings/{finding_id}/resolve")
-def resolve_finding(finding_id: str, body: ResolveIn, ctx: OrgContext = Depends(get_org_context)):
+def resolve_finding(finding_id: str, body: ResolveIn, ctx: OrgContext = Depends(require_writable)):
     f = ctx.db.scalars(select(ComplianceFinding).where(ComplianceFinding.id == finding_id,
                                                        ComplianceFinding.organisation_id == ctx.org_id)).first()
     if not f:

@@ -10,7 +10,8 @@ from ..config import get_settings
 from ..db import get_db, set_tenant
 from ..deps import get_current_user, get_subscription, subscription_is_usable
 from ..models import AuthToken, Invitation, Organisation, OrganisationMember, User
-from ..ratelimit import limit
+from .. import ratelimit
+from ..ratelimit import client_ip, limit
 from ..security import (create_access_token, hash_password, hash_token, new_opaque_token, validate_password_strength,
                         verify_password)
 from ..services import email as mailer
@@ -63,6 +64,9 @@ class ChangePasswordIn(BaseModel):
     new_password: str
 
 
+_DUMMY_HASH = hash_password("timing-equaliser-not-a-real-password")
+
+
 def _check_password(pw: str):
     if err := validate_password_strength(pw):
         raise HTTPException(422, err)
@@ -93,6 +97,13 @@ def _is_admin_email(email: str) -> bool:
     return email.lower() in [e.strip().lower() for e in get_settings().platform_admin_emails.split(",") if e.strip()]
 
 
+def _sync_admin(user: User) -> None:
+    """Platform-admin bootstrap by e-mail, but only once the inbox is proven. Note: removing an address from
+    PLATFORM_ADMIN_EMAILS does NOT revoke an existing grant; revoke it explicitly in the database."""
+    if _is_admin_email(user.email):
+        user.is_platform_admin = bool(user.email_verified_at)
+
+
 @router.post("/register", status_code=201)
 def register(body: RegisterIn, request: Request, db: Session = Depends(get_db)):
     limit(request, "register", 10, 3600)
@@ -102,7 +113,7 @@ def register(body: RegisterIn, request: Request, db: Session = Depends(get_db)):
     if db.scalar(select(func.count(User.id)).where(User.email == email)):
         raise HTTPException(409, "email_already_registered")
     user = User(email=email, password_hash=hash_password(body.password), full_name=body.full_name.strip(),
-                language=body.language, is_platform_admin=_is_admin_email(email))
+                language=body.language, is_platform_admin=False)  # granted only after e-mail verification (see _sync_admin)
     org = Organisation(name=body.organisation_name.strip(), default_language=body.language, email=email)
     db.add_all([user, org])
     db.flush()
@@ -120,6 +131,7 @@ def verify_email(body: TokenIn, db: Session = Depends(get_db)):
     set_tenant(db, None, bypass=True)
     user = _consume_token(db, body.token, "verify_email")
     user.email_verified_at = user.email_verified_at or datetime.now(timezone.utc)
+    _sync_admin(user)
     db.commit()
     return {"ok": True}
 
@@ -139,17 +151,21 @@ def resend_verification(request: Request, user: User = Depends(get_current_user)
 @router.post("/login")
 def login(body: LoginIn, request: Request, response: Response, db: Session = Depends(get_db)):
     limit(request, "login", 20, 900)
+    email = body.email.lower()
+    ratelimit.check_key("login_fail", email, 10, 900)  # per-account lockout against distributed guessing
     set_tenant(db, None, bypass=True)
-    user = db.scalars(select(User).where(User.email == body.email.lower())).first()
-    if not user or not user.is_active or not verify_password(body.password, user.password_hash):
+    user = db.scalars(select(User).where(User.email == email)).first()
+    # always run bcrypt, so response time does not reveal whether the account exists
+    password_ok = verify_password(body.password, user.password_hash if user else _DUMMY_HASH)
+    if not user or not user.is_active or not password_ok:
+        ratelimit.register_key("login_fail", email, 10, 900)
         raise HTTPException(401, "invalid_credentials")
     member = None
     if body.organisation_id:
         member = db.scalars(select(OrganisationMember).where(OrganisationMember.user_id == user.id,
                                                              OrganisationMember.organisation_id == body.organisation_id)).first()
     user.last_login_at = datetime.now(timezone.utc)
-    if _is_admin_email(user.email):
-        user.is_platform_admin = True
+    _sync_admin(user)
     db.commit()
     token = create_access_token(user.id, user.token_version, member.organisation_id if member else None)
     _set_cookie(response, token)

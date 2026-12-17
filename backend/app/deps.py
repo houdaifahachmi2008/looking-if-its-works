@@ -38,8 +38,12 @@ def get_current_user(request: Request, authorization: str | None = Header(defaul
         payload = decode_access_token(token)
     except jwt.PyJWTError:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "invalid_token")
+    try:
+        user_id = uuid.UUID(str(payload["sub"]))
+    except (KeyError, ValueError):
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "invalid_token")
     set_tenant(db, None, bypass=True)  # user lookup is not tenant-scoped
-    user = db.get(User, uuid.UUID(payload["sub"]))
+    user = db.get(User, user_id)
     if not user or not user.is_active or user.token_version != payload.get("tv"):
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "invalid_token")
     request.state.user = user
@@ -99,7 +103,7 @@ def require_role(minimum: str):
 
 
 def require_platform_admin(user: User = Depends(get_current_user), db: Session = Depends(get_db)) -> User:
-    if not user.is_platform_admin:
+    if not user.is_platform_admin or not user.email_verified_at:
         raise HTTPException(status.HTTP_403_FORBIDDEN, "platform_admin_required")
     set_tenant(db, None, bypass=True)
     return user
@@ -135,6 +139,13 @@ def require_feature(feature: str):
 
 
 def require_active_subscription(ctx: OrgContext = Depends(get_org_context)) -> OrgContext:
+    active_plan(ctx)
+    return ctx
+
+
+def require_writable(ctx: OrgContext = Depends(get_org_context)) -> OrgContext:
+    """Changes to vehicle files need a usable subscription. Reading, exporting (GDPR) and deleting data,
+    team management and billing stay available when a subscription lapses (AUD-04)."""
     active_plan(ctx)
     return ctx
 

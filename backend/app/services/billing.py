@@ -4,11 +4,12 @@ from datetime import datetime, timedelta, timezone
 
 import stripe
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from ..config import get_settings
 from ..models import Organisation, Plan, StripeEvent, Subscription
-from .events import audit, notify
+from .events import audit, notify, record_error
 
 STATUS_MAP = {"active": "active", "trialing": "trialing", "past_due": "past_due", "unpaid": "unpaid",
               "canceled": "canceled", "incomplete": "incomplete", "incomplete_expired": "canceled", "paused": "past_due"}
@@ -34,7 +35,16 @@ def start_trial(db: Session, org: Organisation, plan_code: str = "professional")
     return sub
 
 
+class UseBillingPortal(Exception):
+    pass
+
+
 def create_checkout(db: Session, org: Organisation, plan: Plan, user_email: str) -> str:
+    sub = db.scalars(select(Subscription).where(Subscription.organisation_id == org.id)).first()
+    if sub and sub.stripe_subscription_id and sub.status in ("active", "trialing", "past_due", "unpaid", "incomplete"):
+        # A second Checkout would create a second Stripe subscription (double billing). Plan changes and
+        # cancellations go through the Stripe customer portal, which updates the existing subscription (AUD-07).
+        raise UseBillingPortal()
     st = _stripe()
     if not plan.stripe_price_id:
         raise BillingNotConfigured("plan_has_no_stripe_price")
@@ -77,14 +87,23 @@ def _get(obj, key, default=None):
 
 
 def handle_event(db: Session, event) -> str:
-    """Process a verified Stripe event idempotently. Returns a short outcome string."""
+    """Process a verified Stripe event idempotently. Returns a short outcome string.
+
+    The event id is inserted FIRST inside the same transaction: a concurrent delivery of the same event
+    blocks on the primary key and then fails with IntegrityError, so an event is applied at most once."""
     if db.get(StripeEvent, event["id"]):
         return "duplicate"
     etype = event["type"]
+    db.add(StripeEvent(id=event["id"], type=etype))
+    try:
+        db.flush()
+    except IntegrityError:
+        db.rollback()
+        return "duplicate"
     obj = event["data"]["object"]
     outcome = "ignored"
     if etype in ("customer.subscription.created", "customer.subscription.updated", "customer.subscription.deleted"):
-        outcome = _sync_subscription(db, obj, deleted=etype.endswith("deleted"))
+        outcome = _sync_subscription(db, obj, deleted=etype.endswith("deleted"), created=_get(event, "created"))
     elif etype == "checkout.session.completed":
         org_id = _get(_get(obj, "metadata", {}), "organisation_id") or _get(obj, "client_reference_id")
         org = db.get(Organisation, org_id) if org_id else None
@@ -103,7 +122,6 @@ def handle_event(db: Session, event) -> str:
         if sub and sub.status in ("past_due", "unpaid", "incomplete"):
             sub.status = "active"
             outcome = "reactivated"
-    db.add(StripeEvent(id=event["id"], type=etype))
     db.commit()
     return outcome
 
@@ -115,7 +133,7 @@ def _sub_by_customer(db: Session, customer_id) -> Subscription | None:
     return db.scalars(select(Subscription).where(Subscription.organisation_id == org.id)).first() if org else None
 
 
-def _sync_subscription(db: Session, obj, deleted: bool) -> str:
+def _sync_subscription(db: Session, obj, deleted: bool, created: int | None = None) -> str:
     org_id = _get(_get(obj, "metadata", {}), "organisation_id")
     org = db.get(Organisation, org_id) if org_id else None
     if not org:
@@ -127,15 +145,26 @@ def _sync_subscription(db: Session, obj, deleted: bool) -> str:
     if items:
         price_id = _get(_get(items[0], "price", {}), "id")
     plan = db.scalars(select(Plan).where(Plan.stripe_price_id == price_id)).first() if price_id else None
-    if not plan:
+    if not plan and not price_id:
+        # metadata.plan_code is written at checkout and is NOT updated by plan changes made in the Billing
+        # Portal, so it is only trusted when the event carries no price at all.
         code = _get(_get(obj, "metadata", {}), "plan_code")
         plan = db.scalars(select(Plan).where(Plan.code == code)).first() if code else None
+    elif not plan:
+        # Unknown price (not configured in the admin panel): keep the current plan, make it visible.
+        record_error("billing", f"Stripe price {price_id} is not mapped to a plan", org.id,
+                     {"subscription": _get(obj, "id")})
     sub = db.scalars(select(Subscription).where(Subscription.organisation_id == org.id)).first()
     if not sub:
         if not plan:
             return "unknown_plan"
         sub = Subscription(organisation_id=org.id, plan_id=plan.id, status="incomplete")
         db.add(sub)
+    if created and sub.stripe_event_created and int(created) < sub.stripe_event_created \
+            and sub.stripe_subscription_id == _get(obj, "id"):
+        return "stale_event_ignored"  # an older event delivered after a newer one (AUD-08)
+    if created:
+        sub.stripe_event_created = int(created)
     if plan:
         sub.plan_id = plan.id
     sub.stripe_subscription_id = _get(obj, "id")

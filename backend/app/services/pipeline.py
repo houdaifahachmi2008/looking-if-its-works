@@ -205,7 +205,9 @@ def load_vehicle_inputs(db: Session, vehicle: Vehicle):
 
 
 def run_vehicle_analysis(db: Session, analysis: AIAnalysis) -> None:
-    vehicle = db.get(Vehicle, analysis.vehicle_id)
+    # Row lock: two workers analysing the same vehicle at once would otherwise both mark the old findings
+    # as not current and both insert a new set, leaving duplicate "current" findings (AUD-13).
+    vehicle = db.get(Vehicle, analysis.vehicle_id, with_for_update=True)
     if not vehicle or vehicle.deleted_at:
         raise ValueError("vehicle_not_found")
     org = db.get(Organisation, vehicle.organisation_id)
@@ -231,7 +233,8 @@ def run_vehicle_analysis(db: Session, analysis: AIAnalysis) -> None:
     for f in findings:
         counts[f.severity] += 1
         db.add(ComplianceFinding(organisation_id=org.id, vehicle_id=vehicle.id, analysis_id=analysis.id,
-                                 category="crosscheck", code=f.code, severity=f.severity, params=f.params,
+                                 category="crosscheck", code=f.code, severity=f.severity,
+                                 params={**f.params, "source_refs": f.source_refs} if f.source_refs else f.params,
                                  source_document_ids=f.source_document_ids, conflicting_values=f.conflicting_values))
     for rule, f in compliance_pairs:
         counts[f.severity] += 1
@@ -296,7 +299,7 @@ def claim_next() -> uuid.UUID | None:
                        .order_by(AIAnalysis.priority, AIAnalysis.created_at).limit(1).with_for_update(skip_locked=True)).first()
         if not a:
             return None
-        a.status = "running"
+        a.status, a.started_at = "running", now()  # started_at lets maintenance requeue it if the worker dies (AUD-15)
         db.commit()
         return a.id
 

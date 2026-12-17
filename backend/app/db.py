@@ -26,7 +26,11 @@ _SessionLocal = None
 def get_engine():
     global _engine, _SessionLocal
     if _engine is None:
-        _engine = create_engine(get_settings().database_url, pool_pre_ping=True)
+        s = get_settings()
+        # Connections per process = pool_size + max_overflow. Keep (workers x instances x that) below the
+        # database's max_connections, or put PgBouncer (transaction mode) in front.
+        _engine = create_engine(s.database_url, pool_pre_ping=True, pool_size=s.db_pool_size,
+                                max_overflow=s.db_max_overflow, pool_recycle=1800)
         _SessionLocal = sessionmaker(bind=_engine, autoflush=False, expire_on_commit=False)
     return _engine
 

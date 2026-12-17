@@ -95,18 +95,24 @@ def extract_with_claude(text: str, page_images: list[bytes], hint_filename: str)
         + ("Page images of the scanned document are attached above.\n" if page_images else "")
         + f"<document>\n{text[:180_000] if text else '(no machine-readable text; use the page images)'}\n</document>\n"
         "Extract the data according to the schema.")})
+    # Structured outputs via output_config.format. We call create() (not parse()) so stop_reason is checked
+    # BEFORE anything is parsed: parse() validates eagerly and would turn a refusal or a truncated reply
+    # into a pydantic ValidationError, hiding the real cause.
+    import anthropic
+    output_config = {"effort": s.anthropic_effort,
+                     "format": {"type": "json_schema", "schema": anthropic.transform_schema(AIExtraction)}}
     kwargs = dict(model=s.anthropic_model, max_tokens=16000, system=SYSTEM_PROMPT,
-                  messages=[{"role": "user", "content": content}], output_format=AIExtraction,
-                  output_config={"effort": s.anthropic_effort})
+                  messages=[{"role": "user", "content": content}], output_config=output_config)
     if s.ai_enable_fallbacks:
-        resp = client.beta.messages.parse(betas=["server-side-fallback-2026-07-01"], fallbacks="default", **kwargs)
+        resp = client.beta.messages.create(betas=["server-side-fallback-2026-07-01"], fallbacks="default", **kwargs)
     else:
-        resp = client.messages.parse(**kwargs)
+        resp = client.messages.create(**kwargs)
     if resp.stop_reason == "refusal":
         raise AIRefused("model_refused")
-    if resp.stop_reason == "max_tokens" or resp.parsed_output is None:
+    if resp.stop_reason == "max_tokens":
         raise ValueError("incomplete_model_output")
-    parsed = AIExtraction.model_validate(resp.parsed_output.model_dump())  # re-validate server side
+    raw = "".join(b.text for b in resp.content if b.type == "text")
+    parsed = AIExtraction.model_validate_json(raw)  # strict server-side validation of untrusted model output
     meta = {"model": resp.model, "input_tokens": resp.usage.input_tokens, "output_tokens": resp.usage.output_tokens,
             "redactions": redactions}
     return parsed, meta

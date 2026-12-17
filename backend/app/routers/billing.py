@@ -8,7 +8,8 @@ from ..db import get_db, set_tenant
 from ..deps import OrgContext, count_active_vehicles, get_org_context, get_subscription, require_role, subscription_is_usable
 from ..models import Plan
 from ..serializers import iso
-from ..services.billing import BillingNotConfigured, create_checkout, create_portal, handle_event, verify_webhook
+from ..services.billing import (BillingNotConfigured, UseBillingPortal, create_checkout, create_portal, handle_event,
+                                verify_webhook)
 from ..services.events import audit, record_error
 
 router = APIRouter(prefix="/api/billing", tags=["billing"])
@@ -49,6 +50,8 @@ def checkout(body: CheckoutIn, ctx: OrgContext = Depends(require_role("owner")))
         raise HTTPException(404, "plan_not_found")
     try:
         url = create_checkout(ctx.db, ctx.org, plan, ctx.user.email)
+    except UseBillingPortal:
+        raise HTTPException(409, "use_billing_portal")
     except BillingNotConfigured as e:
         raise HTTPException(503, str(e))
     audit(ctx.db, ctx.org_id, ctx.user.id, "billing.checkout_started", "plan", plan.id)

@@ -49,10 +49,30 @@ class Finding:
     params: dict = field(default_factory=dict)
     source_document_ids: list[str] = field(default_factory=list)
     conflicting_values: list[dict] = field(default_factory=list)
+    # exact locations the finding is based on: [{"document_id", "page", "field"}] (AUD-10)
+    source_refs: list[dict] = field(default_factory=list)
 
 
 def _source_name(doc_id: str, docs: dict[str, DocInfo]) -> str:
     return "vehicle_record" if doc_id == SOURCE_VEHICLE else docs[doc_id].name if doc_id in docs else doc_id
+
+
+def _loc(e: "FieldInfo", docs: dict[str, DocInfo]) -> str:
+    """Human-readable source incl. page, e.g. 'carpass.pdf p.1'."""
+    name = _source_name(e.document_id, docs)
+    return f"{name} p.{e.page}" if e.page and e.document_id != SOURCE_VEHICLE else name
+
+
+def _refs(entries) -> list[dict]:
+    out, seen = [], set()
+    for e in entries:
+        if e.document_id == SOURCE_VEHICLE:
+            continue
+        key = (e.document_id, e.page, e.field_name)
+        if key not in seen:
+            seen.add(key)
+            out.append({"document_id": e.document_id, "page": e.page, "field": e.field_name})
+    return out
 
 
 def run_crosscheck(vehicle: dict, docs: list[DocInfo], fields: list[FieldInfo], advanced: bool = True,
@@ -114,18 +134,19 @@ def run_crosscheck(vehicle: dict, docs: list[DocInfo], fields: list[FieldInfo], 
                 groups = {str(nums[0]): [e for g in groups.values() for e in g]}
         if len(groups) > 1:
             values_desc = ", ".join(
-                f"{_display(fname, k)} ({'; '.join(sorted({_source_name(e.document_id, doc_map) for e in g}))})"
+                f"{_display(fname, k)} ({'; '.join(sorted({_loc(e, doc_map) for e in g}))})"
                 for k, g in groups.items())
             findings.append(Finding(
                 "field_conflict", CONFLICT_SEVERITY.get(fname, "warning"), {"field": fname, "values": values_desc},
                 sorted({e.document_id for e in entries if e.document_id != SOURCE_VEHICLE}),
-                [{"value": _display(fname, k), "sources": sorted({_source_name(e.document_id, doc_map) for e in g}),
-                  "document_ids": sorted({e.document_id for e in g})} for k, g in groups.items()]))
+                [{"value": _display(fname, k), "sources": sorted({_loc(e, doc_map) for e in g}),
+                  "document_ids": sorted({e.document_id for e in g})} for k, g in groups.items()], _refs(entries)))
         elif len({e.document_id for e in entries}) >= 2:
             only = next(iter(groups))
             findings.append(Finding("field_consistent", "verified",
                                     {"field": fname, "count": len({e.document_id for e in entries}), "value": _display(fname, only)},
-                                    sorted({e.document_id for e in entries if e.document_id != SOURCE_VEHICLE})))
+                                    sorted({e.document_id for e in entries if e.document_id != SOURCE_VEHICLE}),
+                                    source_refs=_refs(entries)))
 
     # --- VIN validity
     all_vins = {e.normalized: e for e in by_field.get("vin", [])}
@@ -138,10 +159,10 @@ def run_crosscheck(vehicle: dict, docs: list[DocInfo], fields: list[FieldInfo], 
         issues = vin_issues(vin)
         if issues:
             findings.append(Finding("vin_invalid", "critical", {"vin": vin, "reason": ", ".join(issues)},
-                                    [] if e.document_id == SOURCE_VEHICLE else [e.document_id]))
+                                    [] if e.document_id == SOURCE_VEHICLE else [e.document_id], source_refs=_refs([e])))
         elif vin_check_digit_ok(vin) is False and advanced:
             findings.append(Finding("vin_check_digit", "info", {"vin": vin},
-                                    [] if e.document_id == SOURCE_VEHICLE else [e.document_id]))
+                                    [] if e.document_id == SOURCE_VEHICLE else [e.document_id], source_refs=_refs([e])))
 
     # --- mileage chronology
     findings.extend(_mileage_checks(vehicle, usable, doc_map))
@@ -153,7 +174,8 @@ def run_crosscheck(vehicle: dict, docs: list[DocInfo], fields: list[FieldInfo], 
         except ValueError:
             continue
         if d < today:
-            findings.append(Finding("inspection_expired", "warning", {"date": d.isoformat()}, [e.document_id]))
+            findings.append(Finding("inspection_expired", "warning", {"date": d.isoformat()}, [e.document_id],
+                                    source_refs=_refs([e])))
 
     # --- data quality
     unverified = [f for f in fields if f.verification_status == "unverified"]
@@ -163,7 +185,10 @@ def run_crosscheck(vehicle: dict, docs: list[DocInfo], fields: list[FieldInfo], 
     if weak:
         names = sorted({f.field_name for f in weak})
         findings.append(Finding("low_confidence_fields", "info", {"count": len(weak), "fields": ", ".join(names)},
-                                sorted({f.document_id for f in weak})))
+                                sorted({f.document_id for f in weak}), source_refs=_refs(weak)))
+    for f in findings:
+        if not f.source_refs and f.source_document_ids:
+            f.source_refs = [{"document_id": d, "page": None, "field": None} for d in f.source_document_ids]
     return findings
 
 
@@ -176,16 +201,38 @@ def _display(fname: str, norm: str) -> str:
 def _mileage_checks(vehicle: dict, fields: list[FieldInfo], doc_map: dict) -> list[Finding]:
     out: list[Finding] = []
     records: list[tuple[date, int, str]] = []
+    pages: dict[tuple[date, int, str], int | None] = {}
     for f in fields:
         if f.field_name == "mileage_record" and f.normalized and "|" in f.normalized:
             d, km = f.normalized.split("|")
-            records.append((date.fromisoformat(d), int(km), f.document_id))
-    # a stand-alone odometer reading on a dated document is also a record
-    doc_dates = {f.document_id: f.normalized for f in fields if f.field_name == "document_date" and f.normalized}
+            rec = (date.fromisoformat(d), int(km), f.document_id)
+            records.append(rec)
+            pages.setdefault(rec, f.page)
+    # a stand-alone odometer reading on a dated document is also a record; an inspection report is dated
+    # by its inspection date (AUD-11), other documents by their document date
+    doc_dates: dict[str, str] = {}
+    for f in fields:
+        if f.field_name == "inspection_date" and f.normalized:
+            doc_dates[f.document_id] = f.normalized
+    for f in fields:
+        if f.field_name == "document_date" and f.normalized:
+            doc_dates.setdefault(f.document_id, f.normalized)
     for f in fields:
         if f.field_name == "mileage_km" and f.normalized and f.document_id in doc_dates:
-            records.append((date.fromisoformat(doc_dates[f.document_id]), int(f.normalized), f.document_id))
+            try:
+                rec = (date.fromisoformat(doc_dates[f.document_id]), int(f.normalized), f.document_id)
+            except ValueError:
+                continue
+            records.append(rec)
+            pages.setdefault(rec, f.page)
     records = sorted(set(records))
+
+    def ref(rec) -> dict:
+        return {"document_id": rec[2], "page": pages.get(rec), "field": "mileage"}
+
+    def loc(rec) -> str:
+        name = _source_name(rec[2], doc_map)
+        return f"{name} p.{pages[rec]}" if pages.get(rec) else name
     if not records:
         out.append(Finding("no_mileage_evidence", "warning"))
         return out
@@ -201,7 +248,8 @@ def _mileage_checks(vehicle: dict, fields: list[FieldInfo], doc_map: dict) -> li
             out.append(Finding("mileage_same_date_conflict", "warning",
                                {"date": d.isoformat(), "values": ", ".join(f"{k:,} km".replace(",", ".") for k in sorted(kms))},
                                sorted(by_date_docs[d] - {SOURCE_VEHICLE}),
-                               [{"value": f"{k} km", "date": d.isoformat()} for k in sorted(kms)]))
+                               [{"value": f"{k} km", "date": d.isoformat()} for k in sorted(kms)],
+                               [ref(r) for r in records if r[0] == d]))
     max_so_far: tuple[date, int, str] | None = None
     for rec in records:
         d, km, doc = rec
@@ -212,8 +260,9 @@ def _mileage_checks(vehicle: dict, fields: list[FieldInfo], doc_map: dict) -> li
                 {"earlier_date": max_so_far[0].isoformat(), "earlier_km": _km(max_so_far[1]),
                  "later_date": d.isoformat(), "later_km": _km(km)},
                 sorted({max_so_far[2], doc} - {SOURCE_VEHICLE}),
-                [{"value": f"{max_so_far[1]} km", "date": max_so_far[0].isoformat(), "sources": [_source_name(max_so_far[2], doc_map)]},
-                 {"value": f"{km} km", "date": d.isoformat(), "sources": [_source_name(doc, doc_map)]}]))
+                [{"value": f"{max_so_far[1]} km", "date": max_so_far[0].isoformat(), "sources": [loc(max_so_far)]},
+                 {"value": f"{km} km", "date": d.isoformat(), "sources": [loc(rec)]}],
+                [ref(max_so_far), ref(rec)]))
         if not max_so_far or km > max_so_far[1]:
             max_so_far = rec
     vkm = vehicle.get("mileage_km")
@@ -224,9 +273,10 @@ def _mileage_checks(vehicle: dict, fields: list[FieldInfo], doc_map: dict) -> li
                            [max_so_far[2]],
                            [{"value": f"{vkm} km", "sources": ["vehicle_record"]},
                             {"value": f"{max_so_far[1]} km", "date": max_so_far[0].isoformat(),
-                             "sources": [_source_name(max_so_far[2], doc_map)]}]))
+                             "sources": [loc(max_so_far)]}], [ref(max_so_far)]))
     if not problems and len(records) >= 2:
-        out.append(Finding("mileage_consistent", "verified", {"count": len(records)}, sorted({r[2] for r in records})))
+        out.append(Finding("mileage_consistent", "verified", {"count": len(records)}, sorted({r[2] for r in records}),
+                           source_refs=[ref(r) for r in records]))
     return out
 
 

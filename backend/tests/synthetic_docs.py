@@ -36,9 +36,9 @@ def registration(vin=VIN, plate=PLATE, first_reg="12/03/2019", fuel="Diesel") ->
                  "Eigenaar: Jan Testpersoon, Teststraat 1, 9000 Gent", "Telefoon: 0475 12 34 56"])
 
 
-def inspection(valid_until="30/11/2027", km="91.000") -> bytes:
+def inspection(valid_until="30/11/2027", km="91.000", date="01/12/2026") -> bytes:
     return _pdf(["SYNTHETIC TEST DOCUMENT", "Keuringsbewijs - keuring verkoop tweedehandsvoertuig",
-                 "Datum keuring: 01/12/2026", f"Geldig tot: {valid_until}", f"Kilometerstand: {km} km",
+                 f"Datum keuring: {date}", f"Geldig tot: {valid_until}", f"Kilometerstand: {km} km",
                  f"Chassisnummer: {VIN}", "Resultaat: goedgekeurd"])
 
 

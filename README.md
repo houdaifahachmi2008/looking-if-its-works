@@ -72,6 +72,8 @@ cp .env.example .env.local
 
 - Backend: see `backend/.env.example`. It documents every variable: database, JWT, storage, Anthropic, OCR, processing mode, Stripe, SMTP, retention and platform admins.
 - Frontend: `frontend/.env.example` holds only `API_URL`, the backend URL used by the server-side proxy.
+  **`API_URL` is read when `next build` runs** (it is baked into the rewrite rules), so set it before building,
+  not only at runtime.
 
 Secrets (`JWT_SECRET`, `ANTHROPIC_API_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `SUPABASE_SERVICE_ROLE_KEY`, SMTP password) belong only in the backend environment.
 
@@ -110,7 +112,7 @@ cd backend && python -m pytest tests           # uses DATABASE_URL …/autocheck
 cd frontend && npx tsc --noEmit && npm run build
 ```
 
-The backend suite (48 tests) covers:
+The backend suite covers (see `docs/AUDIT_REPORT.md` for the pre-launch audit and its tests):
 
 - registration, verification, login, password reset and token revocation
 - tenant isolation at both API and RLS level, and role permissions
@@ -121,6 +123,14 @@ The backend suite (48 tests) covers:
 - the ad checker, contracts and PDF reports
 - Stripe webhook signature and idempotency, server-side plan limits and feature gates
 - admin access and rule versioning, GDPR export and deletion
+- audit regressions: a cross-tenant sweep over every id-taking route, CSRF, token tampering, malicious PDF
+  variants, Stripe plan changes / cancellation / out-of-order and concurrent duplicate webhooks, concurrent
+  cross-checks, worker resilience, rate limiting, production config validation
+- OCR accuracy on degraded synthetic scans (`pytest tests/test_ocr_accuracy.py -s` prints the table)
+- the exact Claude request produced by the real SDK, captured with a mock HTTP transport (not a live call)
+
+Load test data: `DATABASE_URL=…/autocheck_perf python -m scripts.perf_seed --garages 25 --vehicles 300`
+(synthetic; refuses to run unless the database name contains `perf` or `test`).
 
 All test documents are generated synthetically (`tests/synthetic_docs.py`). Do not use real customer documents without authorisation and a data-protection basis.
 
@@ -130,6 +140,21 @@ All test documents are generated synthetically (`tests/synthetic_docs.py`). Do n
 - **Backend → any container/VM host** (Fly.io, Render, Railway, Cloud Run, a VM, …):
   - Run `uvicorn app.main:app --host 0.0.0.0 --port 8000` behind HTTPS.
   - Set `ENVIRONMENT=production`, `COOKIE_SECURE=true`, a strong `JWT_SECRET` and `FRONTEND_URL`.
+    With `ENVIRONMENT=production` the API and worker refuse to start on an unsafe configuration
+    (default/short secret, insecure cookie, non-https URL, local storage, inline processing).
+  - Run the API with several processes, e.g. `uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 4`
+    (CPU-bound: one process served ~43 req/s, four ~108 req/s in the audit load test), and at least one
+    `python -m app.worker` (more can run in parallel; jobs are claimed with `SKIP LOCKED`).
+  - More than one API process/instance: set `REDIS_URL` so rate limits are shared, and size
+    `DB_POOL_SIZE`/`DB_MAX_OVERFLOW` so processes x instances x (pool + overflow) stays below Postgres
+    `max_connections` (or use PgBouncer in transaction mode).
+  - Set `TRUSTED_PROXY_HOPS` to the number of proxies that *append* to `X-Forwarded-For` (Vercel: 1).
+    Self-hosted `next start` does **not** append the client IP; put nginx/a load balancer in front of it
+    or rate limiting by IP can be bypassed with a forged header (per-account login lockout still applies).
+  - Backups: enable daily backups + point-in-time recovery (Supabase Pro PITR or `pg_basebackup` + WAL
+    archiving), back up the storage bucket separately, and test a restore before launch.
+  - Monitoring: errors are written to the `error_logs` table (admin panel). Add an external error tracker
+    and uptime check on `/api/health` before launch; alert on queued jobs older than 10 minutes.
   - Run `alembic upgrade head` on every release.
   - Install Tesseract with nld/fra/eng in the image.
 - **Worker:** a second process running `python -m app.worker`, with the same image and environment.

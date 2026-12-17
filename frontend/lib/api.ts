@@ -66,5 +66,10 @@ export const api = {
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   },
-  blobUrl: async (url: string) => URL.createObjectURL(await fetch(url, { headers: headers(), credentials: "same-origin" }).then(handle<Blob>)),
+  // `type` forces the blob's MIME type instead of trusting the response header, so a
+  // preview can only ever be rendered as the kind of file the backend validated.
+  blobUrl: async (url: string, type?: string) => {
+    const blob = await fetch(url, { headers: headers(), credentials: "same-origin" }).then(handle<Blob>);
+    return URL.createObjectURL(type ? new Blob([blob], { type }) : blob);
+  },
 };

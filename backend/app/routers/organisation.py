@@ -1,4 +1,5 @@
 import io
+import uuid
 import json
 import zipfile
 from datetime import datetime, timedelta, timezone
@@ -11,6 +12,7 @@ from sqlalchemy.orm import Session
 
 from ..config import get_settings
 from ..db import get_db, set_tenant
+from ..ratelimit import client_ip
 from ..deps import OrgContext, active_plan, enforce_member_limit, get_current_user, get_org_context, require_role
 from ..models import (Advertisement, AIAnalysis, AuditLog, ComplianceFinding, Contract, ExtractedField, Invitation,
                       Notification, Organisation, OrganisationMember, Subscription, UsageRecord, User, Vehicle,
@@ -70,7 +72,7 @@ def update_org(body: OrgUpdate, request: Request, ctx: OrgContext = Depends(requ
     for k, v in changes.items():
         setattr(ctx.org, k, v)
     audit(ctx.db, ctx.org_id, ctx.user.id, "organisation.updated", "organisation", ctx.org_id, details={"fields": list(changes)},
-          ip=request.client.host if request.client else None)
+          ip=client_ip(request))
     ctx.db.commit()
     return org_out(ctx.org)
 
@@ -151,7 +153,14 @@ def invite(body: InviteIn, ctx: OrgContext = Depends(require_role("admin"))):
 
 @router.delete("/invitations/{inv_id}")
 def revoke_invite(inv_id: str, ctx: OrgContext = Depends(require_role("admin"))):
-    ctx.db.execute(delete(Invitation).where(Invitation.id == inv_id, Invitation.organisation_id == ctx.org_id))
+    try:
+        iid = uuid.UUID(inv_id)
+    except ValueError:
+        raise HTTPException(404, "not_found")
+    res = ctx.db.execute(delete(Invitation).where(Invitation.id == iid, Invitation.organisation_id == ctx.org_id))
+    if not res.rowcount:
+        raise HTTPException(404, "not_found")
+    audit(ctx.db, ctx.org_id, ctx.user.id, "member.invitation_revoked", "invitation", iid)
     ctx.db.commit()
     return {"ok": True}
 

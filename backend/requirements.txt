@@ -16,3 +16,4 @@ pypdfium2>=4.30
 reportlab>=4.2
 httpx>=0.27
 pytest>=8
+redis>=5  # optional: shared rate limiting (REDIS_URL)

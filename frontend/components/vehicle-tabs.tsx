@@ -54,7 +54,7 @@ export function DocumentsTab({ vehicle, kind, onChanged }: { vehicle: Vehicle; k
     setMessages(msgs); setBusy(false); load(); onChanged();
   };
   const open = async (d: VehicleDocument) => {
-    try { setPreview({ doc: d, url: await api.blobUrl(`/api/documents/${d.id}/file`) }); } catch (e) { setMessages([{ tone: "critical", text: err(e) }]); }
+    try { setPreview({ doc: d, url: await api.blobUrl(`/api/documents/${d.id}/file`, d.mime_type) }); } catch (e) { setMessages([{ tone: "critical", text: err(e) }]); }
   };
   const setType = async (d: VehicleDocument, doc_type: string) => {
     try { await api.patch(`/api/documents/${d.id}`, { doc_type }); load(); onChanged(); } catch (e) { setMessages([{ tone: "critical", text: err(e) }]); }
@@ -100,8 +100,11 @@ export function DocumentsTab({ vehicle, kind, onChanged }: { vehicle: Vehicle; k
         </Table></Card>
       )}
       <Dialog open={!!preview} onOpenChange={(o) => { if (!o && preview) { URL.revokeObjectURL(preview.url); setPreview(null); } }} title={preview?.doc.original_filename ?? ""} className="max-w-4xl">
+        {/* PDFs cannot use sandbox="": Chromium refuses to render a PDF in a sandboxed frame.
+            Safety comes from upload validation instead (magic bytes, active content such as
+            JavaScript/launch actions rejected) and from the browser's isolated PDF viewer. */}
         {preview && (preview.doc.mime_type === "application/pdf"
-          ? <iframe src={preview.url} className="h-[75vh] w-full rounded border" title={preview.doc.original_filename} sandbox="" />
+          ? <iframe src={preview.url} className="h-[75vh] w-full rounded border" title={preview.doc.original_filename} />
           : <img src={preview.url} alt={preview.doc.original_filename} className="mx-auto max-h-[75vh]" />)}
       </Dialog>
       <Dialog open={!!versions} onOpenChange={(o) => !o && setVersions(null)} title="Versions">

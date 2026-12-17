@@ -58,9 +58,17 @@ def finding_out(f, lang: str, doc_names: dict[str, str] | None = None) -> dict:
     return {"id": str(f.id), "vehicle_id": str(f.vehicle_id), "category": f.category, "code": f.code, "severity": f.severity,
             "title": r["title"], "description": r["description"], "recommended_action": r["recommended_action"],
             "source_document_ids": f.source_document_ids or [], "source_names": names,
+            "source_refs": _source_refs(f, doc_names),
             "conflicting_values": f.conflicting_values or [], "origin": f.origin, "params": _public_params(f.params or {}),
             "is_current": f.is_current, "resolved_at": iso(f.resolved_at), "resolution_note": f.resolution_note,
             "advertisement_id": str(f.advertisement_id) if f.advertisement_id else None, "created_at": iso(f.created_at)}
+
+
+def _source_refs(f, doc_names: dict[str, str] | None) -> list[dict]:
+    """Document + page for every source of a finding (page None = the document as a whole)."""
+    refs = (f.params or {}).get("source_refs") or [{"document_id": str(d), "page": None, "field": None}
+                                                   for d in (f.source_document_ids or [])]
+    return [{**r, "document_name": (doc_names or {}).get(str(r["document_id"]), str(r["document_id"]))} for r in refs]
 
 
 def _public_params(p: dict) -> dict:

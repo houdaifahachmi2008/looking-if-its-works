@@ -7,12 +7,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from .config import get_settings
+from .config import get_settings, validate_production
 from .routers import admin, advertisements, auth, billing, contracts, dashboard, documents, organisation, vehicles
 from .services.events import record_error
 
 logging.basicConfig(level=logging.INFO)
 settings = get_settings()
+validate_production(settings)
 
 app = FastAPI(title="AutoCheck AI API", version="1.0.0",
               docs_url="/api/docs" if settings.environment != "production" else None, openapi_url="/api/openapi.json")

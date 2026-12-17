@@ -33,6 +33,7 @@ export interface Finding {
   id: string; vehicle_id: string; category: "crosscheck" | "compliance" | "advertisement"; code: string; severity: Severity;
   title: string; description: string; recommended_action: string; source_document_ids: string[]; source_names: string[];
   conflicting_values: { value: string; sources?: string[]; date?: string }[]; origin: string;
+  source_refs?: { document_id: string; document_name: string; page: number | null; field: string | null }[];
   params: { rule_code?: string; legal_source?: string; source_url?: string; effective_date?: string; review_date?: string; legal_review_status?: string; outcome?: string };
   resolved_at: string | null; resolution_note: string | null; created_at: string | null;
 }

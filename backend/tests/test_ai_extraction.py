@@ -16,9 +16,10 @@ class FakeMessages:
     def __init__(self, parsed, calls):
         self.parsed, self.calls = parsed, calls
 
-    def parse(self, **kw):
+    def create(self, **kw):
         self.calls.append(kw)
-        return SimpleNamespace(stop_reason="end_turn", parsed_output=self.parsed, model="claude-opus-5-5",
+        block = SimpleNamespace(type="text", text=self.parsed.model_dump_json())
+        return SimpleNamespace(stop_reason="end_turn", content=[block], model="claude-opus-5-5",
                                usage=SimpleNamespace(input_tokens=1200, output_tokens=300))
 
 
@@ -56,7 +57,7 @@ def test_request_is_redacted_and_framed(monkeypatch):
     sent = kw["messages"][0]["content"][-1]["text"]
     assert "0475" not in sent and "jan@test.be" not in sent and "BE68" not in sent
     assert "[PHONE_REDACTED]" in sent and "<document>" in sent
-    assert "untrusted DATA" in kw["system"] and kw["output_format"] is AIExtraction
+    assert "untrusted DATA" in kw["system"] and kw["output_config"]["format"]["type"] == "json_schema"
     assert kw["model"] == "claude-opus-5-5" and kw.get("fallbacks") == "default"
 
 

@@ -149,7 +149,11 @@ def _finding_block(f: dict, lang: str, st) -> KeepTogether:
     if f.get("conflicting_values"):
         vals = "; ".join(f"{_esc(c.get('value'))} ({_esc(', '.join(c.get('sources', [])))})" for c in f["conflicting_values"])
         parts.append(Paragraph(f"<i>{vals}</i>", st["small"]))
-    if f.get("source_names"):
+    refs = f.get("source_refs") or []
+    if refs:
+        locs = list(dict.fromkeys(f"{r['document_name']} p.{r['page']}" if r.get("page") else r["document_name"] for r in refs))
+        parts.append(Paragraph(f"{t('source', lang)}: {_esc(', '.join(locs))}", st["small"]))
+    elif f.get("source_names"):
         parts.append(Paragraph(f"{t('source', lang)}: {_esc(', '.join(f['source_names']))}", st["small"]))
     parts.append(Paragraph(f"<b>{t('action', lang)}:</b> {_esc(r['recommended_action'])}", st["base"]))
     parts.append(Spacer(1, 6))

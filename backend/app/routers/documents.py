@@ -7,7 +7,7 @@ from pydantic import BaseModel
 from sqlalchemy import func, or_, select
 
 from ..config import get_settings
-from ..deps import OrgContext, enforce_ai_quota, get_org_context, require_feature, require_role
+from ..deps import OrgContext, enforce_ai_quota, get_org_context, require_feature, require_role, require_writable
 from ..models import AIAnalysis, Vehicle, VehicleDocument
 from ..serializers import document_out, iso
 from ..services.events import audit, usage
@@ -166,7 +166,7 @@ class DocPatch(BaseModel):
 
 
 @router.patch("/documents/{doc_id}")
-def set_doc_type(doc_id: str, body: DocPatch, lang: str | None = None, ctx: OrgContext = Depends(get_org_context)):
+def set_doc_type(doc_id: str, body: DocPatch, lang: str | None = None, ctx: OrgContext = Depends(require_writable)):
     if body.doc_type not in DOC_TYPES:
         raise HTTPException(422, "invalid_doc_type")
     d = get_document(ctx, doc_id)

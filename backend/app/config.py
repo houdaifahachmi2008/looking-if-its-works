@@ -17,7 +17,7 @@ class Settings(BaseSettings):
     database_url: str = "postgresql+psycopg://autocheck:autocheck@localhost:5432/autocheck"
 
     # Auth
-    jwt_secret: str = Field(default="dev-only-change-me-dev-only-change-me", min_length=32)
+    jwt_secret: str = Field(default="dev-only-change-me-dev-only-change-me", min_length=32)  # = DEFAULT_JWT_SECRET
     jwt_ttl_minutes: int = 60 * 12
     session_cookie_name: str = "ac_session"
     cookie_secure: bool = False
@@ -64,8 +64,19 @@ class Settings(BaseSettings):
     document_retention_days_after_sale: int = 365 * 7
     trial_days: int = 14
 
-    # Platform admins bootstrapped by email (comma-separated)
+    # Platform admins bootstrapped by email (comma-separated); granted only after e-mail verification
     platform_admin_emails: str = ""
+
+    # Number of trusted proxy hops whose X-Forwarded-For entries are believed. 0 = use the TCP peer address.
+    # IMPORTANT: a self-hosted `next start` forwards X-Forwarded-For unchanged (it does not append the client IP),
+    # so the header is only trustworthy when an edge in front of Next sets it: Vercel (overwrites it with the
+    # real client IP) -> 1; nginx/load balancer appending $remote_addr in front of Next -> 1. Used for rate
+    # limiting and audit IPs. Per-account login lockout does not depend on this.
+    trusted_proxy_hops: int = 0
+    # Shared rate-limit store for multi-instance deployments (e.g. redis://localhost:6379/0). Empty = in-process.
+    redis_url: str = ""
+    db_pool_size: int = 5
+    db_max_overflow: int = 5
 
     @property
     def ai_enabled(self) -> bool:
@@ -74,6 +85,28 @@ class Settings(BaseSettings):
     @property
     def stripe_enabled(self) -> bool:
         return bool(self.stripe_secret_key)
+
+
+DEFAULT_JWT_SECRET = "dev-only-change-me-dev-only-change-me"
+
+
+def validate_production(s: "Settings") -> None:
+    """Refuse to run a production process with development defaults (AUD-12)."""
+    if s.environment != "production":
+        return
+    problems = []
+    if s.jwt_secret == DEFAULT_JWT_SECRET or "change-me" in s.jwt_secret or len(s.jwt_secret) < 32:
+        problems.append("JWT_SECRET must be a unique random value of at least 32 characters")
+    if not s.cookie_secure:
+        problems.append("COOKIE_SECURE must be true (HTTPS only)")
+    if not s.frontend_url.startswith("https://"):
+        problems.append("FRONTEND_URL must use https://")
+    if s.storage_backend == "local":
+        problems.append("STORAGE_BACKEND=local is for development only (use supabase / object storage)")
+    if s.processing_mode == "inline":
+        problems.append("PROCESSING_MODE=inline is for tests only (run the worker)")
+    if problems:
+        raise RuntimeError("Insecure production configuration: " + "; ".join(problems))
 
 
 @lru_cache

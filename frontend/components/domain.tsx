@@ -59,7 +59,9 @@ export function FindingCard({ f, onResolve }: { f: Finding; onResolve?: (f: Find
           ))}
         </div>
       )}
-      {f.source_names.length > 0 && <p className="mt-2 text-xs text-slate-500">{t("source")}: {f.source_names.join(", ")}</p>}
+      {(f.source_refs?.length ?? 0) > 0
+        ? <p className="mt-2 text-xs text-slate-500">{t("source")}: {Array.from(new Set(f.source_refs!.map((r) => r.page ? `${r.document_name} (${t("page").toLowerCase()} ${r.page})` : r.document_name))).join(", ")}</p>
+        : f.source_names.length > 0 && <p className="mt-2 text-xs text-slate-500">{t("source")}: {f.source_names.join(", ")}</p>}
       {f.severity !== "verified" && f.recommended_action && <p className="mt-2 text-sm"><span className="font-medium text-slate-900">{t("recommended_action")}: </span><span className="text-slate-700">{f.recommended_action}</span></p>}
       {f.params.legal_source && (
         <p className="mt-2 text-xs text-slate-500">

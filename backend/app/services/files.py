@@ -14,6 +14,42 @@ Image.MAX_IMAGE_PIXELS = 60_000_000  # decompression-bomb guard
 
 ALLOWED = {"pdf": "application/pdf", "png": "image/png", "jpg": "image/jpeg"}
 PDF_ACTIVE_CONTENT = [b"/JavaScript", b"/JS ", b"/Launch", b"/EmbeddedFile", b"/RichMedia", b"/XFA"]
+# Checked on the parsed object graph (names are #-unescaped and object streams decompressed by pypdf),
+# so obfuscated variants such as /J#61vaScript are caught too.
+_BAD_KEYS = {"/JS", "/JavaScript", "/Launch", "/EmbeddedFile", "/EmbeddedFiles", "/RichMedia", "/XFA", "/AA"}
+_BAD_ACTIONS = {"/JavaScript", "/Launch", "/ImportData", "/SubmitForm", "/Rendition", "/GoToE", "/RichMediaExecute"}
+_MAX_NODES = 50_000
+
+
+def _has_active_content(reader) -> bool:
+    from pypdf.generic import ArrayObject, DictionaryObject, IndirectObject
+    stack, seen, n = [reader.trailer], set(), 0
+    while stack:
+        obj = stack.pop()
+        if isinstance(obj, IndirectObject):
+            key = (obj.idnum, obj.generation)
+            if key in seen:
+                continue
+            seen.add(key)
+            try:
+                obj = obj.get_object()
+            except Exception:
+                continue
+        n += 1
+        if n > _MAX_NODES:
+            return True  # refuse pathological files rather than scanning forever
+        if isinstance(obj, DictionaryObject):
+            for k, v in obj.items():
+                if k in _BAD_KEYS:
+                    return True
+                if k == "/S" and str(v) in _BAD_ACTIONS:
+                    return True
+                if k in ("/Parent", "/P"):  # back-references: already reachable from the root
+                    continue
+                stack.append(v)
+        elif isinstance(obj, ArrayObject):
+            stack.extend(obj)
+    return False
 
 
 class FileRejected(Exception):
@@ -67,6 +103,8 @@ def validate_upload(data: bytes, filename: str, allow_images: bool = True) -> Va
             if reader.is_encrypted:
                 raise FileRejected("pdf_encrypted")
             page_count = len(reader.pages)
+            if _has_active_content(reader):
+                raise FileRejected("pdf_active_content")
         except FileRejected:
             raise
         except Exception:
