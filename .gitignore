@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+backend/.env
+backend/storage/
+backend/dev_outbox.log
+# Node
+frontend/node_modules/
+frontend/.next/
+frontend/.env*.local
+frontend/.env
+frontend/next-env.d.ts
+# misc
+.DS_Store
+*.log
+frontend/tsconfig.tsbuildinfo

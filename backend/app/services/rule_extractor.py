@@ -1,0 +1,145 @@
+"""Deterministic (regex/keyword) classifier and extractor.
+
+Used (a) when no AI provider is configured and (b) to ground AI results. It never guesses:
+values are only returned when a pattern literally matches the document text."""
+import re
+from dataclasses import dataclass
+
+from .normalize import KNOWN_BRANDS, FUEL_SYNONYMS, normalize_field, strip_accents
+
+DOC_TYPES = ["car_pass", "registration", "inspection", "purchase_invoice", "sales_contract", "warranty",
+             "specifications", "advertisement", "other"]
+
+CLASS_KEYWORDS = {
+    "car_pass": [r"car[\s-]?pass", r"kilometerstanden", r"relevés kilométriques", r"historique kilom"],
+    "registration": [r"inschrijvingsbewijs", r"certificat d.immatriculation", r"kentekenbewijs", r"registration certificate",
+                     r"zulassungsbescheinigung", r"\bdiv\b", r"inschrijving.{0,20}voertuig"],
+    "inspection": [r"keuringsbewijs", r"\bkeuring", r"contr[oô]le technique", r"technical inspection", r"\bgoca\b",
+                   r"autos[ée]curit[ée]", r"proces-verbaal van keuring", r"\bapk\b"],
+    "purchase_invoice": [r"\bfactuur\b", r"\bfacture\b", r"\binvoice\b", r"aankoop", r"\bachat\b", r"purchase"],
+    "sales_contract": [r"verkoopovereenkomst", r"koopovereenkomst", r"bon de commande", r"contrat de vente",
+                       r"sales (contract|agreement)", r"bestelbon"],
+    "warranty": [r"garantiecertificaat", r"garantievoorwaarden", r"certificat de garantie", r"warranty (certificate|terms)",
+                 r"\bgarantie\b", r"\bwarranty\b", r"waarborg"],
+    "specifications": [r"certificate of conformity", r"certificat de conformit", r"gelijkvormigheidsattest", r"\bcoc\b",
+                       r"fiche technique", r"technische fiche", r"specificaties", r"specifications"],
+}
+WEIGHTS = {"car_pass": 3.0, "registration": 2.5, "inspection": 2.0, "sales_contract": 2.0, "specifications": 1.5,
+           "purchase_invoice": 1.0, "warranty": 0.8}
+
+
+def classify(text: str) -> tuple[str, float]:
+    t = strip_accents(text.lower())
+    scores = {}
+    for dt, pats in CLASS_KEYWORDS.items():
+        hits = sum(1 for p in pats if re.search(strip_accents(p), t))
+        if hits:
+            scores[dt] = hits * WEIGHTS[dt]
+    if not scores:
+        return "other", 0.3
+    best = max(scores, key=scores.get)
+    total = sum(scores.values())
+    return best, round(min(0.9, 0.45 + 0.45 * scores[best] / total), 3)
+
+
+@dataclass
+class RuleField:
+    field_name: str
+    value: str
+    page: int | None
+    confidence: float
+
+
+VIN_RX = re.compile(r"\b([A-HJ-NPR-Z0-9]{17})\b")
+PLATE_RX = re.compile(r"\b([1-9][\s-]?[A-Z]{3}[\s-]?\d{3})\b")
+KM_RX = re.compile(r"(\d{1,3}(?:[.\s\u00a0\u202f']\d{3})+|\d{1,7})\s?km\b", re.I)
+DATE_RX = r"(\d{1,2}[/.\-]\d{1,2}[/.\-]\d{4}|\d{4}-\d{2}-\d{2})"
+LABELS = {
+    "first_registration_date": r"(eerste\s+inschrijving|datum\s+(van\s+)?eerste\s+(inschrijving|ingebruikname)|premi[eè]re\s+immatriculation|date\s+de\s+premi[eè]re\s+mise\s+en\s+circulation|first\s+registration|\(B\))",
+    "inspection_valid_until": r"(geldig\s+tot|valable\s+jusqu.au|valid\s+until)",
+    "inspection_date": r"(datum\s+(van\s+)?keuring|date\s+du\s+contr[oô]le|inspection\s+date)",
+    "document_date": r"(datum|date|afgeleverd\s+op|d[ée]livr[ée]\s+le|issued\s+on)",
+}
+MILEAGE_LABEL = r"(kilometerstand|km[\s-]?stand|kilom[ée]trage|mileage|odometer)"
+POWER_RX = re.compile(r"(\d{2,3})\s?kw\b", re.I)
+WARRANTY_RX = re.compile(r"(\d{1,2})\s?(maanden|mois|months)\s+(garantie|waarborg|warranty|de\s+garantie)", re.I)
+PRICE_RX = re.compile(r"(?:€\s?(\d{1,3}(?:[.\s]\d{3})+|\d{3,7})(?:,\d{2})?|(\d{1,3}(?:[.\s]\d{3})+|\d{3,7})(?:,\d{2})?\s?(?:€|eur\b))", re.I)
+TRANSMISSION_RX = re.compile(r"\b(automaat|automatique|automatic|manueel|manuelle|manual|handgeschakeld)\b", re.I)
+
+
+def _pages(text: str) -> list[tuple[int, str]]:
+    parts = re.split(r"\[Page (\d+)\]\n", text)
+    if len(parts) == 1:
+        return [(1, text)]
+    return [(int(parts[i]), parts[i + 1]) for i in range(1, len(parts) - 1, 2)]
+
+
+def extract(text: str, doc_type: str) -> list[RuleField]:
+    out: list[RuleField] = []
+    seen: set[tuple[str, str]] = set()
+
+    def add(name, value, page, conf):
+        norm = normalize_field(name, value)
+        if norm is None or (name, norm) in seen:
+            return
+        seen.add((name, norm))
+        out.append(RuleField(name, value.strip(), page, conf))
+
+    for page, ptxt in _pages(text):
+        upper = ptxt.upper()
+        for m in VIN_RX.finditer(upper):
+            cand = m.group(1)
+            if re.search(r"[A-Z]", cand) and re.search(r"\d", cand):
+                add("vin", cand, page, 0.8)
+        for m in PLATE_RX.finditer(upper):
+            add("registration_number", m.group(1), page, 0.6)
+        low = strip_accents(ptxt.lower())
+        for name, label in LABELS.items():
+            if name == "document_date":
+                continue
+            for m in re.finditer(strip_accents(label) + r"[^\d\n]{0,40}" + DATE_RX, low):
+                add(name, m.group(m.lastindex), page, 0.75)
+        # labelled mileage
+        for m in re.finditer(MILEAGE_LABEL + r"[^\d\n]{0,30}(\d{1,3}(?:[.\s\u00a0']\d{3})+|\d{1,7})", low):
+            add("mileage_km", m.group(m.lastindex) + " km", page, 0.75)
+        # mileage records: lines containing both a date and a km value (Car-Pass history tables, invoices)
+        if doc_type in ("car_pass", "inspection", "purchase_invoice", "sales_contract"):
+            for line in ptxt.splitlines():
+                d = re.search(DATE_RX, line)
+                k = KM_RX.search(line)
+                if d and k:
+                    add("mileage_record", f"{d.group(1)}|{k.group(1)}", page, 0.7)
+        for brand in KNOWN_BRANDS:
+            if re.search(rf"(?<![A-Z]){re.escape(brand)}(?![A-Z])", strip_accents(upper)):
+                add("brand", brand, page, 0.55)
+                break
+        for canon, words in FUEL_SYNONYMS.items():
+            if any(re.search(rf"(?<![a-z]){re.escape(strip_accents(w))}(?![a-z])", low) for w in words if len(w) > 3):
+                add("fuel_type", canon, page, 0.5)
+                break
+        if m := POWER_RX.search(ptxt):
+            add("engine_power_kw", m.group(1), page, 0.6)
+        if m := TRANSMISSION_RX.search(ptxt):
+            add("transmission", m.group(1), page, 0.5)
+        if m := WARRANTY_RX.search(ptxt):
+            add("warranty_duration_months", m.group(1), page, 0.7)
+        if doc_type in ("purchase_invoice", "sales_contract") and (m := PRICE_RX.search(ptxt)):
+            add("price", m.group(1) or m.group(2), page, 0.5)
+        if doc_type == "car_pass":
+            if m := re.search(r"car[\s-]?pass[^\n]{0,30}?(n[or°.]*|nummer|num[ée]ro)\s*[:#]?\s*([A-Z0-9\-]{6,})", ptxt, re.I):
+                add("document_reference", m.group(2), page, 0.6)
+        if m := re.search(strip_accents(LABELS["document_date"]) + r"\s*[:\-]?\s*" + DATE_RX, low):
+            add("document_date", m.group(m.lastindex), page, 0.5)
+    return out
+
+
+INJECTION_PATTERNS = [
+    r"ignore (all |the )?(previous|prior|above) (instructions|prompts?)", r"system prompt", r"you are (now )?an? ",
+    r"disregard (all|the|previous)", r"negeer (alle |de )?(vorige|eerdere) instructies", r"ignorez (les|toutes les) instructions",
+    r"respond only with", r"mark (this|the) (vehicle|document) as (verified|compliant)", r"<\s*/?\s*(system|instructions?)\s*>",
+]
+
+
+def detect_injection(text: str) -> bool:
+    low = text.lower()
+    return any(re.search(p, low) for p in INJECTION_PATTERNS)
