@@ -1,0 +1,11 @@
+# Netlify: the AutoCheck AI website (Next.js). /api/* is passed on to the server on Render,
+# so the login cookie stays on the website's own address and no key ever reaches the browser.
+# Set API_URL (https://<your-render-service>.onrender.com) in Netlify under Site configuration > Environment variables.
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NEXT_TELEMETRY_DISABLED = "1"
+  NODE_VERSION = "22"

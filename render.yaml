@@ -1,0 +1,45 @@
+# Render blueprint: the AutoCheck AI server (API + worker + OCR in one container).
+# Database and file storage are on Supabase (EU). The website itself is on Netlify (see netlify.toml).
+# Secrets are NOT in this file: fill them in the Render dashboard when Render asks (sync: false).
+services:
+  - type: web
+    name: autocheck-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerCommand: ./start-all.sh
+    healthCheckPath: /api/health
+    autoDeploy: false
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: STORAGE_BACKEND
+        value: supabase
+      - key: SUPABASE_BUCKET
+        value: vehicle-documents
+      - key: PROCESSING_MODE
+        value: worker
+      - key: PILOT_MODE
+        value: "true"
+      - key: REQUIRE_EMAIL_VERIFICATION
+        value: "false"
+      - key: FRONTEND_URL          # https://<your-site>.netlify.app
+        sync: false
+      - key: DATABASE_URL          # postgresql+psycopg://autocheck_app.<ref>:<password>@<pooler-host>:5432/postgres
+        sync: false
+      - key: SUPABASE_URL          # https://<ref>.supabase.co
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: PILOT_SIGNUP_CODES    # e.g. DEMO-7Q4X=Demo garage  (only people with a code can sign up)
+        sync: false
+      - key: PLATFORM_ADMIN_EMAILS
+        sync: false
+      - key: ANTHROPIC_API_KEY     # optional
+        sync: false
