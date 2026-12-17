@@ -38,3 +38,17 @@ Let op: de gratis server van Render **slaapt** na 15 minuten zonder bezoek. Het 
 ## Inloggen
 Open het Netlify-adres, klik **Registreren** en gebruik je aanmeldcode.
 Zonder code kan niemand een account maken.
+
+## Huidige demo (december 2026)
+- Website: https://autocheck-ai-9d515c.netlify.app
+- Server: https://autocheck-api-hvgs.onrender.com (Render, Frankfurt, gratis)
+- Database + opslag: Supabase project `autocheck-ai` (Frankfurt)
+- Getest met nep-dossier D04: upload, opslag, controle (VIN-fout gevonden), rapport, inloggen via de website.
+
+## Website opnieuw online zetten (technisch)
+De Next.js-hulp van Netlify zet de bestanden tijdens de build tijdelijk om. Bij een aparte build + upload:
+```
+API_URL=https://autocheck-api-hvgs.onrender.com netlify build --offline --context production
+netlify deploy --prod --no-build --dir frontend/.netlify/static
+```
+(Een build op Netlify zelf, gekoppeld aan GitHub, heeft dit niet nodig.)
