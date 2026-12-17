@@ -33,22 +33,111 @@ def overview(admin: User = Depends(require_platform_admin), db=Depends(get_db)):
 
 
 @router.get("/organisations")
-def organisations(q: str | None = None, admin: User = Depends(require_platform_admin), db=Depends(get_db)):
+def organisations(q: str | None = None, pilot: bool | None = None, admin: User = Depends(require_platform_admin),
+                  db=Depends(get_db)):
     query = select(Organisation)
     if q:
         query = query.where(Organisation.name.ilike(f"%{q}%"))
+    if pilot is not None:
+        query = query.where(Organisation.is_pilot.is_(pilot))
     rows = db.scalars(query.order_by(Organisation.created_at.desc()).limit(500)).all()
     out = []
     for o in rows:
         sub = db.scalars(select(Subscription).where(Subscription.organisation_id == o.id)).first()
         out.append({"id": str(o.id), "name": o.name, "enterprise_number": o.enterprise_number, "city": o.city,
-                    "created_at": iso(o.created_at),
+                    "created_at": iso(o.created_at), "is_pilot": o.is_pilot, "pilot_label": o.pilot_label,
+                    "pilot_ends_at": iso(o.pilot_ends_at),
                     "members": db.scalar(select(func.count(OrganisationMember.id)).where(OrganisationMember.organisation_id == o.id)),
                     "vehicles": db.scalar(select(func.count(Vehicle.id)).where(Vehicle.organisation_id == o.id, Vehicle.deleted_at.is_(None))),
                     "documents": db.scalar(select(func.count(VehicleDocument.id)).where(VehicleDocument.organisation_id == o.id)),
                     "subscription": {"id": str(sub.id), "status": sub.status, "plan_code": sub.plan.code,
                                      "trial_ends_at": iso(sub.trial_ends_at), "current_period_end": iso(sub.current_period_end)} if sub else None})
     return out
+
+
+class PilotPatch(BaseModel):
+    is_pilot: bool
+    pilot_label: str | None = Field(default=None, max_length=80)
+    pilot_ends_at: datetime | None = None
+
+
+@router.patch("/organisations/{org_id}/pilot")
+def set_pilot(org_id: str, body: PilotPatch, admin: User = Depends(require_platform_admin), db=Depends(get_db)):
+    """Make an organisation a pilot account (pilot plan, active until the end date, never billed) or end it
+    (back to a normal Professional trial, so the garage can subscribe)."""
+    from ..config import get_settings
+    o = db.get(Organisation, org_id)
+    sub = db.scalars(select(Subscription).where(Subscription.organisation_id == org_id)).first() if o else None
+    if not o or not sub:
+        raise HTTPException(404, "not_found")
+    now = datetime.now(timezone.utc)
+    if body.is_pilot:
+        if o.stripe_customer_id and sub.status in ("active", "past_due") and sub.stripe_subscription_id:
+            raise HTTPException(409, "has_paid_subscription")
+        o.is_pilot = True
+        o.pilot_label = body.pilot_label or o.pilot_label or o.name
+        o.pilot_ends_at = body.pilot_ends_at or o.pilot_ends_at or now + timedelta(days=get_settings().pilot_duration_days)
+        sub.plan_id = db.scalars(select(Plan).where(Plan.code == "pilot")).one().id
+        sub.status, sub.current_period_end, sub.trial_ends_at, sub.grace_until = "active", o.pilot_ends_at, None, None
+    else:
+        o.is_pilot, o.pilot_ends_at = False, None
+        sub.plan_id = db.scalars(select(Plan).where(Plan.code == "professional")).one().id
+        sub.status, sub.current_period_end = "trialing", None
+        sub.trial_ends_at = now + timedelta(days=get_settings().trial_days)
+    audit(db, o.id, admin.id, "admin.pilot_updated", "organisation", o.id, details=body.model_dump(mode="json"))
+    db.commit()
+    return {"ok": True, "is_pilot": o.is_pilot, "pilot_ends_at": iso(o.pilot_ends_at)}
+
+
+@router.get("/pilot")
+def pilot_overview(admin: User = Depends(require_platform_admin), db=Depends(get_db)):
+    """Usage of every pilot account against its limits. Counts only - no document contents."""
+    from ..deps import ai_calls_this_month, count_active_vehicles
+    now = datetime.now(timezone.utc)
+    week = now - timedelta(days=7)
+    out = []
+    for o in db.scalars(select(Organisation).where(Organisation.is_pilot.is_(True)).order_by(Organisation.created_at)):
+        sub = db.scalars(select(Subscription).where(Subscription.organisation_id == o.id)).first()
+        plan = sub.plan if sub else None
+        out.append({
+            "id": str(o.id), "name": o.name, "pilot_label": o.pilot_label, "created_at": iso(o.created_at),
+            "pilot_ends_at": iso(o.pilot_ends_at),
+            "days_left": (o.pilot_ends_at - now).days if o.pilot_ends_at else None,
+            "members": db.scalar(select(func.count(OrganisationMember.id)).where(OrganisationMember.organisation_id == o.id)),
+            "max_members": plan.max_members if plan else None,
+            "active_vehicles": count_active_vehicles(db, o.id), "max_active_vehicles": plan.max_active_vehicles if plan else None,
+            "ai_calls_this_month": ai_calls_this_month(db, o.id),
+            "max_ai_per_month": plan.max_ai_analyses_per_month if plan else None,
+            "documents_total": db.scalar(select(func.count(VehicleDocument.id)).where(VehicleDocument.organisation_id == o.id)),
+            "documents_last_7d": db.scalar(select(func.count(VehicleDocument.id)).where(
+                VehicleDocument.organisation_id == o.id, VehicleDocument.created_at >= week)),
+            "failed_jobs_last_7d": db.scalar(select(func.count(AIAnalysis.id)).where(
+                AIAnalysis.organisation_id == o.id, AIAnalysis.status == "failed", AIAnalysis.created_at >= week)),
+            "errors_last_7d": db.scalar(select(func.count(ErrorLog.id)).where(
+                ErrorLog.organisation_id == o.id, ErrorLog.created_at >= week)),
+            "last_activity_at": iso(db.scalar(select(func.max(AuditLog.created_at)).where(AuditLog.organisation_id == o.id))),
+            "subscription_status": sub.status if sub else None,
+        })
+    return out
+
+
+@router.get("/health")
+def admin_health(admin: User = Depends(require_platform_admin), db=Depends(get_db)):
+    """Configuration and processing health (moved here from the public /api/health, AUD-33)."""
+    from ..config import get_settings
+    from ..monitoring import _state, oldest_queued_job_age_minutes
+    from ..services.text_extraction import ocr_available
+    s = get_settings()
+    age = oldest_queued_job_age_minutes(db)
+    return {"ai_configured": s.ai_enabled, "ai_model": s.anthropic_model, "ai_send_page_images": s.ai_send_page_images,
+            "ai_redact_pii": s.ai_redact_pii, "ocr_available": ocr_available(), "stripe_configured": s.stripe_enabled,
+            "storage": s.storage_backend, "processing_mode": s.processing_mode,
+            "error_monitoring": _state["enabled"], "alert_emails_configured": bool(s.alert_emails.strip()),
+            "rate_limit_store": "redis" if s.redis_url else "memory", "pilot_mode": s.pilot_mode,
+            "queue": {"queued": db.scalar(select(func.count(AIAnalysis.id)).where(AIAnalysis.status == "queued")),
+                      "running": db.scalar(select(func.count(AIAnalysis.id)).where(AIAnalysis.status == "running")),
+                      "oldest_queued_minutes": round(age, 1) if age is not None else None},
+            "environment": s.environment, "release": s.release or None}
 
 
 @router.get("/users")

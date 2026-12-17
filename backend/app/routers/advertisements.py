@@ -3,7 +3,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 
 from ..config import get_settings
-from ..deps import OrgContext, require_feature
+from ..deps import OrgContext, ai_quota_left, require_feature
 from ..models import Advertisement, ComplianceFinding, ComplianceRule, VehicleDocument
 from ..serializers import finding_out, iso
 from ..services.ad_checker import ai_improve_ad, check_ad, template_ad
@@ -87,7 +87,7 @@ def check(body: AdIn, ctx: OrgContext = Depends(require_feature("ad_checker"))):
     if body.improve:
         has_carpass = "car_pass" in doc_types
         warranty = body.stated.warranty_months or stated.get("warranty_months")
-        if get_settings().ai_enabled and vehicle:
+        if get_settings().ai_enabled and vehicle and ai_quota_left(ctx) > 0:  # quota reached -> template text
             from ..i18n import render_finding
             try:
                 facts = {k: v for k, v in vdict.items() if v not in (None, "")}
@@ -95,6 +95,7 @@ def check(body: AdIn, ctx: OrgContext = Depends(require_feature("ad_checker"))):
                               "dealer": ctx.org.legal_name or ctx.org.name})
                 ad.improved_text, ad.improved_by = ai_improve_ad(
                     body.text, facts, [render_finding(f.code, f.params, "en")["title"] for f in problems], body.language)
+                usage(ctx.db, ctx.org_id, "ai_ad_rewrite")
             except Exception as e:
                 record_error("api", f"ad improvement failed: {e}", ctx.org_id)
         if not ad.improved_text and vehicle:

@@ -64,6 +64,25 @@ def scanned_registration_png(vin=VIN) -> bytes:
     return out.getvalue()
 
 
+def scanned_registration_with_person_png(vin=VIN) -> bytes:
+    """Scanned registration certificate WITH fictitious personal data (for redaction tests)."""
+    img = Image.new("L", (1700, 1200), 255)
+    d = ImageDraw.Draw(img)
+    try:
+        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 40)
+    except OSError:
+        font = ImageFont.load_default(size=40)
+    lines = ["Inschrijvingsbewijs", f"Chassisnummer: {vin}", "Nummerplaat: 1-ABC-123",
+             "Datum eerste inschrijving: 12/03/2019", "Eigenaar: Jan Testpersoon",
+             "Adres: Teststraat 1, 9000 Gent", "Telefoon: 0475 12 34 56", "Mail: jan.testpersoon@example.be",
+             "Merk: VOLKSWAGEN", "Vermogen: 85 kW"]
+    for i, line in enumerate(lines):
+        d.text((60, 60 + i * 100), line, fill=0, font=font)
+    out = io.BytesIO()
+    img.save(out, format="PNG")
+    return out.getvalue()
+
+
 def blank_png() -> bytes:
     out = io.BytesIO()
     Image.new("L", (400, 300), 255).save(out, format="PNG")

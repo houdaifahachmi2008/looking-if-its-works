@@ -30,11 +30,14 @@ def validate_password_strength(password: str) -> str | None:
     return None
 
 
-def create_access_token(user_id: uuid.UUID, token_version: int, org_id: uuid.UUID | None = None) -> str:
+def create_access_token(user_id: uuid.UUID, token_version: int, org_id: uuid.UUID | None = None,
+                        session_id: uuid.UUID | None = None, expires_at: datetime | None = None) -> str:
     s = get_settings()
     now = datetime.now(timezone.utc)
-    payload = {"sub": str(user_id), "tv": token_version, "iat": now, "exp": now + timedelta(minutes=s.jwt_ttl_minutes),
-               "iss": "autocheck-ai"}
+    payload = {"sub": str(user_id), "tv": token_version, "iat": now,
+               "exp": expires_at or now + timedelta(minutes=s.jwt_ttl_minutes), "iss": "autocheck-ai"}
+    if session_id:
+        payload["sid"] = str(session_id)
     if org_id:
         payload["org"] = str(org_id)
     return jwt.encode(payload, s.jwt_secret, algorithm=ALGO)

@@ -35,6 +35,14 @@ def start_trial(db: Session, org: Organisation, plan_code: str = "professional")
     return sub
 
 
+def start_pilot(db: Session, org: Organisation) -> Subscription:
+    """Pilot accounts: the non-purchasable 'pilot' plan, active until the pilot end date, never billed."""
+    plan = db.scalars(select(Plan).where(Plan.code == "pilot")).first()
+    sub = Subscription(organisation_id=org.id, plan_id=plan.id, status="active", current_period_end=org.pilot_ends_at)
+    db.add(sub)
+    return sub
+
+
 class UseBillingPortal(Exception):
     pass
 
@@ -112,18 +120,45 @@ def handle_event(db: Session, event) -> str:
         outcome = "checkout_recorded" if org else "unknown_org"
     elif etype == "invoice.payment_failed":
         sub = _sub_by_customer(db, _get(obj, "customer"))
-        if sub:
+        if sub and sub.status not in ("canceled", "unpaid"):
+            first_failure = sub.grace_until is None
             sub.status = "past_due"
-            notify(db, sub.organisation_id, "payment_failed", {}, "/subscription")
-            audit(db, sub.organisation_id, None, "billing.payment_failed", "subscription", sub.id)
-            outcome = "past_due"
+            _start_grace(sub)
+            notify(db, sub.organisation_id, "payment_failed", {"grace_until": sub.grace_until.date().isoformat()},
+                   "/subscription")
+            audit(db, sub.organisation_id, None, "billing.payment_failed", "subscription", sub.id,
+                  details={"grace_until": sub.grace_until.isoformat()})
+            if first_failure:
+                _email_owners(db, sub, "payment_failed")
+            outcome = "past_due_grace"
     elif etype == "invoice.paid":
         sub = _sub_by_customer(db, _get(obj, "customer"))
         if sub and sub.status in ("past_due", "unpaid", "incomplete"):
             sub.status = "active"
             outcome = "reactivated"
+        if sub:
+            sub.grace_until = None
     db.commit()
     return outcome
+
+
+def _start_grace(sub: Subscription) -> None:
+    """Start the payment grace period once; repeated failures (Stripe retries) do not extend it."""
+    if sub.grace_until is None:
+        sub.grace_until = datetime.now(timezone.utc) + timedelta(days=get_settings().payment_grace_days)
+
+
+def _email_owners(db: Session, sub: Subscription, template: str) -> None:
+    from ..models import OrganisationMember, User
+    from . import email as mailer
+    owners = db.scalars(select(User).join(OrganisationMember, OrganisationMember.user_id == User.id).where(
+        OrganisationMember.organisation_id == sub.organisation_id, OrganisationMember.role == "owner")).all()
+    for u in owners:
+        try:
+            mailer.send(u.email, template, u.language, grace_until=sub.grace_until.strftime("%d/%m/%Y"),
+                        link=f"{get_settings().frontend_url}/subscription")
+        except Exception as e:  # e-mail problems must not break webhook processing
+            record_error("billing", f"could not e-mail {template}: {e}", sub.organisation_id)
 
 
 def _sub_by_customer(db: Session, customer_id) -> Subscription | None:
@@ -169,6 +204,10 @@ def _sync_subscription(db: Session, obj, deleted: bool, created: int | None = No
         sub.plan_id = plan.id
     sub.stripe_subscription_id = _get(obj, "id")
     sub.status = "canceled" if deleted else STATUS_MAP.get(_get(obj, "status"), "incomplete")
+    if sub.status == "past_due":
+        _start_grace(sub)  # Stripe may report past_due before (or without) invoice.payment_failed
+    elif sub.status in ("active", "trialing"):
+        sub.grace_until = None
     sub.cancel_at_period_end = bool(_get(obj, "cancel_at_period_end", False))
     period_end = _get(obj, "current_period_end") or (_get(items[0], "current_period_end") if items else None)
     if period_end:

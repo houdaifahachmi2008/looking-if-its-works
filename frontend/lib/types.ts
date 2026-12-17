@@ -1,8 +1,11 @@
 export type Severity = "critical" | "warning" | "info" | "verified";
 export type SeverityCounts = Partial<Record<Severity, number>>;
 
-export interface Subscription { status: string; plan_code: string; plan_name: string; features: string[]; usable: boolean; trial_ends_at: string | null }
-export interface OrgSummary { id: string; name: string; role: "owner" | "admin" | "employee"; default_language: string; subscription: Subscription | null }
+export interface Subscription {
+  status: string; plan_code: string; plan_name: string; features: string[]; usable: boolean; trial_ends_at: string | null;
+  in_payment_grace: boolean; grace_until: string | null; active_vehicles: number; max_active_vehicles: number; over_vehicle_limit_by: number;
+}
+export interface OrgSummary { id: string; name: string; role: "owner" | "admin" | "employee"; default_language: string; is_pilot: boolean; pilot_ends_at: string | null; subscription: Subscription | null }
 export interface Me { id: string; email: string; full_name: string; language: Lang; email_verified: boolean; is_platform_admin: boolean; organisations: OrgSummary[] }
 export type Lang = "nl" | "fr" | "en";
 

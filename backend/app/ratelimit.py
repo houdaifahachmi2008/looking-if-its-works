@@ -89,6 +89,23 @@ def register_key(bucket: str, key: str, max_hits: int, window_s: int) -> None:
         _hit(f"{bucket}:key:{key}", max_hits, window_s)
 
 
+def is_blocked(bucket: str, key: str, max_hits: int, window_s: int) -> bool:
+    return ENABLED and _hit(f"{bucket}:key:{key}", max_hits, window_s, count=False)
+
+
+def clear_key(bucket: str, key: str, window_s: int) -> None:
+    """Forget the hits of one key (e.g. a successful password reset lifts the login lockout)."""
+    full = f"{bucket}:key:{key}"
+    r = _redis_client()
+    if r is not None:
+        try:
+            r.delete(f"rl:{full}:{int(time.time()) // window_s}")
+        except Exception:
+            pass
+    with _lock:
+        _hits.pop(full, None)
+
+
 def reset() -> None:
     with _lock:
         _hits.clear()

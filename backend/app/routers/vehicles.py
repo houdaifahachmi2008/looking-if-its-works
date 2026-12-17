@@ -9,7 +9,7 @@ from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from ..ratelimit import client_ip
-from ..deps import (OrgContext, active_plan, enforce_ai_quota, enforce_vehicle_limit, get_org_context, require_feature,
+from ..deps import (OrgContext, active_plan, enforce_vehicle_limit, get_org_context, require_feature,
                     require_role, require_writable)
 from ..models import AIAnalysis, AuditLog, ComplianceFinding, ExtractedField, Vehicle, VehicleDocument
 from ..serializers import document_out, field_out, finding_out, iso, vehicle_out
@@ -204,7 +204,7 @@ def delete_vehicle(vehicle_id: str, ctx: OrgContext = Depends(require_role("admi
 @router.post("/vehicles/{vehicle_id}/analyze", status_code=202)
 def analyze(vehicle_id: str, ctx: OrgContext = Depends(require_feature("basic_crosscheck"))):
     v = get_vehicle(ctx, vehicle_id)
-    enforce_ai_quota(ctx)
+    active_plan(ctx)  # cross-checks are rule-based: no AI quota needed (AUD-35), but a usable subscription is
     a = enqueue_vehicle_analysis(ctx.db, ctx.org_id, v.id, ctx.user.id, org_priority(ctx.db, ctx.org_id))
     ctx.db.commit()
     dispatch([a.id])

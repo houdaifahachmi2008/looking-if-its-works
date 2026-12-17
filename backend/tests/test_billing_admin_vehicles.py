@@ -47,9 +47,17 @@ def test_payment_failure_and_cancellation_block_access(client):
         db.commit()
     body, sig = signed({"id": "evt_pf_" + acc.org_id, "type": "invoice.payment_failed",
                         "data": {"object": {"customer": f"cus_{acc.org_id[:10]}"}}})
-    assert client.post("/api/billing/webhook", content=body, headers={"stripe-signature": sig}).json()["outcome"] == "past_due"
-    assert acc.post("/api/vehicles", json={"brand": "Ford"}).json()["detail"] == "subscription_inactive"
+    assert client.post("/api/billing/webhook", content=body, headers={"stripe-signature": sig}).json()["outcome"] == "past_due_grace"
+    # grace period (AUD-27): still writable, with the warning data the UI needs
+    assert acc.post("/api/vehicles", json={"brand": "Ford"}).status_code == 201
+    sub = acc.get("/api/billing/subscription").json()
+    assert sub["status"] == "past_due" and sub["usable"] and sub["in_payment_grace"] and sub["grace_until"]
     assert any(n["kind"] == "payment_failed" for n in acc.get("/api/notifications").json())
+    # grace over -> read-only
+    from datetime import datetime, timedelta, timezone
+    from conftest import set_plan
+    set_plan(acc.org_id, "professional", status="past_due", grace_until=datetime.now(timezone.utc) - timedelta(minutes=1))
+    assert acc.post("/api/vehicles", json={"brand": "Ford"}).json()["detail"] == "subscription_inactive"
     body, sig = signed(_sub_event("evt_del_" + acc.org_id, acc.org_id, "canceled", "customer.subscription.deleted"))
     client.post("/api/billing/webhook", content=body, headers={"stripe-signature": sig})
     assert acc.get("/api/billing/subscription").json()["status"] == "canceled"

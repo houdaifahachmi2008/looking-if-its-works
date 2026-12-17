@@ -22,7 +22,8 @@ const APPLICABLE = new Set(["vin", "registration_number", "brand", "model", "ver
 
 /* ---------------- Documents ---------------- */
 export function DocumentsTab({ vehicle, kind, onChanged }: { vehicle: Vehicle; kind: "document" | "photo"; onChanged: () => void }) {
-  const { t, err, lang, has } = useSession();
+  const { t, err, lang, has, org } = useSession();
+  const canDeleteDocs = org?.role === "owner" || org?.role === "admin"; // enforced server-side too
   const [docs, setDocs] = useState<VehicleDocument[] | null>(null);
   const [busy, setBusy] = useState(false);
   const [messages, setMessages] = useState<{ tone: "critical" | "warning"; text: string }[]>([]);
@@ -92,7 +93,7 @@ export function DocumentsTab({ vehicle, kind, onChanged }: { vehicle: Vehicle; k
                   <Button size="icon" variant="ghost" title={t("replace_version")} onClick={() => { replaceTarget.current = d.id; replaceInput.current?.click(); }}><Upload /></Button>
                   {d.version > 1 && <Button size="icon" variant="ghost" title="Versions" onClick={async () => setVersions(await api.get(`/api/documents/${d.id}/versions?lang=${lang}`))}><History /></Button>}
                   {has("ai_extraction") && <Button size="icon" variant="ghost" title={t("reprocess")} onClick={() => act(() => api.post(`/api/documents/${d.id}/reprocess`))}><RefreshCw /></Button>}
-                  <Button size="icon" variant="ghost" title={t("delete")} onClick={() => confirm(`${t("delete")}: ${d.original_filename}?`) && act(() => api.del(`/api/documents/${d.id}`))}><Trash2 /></Button>
+                  {canDeleteDocs && <Button size="icon" variant="ghost" title={t("delete")} onClick={() => confirm(`${t("delete")}: ${d.original_filename}?`) && act(() => api.del(`/api/documents/${d.id}`))}><Trash2 /></Button>}
                 </div>
               </TD>
             </TR>

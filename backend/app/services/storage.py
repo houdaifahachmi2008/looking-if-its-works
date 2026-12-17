@@ -34,6 +34,15 @@ class LocalStorage:
         except FileNotFoundError as e:
             raise StorageError("not_found") from e
 
+    def copy_to(self, key: str, out) -> None:
+        """Stream a stored file into a writable file object without loading it into memory."""
+        import shutil
+        try:
+            with self._path(key).open("rb") as f:
+                shutil.copyfileobj(f, out, 1024 * 1024)
+        except FileNotFoundError as e:
+            raise StorageError("not_found") from e
+
     def delete(self, key: str) -> None:
         try:
             self._path(key).unlink()
@@ -63,6 +72,14 @@ class SupabaseStorage:
         if r.status_code >= 300:
             raise StorageError(f"download_failed:{r.status_code}")
         return r.content
+
+    def copy_to(self, key: str, out) -> None:
+        with httpx.stream("GET", f"{self.base}/object/authenticated/{self.bucket}/{key}", headers=self.headers,
+                          timeout=120) as r:
+            if r.status_code >= 300:
+                raise StorageError(f"download_failed:{r.status_code}")
+            for chunk in r.iter_bytes(1024 * 1024):
+                out.write(chunk)
 
     def delete(self, key: str) -> None:
         httpx.request("DELETE", f"{self.base}/object/{self.bucket}", json={"prefixes": [key]}, headers=self.headers, timeout=30)

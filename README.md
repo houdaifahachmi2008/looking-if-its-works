@@ -70,7 +70,7 @@ cp .env.example .env.local
 
 ## 3. Environment variables
 
-- Backend: see `backend/.env.example`. It documents every variable: database, JWT, storage, Anthropic, OCR, processing mode, Stripe, SMTP, retention and platform admins.
+- Backend: see `backend/.env.example`. It documents every variable: database, JWT, storage, Anthropic (incl. `ANTHROPIC_BASE_URL`, `AI_SEND_PAGE_IMAGES`), OCR, processing mode, Stripe, payment grace, SMTP, retention, export temp dir, request size limit, platform admins, Sentry, alerting and pilot mode.
 - Frontend: `frontend/.env.example` holds only `API_URL`, the backend URL used by the server-side proxy.
   **`API_URL` is read when `next build` runs** (it is baked into the rewrite rules), so set it before building,
   not only at runtime.
@@ -128,6 +128,12 @@ The backend suite covers (see `docs/AUDIT_REPORT.md` for the pre-launch audit an
   cross-checks, worker resilience, rate limiting, production config validation
 - OCR accuracy on degraded synthetic scans (`pytest tests/test_ocr_accuracy.py -s` prints the table)
 - the exact Claude request produced by the real SDK, captured with a mock HTTP transport (not a live call)
+- pilot preparation (`test_pilot_prep.py`): logout/session revocation, pilot sign-up codes and limits, payment
+  grace period, streaming GDPR export (bounded memory), alerting with cooldown, Sentry scrubbing against a local
+  fake ingest server (SIMULATED), text and image redaction, body-size limit, minimal public health check
+
+Live AI check (real, billed calls with synthetic documents; refuses to run without a key):
+`cd backend && ANTHROPIC_API_KEY=… python -m scripts.live_ai_check --out live_ai_check.json`
 
 Load test data: `DATABASE_URL=…/autocheck_perf python -m scripts.perf_seed --garages 25 --vehicles 300`
 (synthetic; refuses to run unless the database name contains `perf` or `test`).
@@ -153,8 +159,15 @@ All test documents are generated synthetically (`tests/synthetic_docs.py`). Do n
     or rate limiting by IP can be bypassed with a forged header (per-account login lockout still applies).
   - Backups: enable daily backups + point-in-time recovery (Supabase Pro PITR or `pg_basebackup` + WAL
     archiving), back up the storage bucket separately, and test a restore before launch.
-  - Monitoring: errors are written to the `error_logs` table (admin panel). Add an external error tracker
-    and uptime check on `/api/health` before launch; alert on queued jobs older than 10 minutes.
+  - Monitoring: set `SENTRY_DSN` (EU project) on API and worker; browser errors reach Sentry through the API
+    (`POST /api/client-errors`), so no DSN is needed in the frontend. Personal data is scrubbed before
+    sending (`app/monitoring.py`). The worker runs alert checks every `MAINTENANCE_INTERVAL_SECONDS`
+    (queue stalled, failing jobs, error spike → Sentry + `ALERT_EMAILS`). Point an external uptime monitor
+    at `GET /api/health` and `GET /api/health/queue` (503 when jobs wait > `ALERT_QUEUE_MINUTES`, i.e. the
+    worker is down). Admin → Pilot shows a health summary.
+  - Reverse proxy: limit request bodies to `MAX_REQUEST_MB` (nginx `client_max_body_size 25m`).
+  - GDPR exports are assembled on disk in `EXPORT_TMP_DIR`; give it as much free space as the largest
+    organisation's files.
   - Run `alembic upgrade head` on every release.
   - Install Tesseract with nld/fra/eng in the image.
 - **Worker:** a second process running `python -m app.worker`, with the same image and environment.
@@ -166,14 +179,15 @@ All test documents are generated synthetically (`tests/synthetic_docs.py`). Do n
   4. Add a webhook to `https://<backend>/api/billing/webhook` for `checkout.session.completed`, `customer.subscription.*` and `invoice.payment_failed`/`invoice.paid`.
   5. Set `STRIPE_WEBHOOK_SECRET`.
 - **Email:** set the `SMTP_*` variables (for example a Brevo, Postmark or SES SMTP relay).
-- **AI:** set `ANTHROPIC_API_KEY`. The default model is `claude-opus-5-5` (`ANTHROPIC_MODEL`). Check your data-processing agreement with the provider before sending dealership documents. PII redaction is on by default.
+- **AI:** set `ANTHROPIC_API_KEY`. The default model is `claude-opus-5-5` (`ANTHROPIC_MODEL`). Check your data-processing agreement with the provider before sending dealership documents. PII redaction (text and page images) is on by default. **Run `python -m scripts.live_ai_check` with the real key before go-live** — see `docs/AI_INTEGRATION.md` for what is sent and what has (not) been tested.
+- **Private pilot:** `PILOT_MODE=true` + `PILOT_SIGNUP_CODES="CODE=Dealership,..."`. Sign-up then needs a code (one organisation per code); the organisation gets the `pilot` plan (50 vehicles, 5 users, 400 AI calls/month, no billing) until `PILOT_DURATION_DAYS` after sign-up, then becomes read-only. Admin → Organisations can make an existing organisation a pilot or end a pilot; Admin → Pilot shows usage per pilot. Guides: `docs/PILOT_ONBOARDING.md` (dealer staff) and `docs/PRODUCTION_CHECKLIST.md`.
 
 ## 8. Verified functional (tested locally)
 
 All of the following was exercised by the automated tests and/or a headless-browser walkthrough of the production build. That walkthrough covered register → email-verify link → login → create vehicle → upload three synthetic PDFs → OCR/extraction → cross-check and compliance findings → dashboard → every app page → admin panel.
 
 - Multi-tenant organisations with owner/admin/employee roles, invitations, Postgres RLS isolation and an audit log
-- Auth: registration, email verification, login/logout, logout-all, password reset and change, httpOnly cookie plus a CSRF header check
+- Auth: registration, email verification, login/logout with server-side session revocation, logout-all, password reset and change, httpOnly cookie plus a CSRF header check
 - Vehicle inventory: CRUD, search and filters, statuses, archive, delete
 - Document handling:
   - upload with strict validation, versioning and duplicate detection
@@ -201,7 +215,7 @@ All of the following was exercised by the automated tests and/or a headless-brow
 
 ## 9. Requires external access or further work
 
-- **Anthropic Claude extraction:** fully implemented (structured outputs, effort setting, refusal handling and server-side fallback, PII redaction, untrusted-document framing, grounding) but tested only with a mocked client, because no API key was available. Without a key the deterministic `rules-v1` engine is used and labelled as such.
+- **Anthropic Claude extraction:** fully implemented (structured outputs, effort setting, refusal handling and server-side fallback, PII redaction of text and images, untrusted-document framing, grounding) but tested only with a mocked client and a local fake server (SIMULATED), because no API key was available. The live check `backend/scripts/live_ai_check.py` has **not** been run. Without a key the deterministic `rules-v1` engine is used and labelled as such.
 - **Stripe:** checkout, portal and webhook handling are implemented and unit-tested with signed synthetic events. Real checkout needs Stripe keys, Price IDs and a webhook endpoint (section 7).
 - **SMTP delivery:** not tested against a real mail server; the dev outbox is used locally.
 - **Supabase Storage backend:** implemented against the Storage REST API but not run against a real project. The local filesystem backend is what was tested.
@@ -214,7 +228,7 @@ All of the following was exercised by the automated tests and/or a headless-brow
   - The rate limiter is in-memory per process; use Redis for multiple instances.
   - No antivirus scanning of uploads (add ClamAV or a cloud scanner).
   - No automated E2E suite in CI yet: the browser walkthrough was run manually with Playwright.
-  - Monitoring and alerting are not set up (errors are stored in `error_logs` and visible in the admin panel).
+  - Monitoring and alerting are implemented (Sentry + e-mail alerts) but only tested against a local fake Sentry server; verify with a real DSN.
   - Backups and a DPA/privacy policy are needed.
 - **Dealer-platform integrations** (2dehands, AutoScout24, …) are intentionally absent. Adverts are checked from pasted text or an uploaded file, and nothing is published automatically.
 - **Deviations from the requested stack:**

@@ -93,4 +93,4 @@ def test_without_api_key_rules_engine_is_used_and_labelled(client):
     acc.post(f"/api/vehicles/{v['id']}/documents", files={"file": ("reg.pdf", registration(), "application/pdf")})
     analyses = acc.get("/api/analyses").json()
     assert any(a["kind"] == "document_extraction" and a["engine"] == "rules-v1" for a in analyses)
-    assert client.get("/api/health").json()["ai_configured"] is False
+    assert client.get("/api/health").json() == {"status": "ok"}  # public health reveals no configuration (AUD-33)

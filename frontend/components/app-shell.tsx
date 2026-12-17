@@ -138,12 +138,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div className="lg:pl-64">
         <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-b border-slate-200 bg-white/90 px-4 backdrop-blur sm:px-6">
           <button className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 lg:hidden" onClick={() => setMobile(true)} aria-label="Menu">{mobile ? <X className="size-5" /> : <Menu className="size-5" />}</button>
-          <div className="hidden text-sm text-slate-500 lg:block">{org?.subscription && <span>{org.subscription.plan_name} · {org.subscription.status}</span>}</div>
+          <div className="hidden items-center gap-2 text-sm text-slate-500 lg:flex">
+            {org?.is_pilot && <span className="rounded-full bg-accent/10 px-2 py-0.5 text-xs font-semibold text-accent">{org.pilot_ends_at ? `${t("pilot_until")} ${formatDate(org.pilot_ends_at)}` : t("pilot_badge")}</span>}
+            {org?.subscription && <span>{org.subscription.plan_name} · {org.subscription.status}</span>}
+          </div>
           <div className="flex items-center gap-2"><LangSwitch /><Notifications /></div>
         </header>
         <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
           {!me.email_verified && <Alert tone="warning" className="mb-4">{t("verify_needed")} <button className="font-medium underline" onClick={() => api.post("/api/auth/resend-verification").then(refresh)}>{t("resend")}</button></Alert>}
           {org?.subscription && !org.subscription.usable && <Alert tone="warning" className="mb-4">{t("sub_inactive")} <Link className="font-medium underline" href="/subscription">{t("nav_subscription")}</Link></Alert>}
+          {org?.subscription?.in_payment_grace && org.subscription.grace_until && <Alert tone="warning" className="mb-4">{t("grace_warning").replace("{date}", formatDate(org.subscription.grace_until))} <Link className="font-medium underline" href="/subscription">{t("nav_subscription")}</Link></Alert>}
+          {!!org?.subscription?.over_vehicle_limit_by && <Alert tone="warning" className="mb-4">{t("over_limit_warning").replace("{n}", String(org.subscription.over_vehicle_limit_by))}</Alert>}
+          {org?.is_pilot && org.pilot_ends_at && <p className="mb-4 text-xs text-slate-500 lg:hidden">{t("pilot_badge")} · {t("pilot_until")} {formatDate(org.pilot_ends_at)}</p>}
           {children}
         </main>
       </div>

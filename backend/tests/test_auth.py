@@ -20,8 +20,14 @@ def test_unverified_email_blocks_workspace(client, token_from_outbox):
 
 def test_duplicate_registration_and_bad_login(client):
     acc = make_account(client)
+    from app.services.email import OUTBOX
+    before = len(OUTBOX)
     r = client.post("/api/auth/register", json={"email": acc.email, "password": PASSWORD, "full_name": "X", "organisation_name": "Dup"})
-    assert r.status_code == 409
+    # same answer as a new sign-up: the endpoint does not reveal that the address has an account (AUD-25) ...
+    assert r.status_code == 201 and r.json() == {"ok": True, "email_verification_required": True}
+    # ... the real owner is told by e-mail, and no second account/organisation is created
+    assert [m["template"] for m in OUTBOX[before:] if m["to"] == acc.email] == ["account_exists"]
+    assert len(acc.get("/api/auth/me").json()["organisations"]) == 1
     assert client.post("/api/auth/login", json={"email": acc.email, "password": "Wrong-Password-1"}).status_code == 401
     assert client.get("/api/auth/me").status_code == 401
 

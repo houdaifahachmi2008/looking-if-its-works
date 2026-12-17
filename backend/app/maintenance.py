@@ -1,4 +1,8 @@
-"""Scheduled maintenance (run daily, e.g. via cron / a scheduled job):
+"""Maintenance.
+
+Frequent tasks run automatically inside the worker every MAINTENANCE_INTERVAL_SECONDS (`run_periodic`):
+stale-job recovery, expired-session cleanup and alert checks. Only one worker runs them at a time
+(PostgreSQL advisory lock). The retention policy runs daily via cron / a scheduled job:
     python -m app.maintenance
 - re-queues jobs stuck in 'running' (worker crash) up to 3 attempts, then marks them failed
 - applies the document retention policy: files of vehicles sold longer than DOCUMENT_RETENTION_DAYS_AFTER_SALE ago
@@ -7,11 +11,11 @@
 import logging
 from datetime import datetime, timedelta, timezone
 
-from sqlalchemy import select
+from sqlalchemy import delete, select, text
 
 from .config import get_settings
 from .db import system_session
-from .models import AIAnalysis, AuditLog, Vehicle, VehicleDocument
+from .models import AIAnalysis, AuditLog, UserSession, Vehicle, VehicleDocument
 from .services.storage import get_storage
 
 log = logging.getLogger("autocheck.maintenance")
@@ -48,7 +52,34 @@ def apply_retention() -> int:
     return n
 
 
+def purge_expired_sessions(grace_days: int = 7) -> int:
+    """Remove session rows that expired (or were revoked) more than `grace_days` ago."""
+    cutoff = datetime.now(timezone.utc) - timedelta(days=grace_days)
+    with system_session() as db:
+        n = db.execute(delete(UserSession).where(UserSession.expires_at < cutoff)).rowcount
+        n += db.execute(delete(UserSession).where(UserSession.revoked_at < cutoff)).rowcount
+        db.commit()
+    return n
+
+
+_LOCK_KEY = 7_420_311  # arbitrary constant: "only one maintenance runner"
+
+
+def run_periodic() -> dict | None:
+    """Frequent maintenance + alert checks. Returns None when another process holds the lock."""
+    from .monitoring import run_alert_checks
+    with system_session() as db:
+        if not db.scalar(text("SELECT pg_try_advisory_xact_lock(:k)"), {"k": _LOCK_KEY}):
+            return None
+        result = {"requeued": requeue_stale_jobs(), "sessions_purged": purge_expired_sessions(),
+                  "alerts": run_alert_checks(db)}
+        db.commit()  # releases the transaction-level lock
+    return result
+
+
 if __name__ == "__main__":
+    from .monitoring import init_monitoring
     logging.basicConfig(level=logging.INFO)
+    init_monitoring("maintenance")
     log.info("requeued stale jobs: %s", requeue_stale_jobs())
     log.info("documents purged by retention policy: %s", apply_retention())

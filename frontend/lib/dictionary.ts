@@ -151,6 +151,12 @@ export const dict = {
   active_vehicles: e("active vehicles", "actieve voertuigen", "véhicules actifs"), employees: e("user accounts", "gebruikersaccounts", "comptes utilisateurs"),
   analyses_month: e("AI analyses / month", "AI-analyses / maand", "analyses IA / mois"), trial_until: e("Trial until", "Proefperiode tot", "Essai jusqu'au"),
   stripe_missing: e("Online payments are not configured yet on this server (Stripe keys missing).", "Online betalingen zijn nog niet geconfigureerd op deze server (Stripe-sleutels ontbreken).", "Les paiements en ligne ne sont pas encore configurés (clés Stripe manquantes)."),
+  pilot_badge: e("Pilot", "Pilot", "Pilote"),
+  pilot_until: e("Pilot account until", "Pilotaccount tot", "Compte pilote jusqu'au"),
+  pilot_code: e("Pilot sign-up code", "Pilot-registratiecode", "Code d'inscription pilote"),
+  pilot_code_hint: e("You received this code from AutoCheck AI. Colleagues join through an invitation instead.", "U ontving deze code van AutoCheck AI. Collega's worden uitgenodigd en hebben geen code nodig.", "Vous avez reçu ce code d'AutoCheck AI. Vos collègues rejoignent via une invitation."),
+  grace_warning: e("A subscription payment failed. Everything keeps working until {date}; please update your payment method before then.", "Een betaling van uw abonnement is mislukt. Alles blijft werken tot {date}; werk vóór die datum uw betaalmethode bij.", "Un paiement de votre abonnement a échoué. Tout reste utilisable jusqu'au {date} ; mettez à jour votre moyen de paiement avant cette date."),
+  over_limit_warning: e("You have {n} more active vehicles than your plan allows. Existing vehicles stay available; archive or mark vehicles as sold before adding new ones.", "U heeft {n} actieve voertuigen meer dan uw abonnement toelaat. Bestaande voertuigen blijven beschikbaar; archiveer of markeer voertuigen als verkocht voordat u nieuwe toevoegt.", "Vous avez {n} véhicules actifs de plus que votre abonnement ne le permet. Les véhicules existants restent disponibles ; archivez ou marquez des véhicules comme vendus avant d'en ajouter."),
   sub_inactive: e("Your subscription is not active. You can still view and export your data.", "Uw abonnement is niet actief. U kunt uw gegevens nog bekijken en exporteren.", "Votre abonnement n'est pas actif. Vous pouvez toujours consulter et exporter vos données."),
   feat_document_scanning: e("Document scanning", "Documentscanning", "Numérisation de documents"), feat_ai_extraction: e("AI data extraction", "AI-gegevensextractie", "Extraction IA"),
   feat_basic_crosscheck: e("Basic cross-checks (VIN, plate, mileage)", "Basiscontroles (VIN, plaat, km)", "Contrôles de base (VIN, plaque, km)"),
@@ -164,6 +170,11 @@ export const dict = {
 export type DictKey = keyof typeof dict;
 
 const ERRORS: Record<string, Entry> = {
+  pilot_code_required: e("A valid pilot sign-up code is required during the pilot.", "Tijdens de pilot is een geldige pilot-registratiecode nodig.", "Un code d'inscription pilote valide est requis pendant le pilote."),
+  pilot_code_already_used: e("This pilot code has already been used. Ask your organisation's owner for an invitation.", "Deze pilotcode werd al gebruikt. Vraag de eigenaar van uw organisatie om een uitnodiging.", "Ce code pilote a déjà été utilisé. Demandez une invitation au propriétaire de votre organisation."),
+  pilot_account_no_billing: e("Pilot accounts are not billed during the pilot.", "Pilotaccounts worden tijdens de pilot niet gefactureerd.", "Les comptes pilotes ne sont pas facturés pendant le pilote."),
+  session_ended: e("Your session has ended. Please log in again.", "Uw sessie is beëindigd. Meld u opnieuw aan.", "Votre session est terminée. Veuillez vous reconnecter."),
+  request_too_large: e("The file is too large.", "Het bestand is te groot.", "Le fichier est trop volumineux."),
   invalid_credentials: e("Incorrect email or password.", "Onjuist e-mailadres of wachtwoord.", "E-mail ou mot de passe incorrect."),
   email_already_registered: e("This email address is already registered.", "Dit e-mailadres is al geregistreerd.", "Cette adresse est déjà enregistrée."),
   password_too_short: e("Password must be at least 10 characters.", "Wachtwoord moet minstens 10 tekens bevatten.", "Le mot de passe doit contenir au moins 10 caractères."),

@@ -23,8 +23,12 @@ def usage(db: Session, org_id, metric: str, quantity: int = 1, meta: dict | None
     db.add(UsageRecord(organisation_id=org_id, metric=metric, quantity=quantity, meta=meta or {}))
 
 
-def record_error(source: str, message: str, org_id=None, details: dict | None = None) -> None:
+def record_error(source: str, message: str, org_id=None, details: dict | None = None, report: bool = True) -> None:
+    """Store an error in error_logs (admin panel) and report it to Sentry when configured."""
     from ..db import system_session
+    from ..monitoring import capture_message
+    if report:
+        capture_message(f"[{source}] {message[:500]}", level="error", source=source, organisation=org_id)
     try:
         with system_session() as db:
             db.add(ErrorLog(source=source, message=message[:4000], organisation_id=org_id, details=details or {}))

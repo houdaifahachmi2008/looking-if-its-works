@@ -195,6 +195,9 @@ def reprocess(doc_id: str, ctx: OrgContext = Depends(require_feature("ai_extract
 @router.delete("/documents/{doc_id}")
 def delete_document(doc_id: str, ctx: OrgContext = Depends(get_org_context)):
     d = get_document(ctx, doc_id)
+    if d.kind == "document" and not ctx.has_role("admin"):
+        # Vehicle documents are evidence: only owners/admins may delete them (AUD-31). Photos: any member.
+        raise HTTPException(403, "insufficient_role")
     get_storage().delete(d.storage_key)
     audit(ctx.db, ctx.org_id, ctx.user.id, "document.deleted", "document", d.id, d.vehicle_id, {"filename": d.original_filename})
     vid, kind = d.vehicle_id, d.kind

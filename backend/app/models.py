@@ -4,7 +4,7 @@ from datetime import date, datetime, timezone
 from decimal import Decimal
 
 from sqlalchemy import (JSON, BigInteger, Boolean, Date, DateTime, ForeignKey, Index, Integer, Numeric, String, Text,
-                        UniqueConstraint, func)
+                        UniqueConstraint, false, func)
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -64,6 +64,10 @@ class Organisation(Timestamps, Base):
     email: Mapped[str | None] = mapped_column(String(255))
     default_language: Mapped[str] = mapped_column(String(2), default="nl")
     stripe_customer_id: Mapped[str | None] = mapped_column(String(120), unique=True)
+    # Pilot accounts (controlled pilot with selected dealerships)
+    is_pilot: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false(), index=True)
+    pilot_label: Mapped[str | None] = mapped_column(String(80))  # which pilot dealership / sign-up code
+    pilot_ends_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class User(Timestamps, Base):
@@ -78,6 +82,16 @@ class User(Timestamps, Base):
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
     token_version: Mapped[int] = mapped_column(Integer, default=0)  # bump to revoke all sessions
     last_login_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class UserSession(Base):
+    """Server-side record of a login. The JWT's "sid" claim points here; logout revokes it."""
+    __tablename__ = "user_sessions"
+    id: Mapped[uuid.UUID] = uid()
+    user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, server_default=func.now())
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class OrganisationMember(Timestamps, Base):
@@ -127,6 +141,7 @@ class Subscription(Timestamps, Base):
     trial_ends_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     cancel_at_period_end: Mapped[bool] = mapped_column(Boolean, default=False)
     stripe_event_created: Mapped[int | None] = mapped_column(BigInteger)  # ordering guard for webhooks
+    grace_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))  # payment grace period end
     plan: Mapped[Plan] = relationship(lazy="joined")
 
 

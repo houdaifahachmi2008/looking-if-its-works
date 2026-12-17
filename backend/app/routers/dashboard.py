@@ -4,6 +4,7 @@ from fastapi import APIRouter, Depends
 from sqlalchemy import func, select
 
 from ..deps import OrgContext, count_active_vehicles, get_org_context, get_subscription, subscription_is_usable
+from ..deps import ai_calls_this_month
 from ..models import AIAnalysis, AuditLog, ComplianceFinding, Notification, UsageRecord, Vehicle, VehicleDocument
 from ..serializers import iso
 from .organisation import _user_names, audit_out
@@ -49,7 +50,7 @@ def dashboard(ctx: OrgContext = Depends(get_org_context)):
     activity = db.scalars(select(AuditLog).where(AuditLog.organisation_id == org).order_by(AuditLog.created_at.desc()).limit(10)).all()
     queue = db.scalar(select(func.count(AIAnalysis.id)).where(AIAnalysis.organisation_id == org,
                                                               AIAnalysis.status.in_(["queued", "running"])))
-    ai_month = db.scalar(select(func.count(AIAnalysis.id)).where(AIAnalysis.organisation_id == org, AIAnalysis.created_at >= start))
+    ai_month = ai_calls_this_month(db, org)  # same definition as the quota (AUD-35)
     sub = get_subscription(db, org)
     active = count_active_vehicles(db, org)
     names = _user_names(db, {a.user_id for a in activity if a.user_id})

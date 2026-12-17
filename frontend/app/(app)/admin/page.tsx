@@ -60,6 +60,7 @@ function Orgs({ plans }: { plans: Plan[] }) {
   const [rows, setRows] = useState<Any[]>([]);
   const [q, setQ] = useState("");
   const [edit, setEdit] = useState<Any | null>(null);
+  const [pilot, setPilot] = useState<Any | null>(null);
   const m = useMsg();
   const load = useCallback(() => api.get<Any[]>(`/api/admin/organisations${q ? `?q=${encodeURIComponent(q)}` : ""}`).then(setRows), [q]);
   useEffect(() => { load(); }, [load]);
@@ -70,10 +71,11 @@ function Orgs({ plans }: { plans: Plan[] }) {
       <Card><Table>
         <THead><tr><TH>Organisation</TH><TH>Members</TH><TH>Vehicles</TH><TH>Docs</TH><TH>Plan</TH><TH>Status</TH><TH /></tr></THead>
         <TBody>{rows.map((o) => (
-          <TR key={o.id}><TD><p className="font-medium">{o.name}</p><p className="text-xs text-slate-400">{o.enterprise_number ?? ""} {o.city ?? ""} · {formatDate(o.created_at)}</p></TD>
+          <TR key={o.id}><TD><p className="font-medium">{o.name} {o.is_pilot && <Badge tone="info">pilot{o.pilot_label ? ` · ${o.pilot_label}` : ""}</Badge>}</p><p className="text-xs text-slate-400">{o.enterprise_number ?? ""} {o.city ?? ""} · {formatDate(o.created_at)}</p></TD>
             <TD>{o.members}</TD><TD>{o.vehicles}</TD><TD>{o.documents}</TD><TD>{o.subscription?.plan_code ?? "–"}</TD>
             <TD><Badge tone={o.subscription?.status === "active" ? "verified" : o.subscription?.status === "trialing" ? "info" : "warning"}>{o.subscription?.status ?? "none"}</Badge></TD>
-            <TD>{o.subscription && <Button size="sm" variant="outline" onClick={() => setEdit({ ...o.subscription, org: o.name })}>Edit</Button>}</TD></TR>
+            <TD className="space-x-1 whitespace-nowrap">{o.subscription && <Button size="sm" variant="outline" onClick={() => setEdit({ ...o.subscription, org: o.name })}>Edit</Button>}
+              <Button size="sm" variant="ghost" onClick={() => setPilot({ id: o.id, org: o.name, is_pilot: !o.is_pilot, pilot_label: o.pilot_label ?? o.name, pilot_ends_at: o.pilot_ends_at })}>{o.is_pilot ? "End pilot" : "Make pilot"}</Button></TD></TR>
         ))}</TBody>
       </Table></Card>
       <Dialog open={!!edit} onOpenChange={(x) => !x && setEdit(null)} title={`Subscription · ${edit?.org ?? ""}`}>
@@ -85,6 +87,39 @@ function Orgs({ plans }: { plans: Plan[] }) {
           <Button onClick={async () => { if (await m.run(() => api.patch(`/api/admin/subscriptions/${edit.id}`, { plan_code: edit.plan_code, status: edit.status, trial_ends_at: edit.trial_ends_at ? new Date(edit.trial_ends_at).toISOString() : null }))) { setEdit(null); load(); } }}>Save</Button>
         </div>}
       </Dialog>
+      <Dialog open={!!pilot} onOpenChange={(x) => !x && setPilot(null)} title={`${pilot?.is_pilot ? "Make pilot" : "End pilot"} · ${pilot?.org ?? ""}`}>
+        {pilot && <div className="space-y-3">
+          {pilot.is_pilot ? <>
+            <Field label="Pilot label (dealership)"><Input value={pilot.pilot_label ?? ""} onChange={(e) => setPilot({ ...pilot, pilot_label: e.target.value })} /></Field>
+            <Field label="Pilot ends"><Input type="date" value={pilot.pilot_ends_at?.slice(0, 10) ?? ""} onChange={(e) => setPilot({ ...pilot, pilot_ends_at: e.target.value })} /></Field>
+            <p className="text-xs text-slate-500">Pilot plan (not billed), read-only after the end date.</p>
+          </> : <p className="text-sm text-slate-600">The organisation returns to a normal Professional trial and can subscribe. Data is kept.</p>}
+          <Button onClick={async () => { if (await m.run(() => api.patch(`/api/admin/organisations/${pilot.id}/pilot`, { is_pilot: pilot.is_pilot, pilot_label: pilot.pilot_label || null, pilot_ends_at: pilot.pilot_ends_at ? new Date(pilot.pilot_ends_at).toISOString() : null }))) { setPilot(null); load(); } }}>Save</Button>
+        </div>}
+      </Dialog>
+    </div>
+  );
+}
+
+function Pilot() {
+  const [rows, setRows] = useState<Any[] | null>(null);
+  const [health, setHealth] = useState<Any | null>(null);
+  useEffect(() => { api.get<Any[]>("/api/admin/pilot").then(setRows); api.get<Any>("/api/admin/health").then(setHealth); }, []);
+  const use = (a: number | null, b: number | null) => <span className={b && a != null && a >= b * 0.8 ? "font-semibold text-critical" : ""}>{a ?? "–"} / {b ?? "–"}</span>;
+  return (
+    <div className="space-y-4">
+      {health && <Card><CardHeader><CardTitle>Platform health</CardTitle></CardHeader><CardContent className="grid gap-1 text-xs sm:grid-cols-3">
+        {Object.entries(health).map(([k, v]) => <p key={k} className="flex justify-between gap-2"><span className="text-slate-500">{k}</span><b className="truncate">{typeof v === "object" && v !== null ? JSON.stringify(v) : String(v)}</b></p>)}
+      </CardContent></Card>}
+      {!rows ? <Skeleton className="h-40" /> : rows.length === 0 ? <Alert tone="info">No pilot accounts yet. Use &quot;Make pilot&quot; on the Organisations tab or give a dealership a PILOT_SIGNUP_CODES code.</Alert> : <Card><Table>
+        <THead><tr><TH>Pilot</TH><TH>Ends</TH><TH>Members</TH><TH>Active vehicles</TH><TH>AI this month</TH><TH>Docs (7d / total)</TH><TH>Failed jobs 7d</TH><TH>Errors 7d</TH><TH>Last activity</TH></tr></THead>
+        <TBody>{rows.map((r) => (
+          <TR key={r.id}><TD><p className="font-medium">{r.name}</p><p className="text-xs text-slate-400">{r.pilot_label} · {r.subscription_status}</p></TD>
+            <TD className="text-xs">{formatDate(r.pilot_ends_at)}{r.days_left != null && <span className="text-slate-400"> ({r.days_left}d)</span>}</TD>
+            <TD>{use(r.members, r.max_members)}</TD><TD>{use(r.active_vehicles, r.max_active_vehicles)}</TD><TD>{use(r.ai_calls_this_month, r.max_ai_per_month)}</TD>
+            <TD>{r.documents_last_7d} / {r.documents_total}</TD><TD>{r.failed_jobs_last_7d}</TD><TD>{r.errors_last_7d}</TD><TD className="text-xs">{formatDate(r.last_activity_at, true)}</TD></TR>
+        ))}</TBody>
+      </Table></Card>}
     </div>
   );
 }
@@ -201,8 +236,9 @@ export default function Admin() {
     <div>
       <PageHeader title="Platform administration" description="Dealership documents are not accessible from this panel." />
       <Tabs defaultValue="overview">
-        <TabsList>{["overview", "organisations", "users", "plans", "rules", "logs"].map((k) => <TabsTrigger key={k} value={k} className="capitalize">{k}</TabsTrigger>)}</TabsList>
+        <TabsList>{["overview", "pilot", "organisations", "users", "plans", "rules", "logs"].map((k) => <TabsTrigger key={k} value={k} className="capitalize">{k}</TabsTrigger>)}</TabsList>
         <TabsContent value="overview"><Overview /></TabsContent>
+        <TabsContent value="pilot"><Pilot /></TabsContent>
         <TabsContent value="organisations"><Orgs plans={plans} /></TabsContent>
         <TabsContent value="users"><Users /></TabsContent>
         <TabsContent value="plans"><Plans plans={plans} reload={loadPlans} /></TabsContent>

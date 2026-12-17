@@ -5,7 +5,6 @@ import zipfile
 from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, Request
-from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
@@ -191,44 +190,84 @@ def _user_names(db: Session, ids: set) -> dict:
 
 
 # ------------------------------------------------------------------------------------------- GDPR
-def _rows(db, model, org_id):
-    out = []
-    for r in db.scalars(select(model).where(model.organisation_id == org_id)).all():
-        d = {}
-        for c in model.__table__.columns:
-            v = getattr(r, c.key)
-            d[c.key] = v.isoformat() if hasattr(v, "isoformat") else (str(v) if v is not None and not isinstance(v, (int, float, bool, str, list, dict)) else v)
-        out.append(d)
-    return out
+EXPORT_TABLES = [("vehicles", Vehicle), ("documents", VehicleDocument), ("extracted_fields", ExtractedField),
+                 ("analyses", AIAnalysis), ("findings", ComplianceFinding), ("advertisements", Advertisement),
+                 ("contracts", Contract), ("audit_logs", AuditLog), ("usage_records", UsageRecord),
+                 ("notifications", Notification)]
+
+
+def _json_value(v):
+    if hasattr(v, "isoformat"):
+        return v.isoformat()
+    if v is not None and not isinstance(v, (int, float, bool, str, list, dict)):
+        return str(v)
+    return v
+
+
+def _write_table(z: zipfile.ZipFile, db: Session, name: str, model, org_id) -> None:
+    """Stream one table into the ZIP as a JSON array, 500 rows at a time (no ORM identity map growth)."""
+    table = model.__table__
+    cols = [c for c in table.columns if not (model is VehicleDocument and c.key == "extracted_text")]
+    q = select(*cols).where(table.c.organisation_id == org_id).execution_options(yield_per=500)
+    with z.open(f"{name}.json", "w", force_zip64=True) as f:
+        f.write(b"[")
+        first = True
+        for row in db.execute(q):
+            f.write((b"" if first else b",") + b"\n  " + json.dumps(
+                {c.key: _json_value(v) for c, v in zip(cols, row)}, default=str).encode())
+            first = False
+        f.write(b"\n]\n")
+
+
+def build_export(db: Session, org: Organisation, member_list: list, out) -> int:
+    """Write the complete GDPR export (JSON data + all stored files) as a ZIP into the file object `out`.
+    Memory use stays flat: rows are streamed in batches and files are copied in 1 MB chunks (AUD-26).
+    Returns the number of files."""
+    storage = get_storage()
+    n_files = 0
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, allowZip64=True) as z:
+        z.writestr("organisation.json", json.dumps(org_out(org), indent=2, default=str))
+        for name, model in EXPORT_TABLES:
+            _write_table(z, db, name, model, org.id)
+        z.writestr("members.json", json.dumps(member_list, indent=2, default=str))
+        q = (select(VehicleDocument.id, VehicleDocument.vehicle_id, VehicleDocument.original_filename,
+                    VehicleDocument.storage_key)
+             .where(VehicleDocument.organisation_id == org.id).execution_options(yield_per=500))
+        for doc_id, vehicle_id, filename, key in db.execute(q):
+            try:
+                with z.open(f"files/{vehicle_id}/{doc_id}_{filename}", "w", force_zip64=True) as f:
+                    storage.copy_to(key, f)
+                n_files += 1
+            except Exception:
+                z.writestr(f"files/{vehicle_id}/{doc_id}_MISSING.txt", "file missing from storage")
+    return n_files
 
 
 @router.get("/export")
-def export_data(ctx: OrgContext = Depends(require_role("owner"))):
-    """GDPR data export: all organisation data as JSON plus every stored file, in one ZIP."""
-    buf = io.BytesIO()
-    storage = get_storage()
-    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
-        z.writestr("organisation.json", json.dumps(org_out(ctx.org), indent=2, default=str))
-        for name, model in [("vehicles", Vehicle), ("documents", VehicleDocument), ("extracted_fields", ExtractedField),
-                            ("analyses", AIAnalysis), ("findings", ComplianceFinding), ("advertisements", Advertisement),
-                            ("contracts", Contract), ("audit_logs", AuditLog), ("usage_records", UsageRecord),
-                            ("notifications", Notification)]:
-            rows = _rows(ctx.db, model, ctx.org_id)
-            if model is VehicleDocument:
-                for r in rows:
-                    r.pop("extracted_text", None)
-            z.writestr(f"{name}.json", json.dumps(rows, indent=2, default=str))
-        z.writestr("members.json", json.dumps(members(ctx), indent=2, default=str))
-        for d in ctx.db.scalars(select(VehicleDocument).where(VehicleDocument.organisation_id == ctx.org_id)).all():
-            try:
-                z.writestr(f"files/{d.vehicle_id}/{d.id}_{d.original_filename}", storage.get(d.storage_key))
-            except Exception:
-                z.writestr(f"files/{d.vehicle_id}/{d.id}_MISSING.txt", "file missing from storage")
-    audit(ctx.db, ctx.org_id, ctx.user.id, "gdpr.export", "organisation", ctx.org_id)
-    ctx.db.commit()
-    buf.seek(0)
+def export_data(request: Request, ctx: OrgContext = Depends(require_role("owner"))):
+    """GDPR data export: all organisation data as JSON plus every stored file, in one ZIP.
+
+    The ZIP is built in a temporary file (EXPORT_TMP_DIR) and streamed from disk, then deleted, so large
+    exports do not have to fit in memory."""
+    import os
+    import tempfile
+    from fastapi.responses import FileResponse
+    from starlette.background import BackgroundTask
+    from ..ratelimit import limit
+    limit(request, "gdpr_export", 5, 3600)
+    tmp = tempfile.NamedTemporaryFile(prefix="autocheck-export-", suffix=".zip", delete=False,
+                                      dir=get_settings().export_tmp_dir or None)
+    try:
+        with tmp:
+            n_files = build_export(ctx.db, ctx.org, members(ctx), tmp)
+        audit(ctx.db, ctx.org_id, ctx.user.id, "gdpr.export", "organisation", ctx.org_id, details={"files": n_files})
+        ctx.db.commit()
+    except Exception:
+        os.unlink(tmp.name)
+        raise
     fname = f"autocheck-export-{datetime.now().strftime('%Y%m%d')}.zip"
-    return StreamingResponse(buf, media_type="application/zip", headers={"Content-Disposition": f'attachment; filename="{fname}"'})
+    return FileResponse(tmp.name, media_type="application/zip", filename=fname,
+                        background=BackgroundTask(os.unlink, tmp.name))
 
 
 def purge_organisation(db: Session, org: Organisation) -> int:
