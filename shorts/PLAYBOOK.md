@@ -1,6 +1,6 @@
 # Daily Shorts playbook (for the scheduled Claude session)
 
-Goal of one run: make **one** new English YouTube Short (45–60 s, 1080x1920) in the house style and
+Goal of one run: learn from the channel's numbers, then make **one** new English YouTube Short (45–60 s, 1080x1920) in the house style and
 upload it **publicly** to the connected channel. Quality over speed.
 
 ## House style (copy `videos/icecube.py`)
@@ -22,12 +22,28 @@ upload it **publicly** to the connected channel. Quality over speed.
 - Captions on screen must match what the voice says. Keep the voice lines short and punchy.
 - Spell numbers out in LINES ("twenty-five degrees") so the voice reads them well.
 
+## Learning loop (every run)
+- `python3 tools/stats.py` shows every video on the channel with views, views per hour since publishing,
+  like % and comment %, joined with each engine video's `STYLE` tags (topic, metaphor, hook, hook_text,
+  study, cta). Videos younger than ~24 h are too early to judge; compare videos at similar age.
+- `LEARNINGS.md` is the channel's memory. Read it before choosing what to make. After looking at the
+  stats, update it: refresh the scoreboard (top and bottom performers with numbers), and write down
+  concrete, evidence-based conclusions ("falling-object hooks beat slow intros: 3 videos, ~2x views/h").
+  Don't conclude from one video; mark ideas as hypotheses until several videos back them up.
+- Choose the next video with explore/exploit: most runs (about 3 in 5) build on patterns that are winning
+  (similar topic family, hook type, title style); the rest test one new idea at a time (a new topic family,
+  hook type, title format or length) so the channel keeps learning. Write which hypothesis this video tests
+  in its `STYLE["test"]`.
+- Every video module must have a `STYLE` dict (see `videos/icecube.py`) so its performance can be tracked.
+- Title and first 2 seconds matter most for Shorts: learn which title patterns and hook lines win.
+
 ## Steps
 1. Setup (once per container):
    `pip install -q kokoro-onnx soundfile` and, if `$TTS_DIR` (default `<repo>/../tts`) lacks them, download
    `https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx` and
    `.../voices-v1.0.bin` into it.
-2. `python3 tools/channel_titles.py` → pick a fresh topic + metaphor + study.
+2. Learn: `python3 tools/stats.py`, read and update `LEARNINGS.md` (see Learning loop), then pick a fresh
+   topic + metaphor + study that is not on the channel yet.
 3. Write `videos/<slug>.py` (slug = short snake_case). Same interface as `videos/icecube.py`
    (CAPS, TOTAL, HOOK_LINE, LINES, META, draw_scene, hook, HOOK_HITS, optional SFX_TICKS / SFX_SHIMMER).
    Reuse engine helpers: figure, iso_box, sign, bars, source, arrow_down, pointer, shockwave, shatter, hook_title.
@@ -37,5 +53,5 @@ upload it **publicly** to the connected channel. Quality over speed.
    META title ≤ 100 chars and ends with `#shorts`; description includes the source and 4–5 hashtags.
 6. Upload exactly once: `python3 tools/upload_youtube.py out/<slug>.mp4 out/<slug>.meta.json`.
    If the result is unclear, run `tools/channel_titles.py` to check before ever retrying (a retry posts a duplicate).
-7. Commit `videos/<slug>.py` (never the mp4/out folder) and push to the working branch.
+7. Commit `videos/<slug>.py` and `LEARNINGS.md` (never the mp4/out folder) and push to the working branch.
 8. Finish with one line: title + https://youtube.com/shorts/<id>.

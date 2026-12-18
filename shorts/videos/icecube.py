@@ -60,6 +60,16 @@ META = {
     "tags": ["motivation", "mindset", "psychology", "self improvement", "discipline", "progress", "shorts"],
 }
 
+# tags used by tools/stats.py to learn what performs
+STYLE = {
+    "topic": "motivation / progress",
+    "metaphor": "ice cube + thermometer",
+    "hook": "object falls, impact, shatters",
+    "hook_text": "THIS ICE CUBE WILL CHANGE YOUR LIFE.",
+    "study": "Amabile & Kramer 2011",
+    "cta": "comment 31",
+}
+
 def ice_cube(d, cx, fy, size, melt, a, t, crack=0.0):
     if a <= 0: return
     h = size * (1 - 0.92 * melt); sp = size * (1 + 0.15 * melt)
