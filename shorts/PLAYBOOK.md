@@ -11,7 +11,14 @@ upload it **publicly** to the connected channel. Quality over speed.
   seed under ground, bamboo, compound-interest snowball, rubber band, iceberg, dominoes, ...).
 - A real study with author, institution and year, shown as numbers/bars, with `source(d, ...)` at the bottom.
 - Ends with a "Comment <WORD>" call to action and a bouncing arrow.
-- **First 3 seconds = crazy hook animation** (something falls/explodes/shatters/launches/transforms, with
+- **First 3 seconds = a 3D hook clip** rendered with Blender (`HOOK_3D`, see `hook3d.py` and
+  `videos/icecube3d.py`): a blue grid "test room" where a projectile (bullet, rocket, ball, dart) hits a
+  target (watermelon, egg, glass, balloon, ice cube, piggy bank) in slow motion, with a big word on top
+  (`hook_label`) that names the problem, e.g. "THIS BULLET IS / OVERTHINKING", "THIS PIGGY BANK / IS BROKE".
+  The object stands for the viewer's problem; the impact is the turn. This is what makes people stop
+  scrolling (the reference creator gets 40k+ likes with it). Vary projectile/target/camera between videos.
+  Fallback if Blender fails: the 2D line-art hook
+- (old 2D hook) **First 3 seconds = crazy hook animation** (something falls/explodes/shatters/launches/transforms, with
   `HOOK_HITS` for flash + shake + boom) and a clickbait-y but honest line, e.g. "THIS SPRING / EXPLAINS / YOUR LIFE."
 
 ## Rules for content
@@ -42,6 +49,10 @@ upload it **publicly** to the connected channel. Quality over speed.
    `pip install -q kokoro-onnx soundfile` and, if `$TTS_DIR` (default `<repo>/../tts`) lacks them, download
    `https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx` and
    `.../voices-v1.0.bin` into it.
+   3D hooks need Blender's Python module in a Python 3.11 env next to the repo:
+   `pip install -q uv && uv venv -q -p 3.11 <repo>/../bpyenv && VIRTUAL_ENV=<repo>/../bpyenv uv pip install -q bpy==5.0.1 numpy`
+   (or set `BPY_PYTHON`). The hook clip renders in ~8–10 minutes on CPU; run the final render in the
+   background if a command would exceed 10 minutes.
 2. Learn: `python3 tools/stats.py`, read and update `LEARNINGS.md` (see Learning loop), then pick a fresh
    topic + metaphor + study that is not on the channel yet.
 3. Write `videos/<slug>.py` (slug = short snake_case). Same interface as `videos/icecube.py`

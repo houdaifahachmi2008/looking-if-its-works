@@ -13,6 +13,9 @@ optional:
   SFX_TICKS  design times for a short tick sound
   SFX_SHIMMER design times for a shimmer sound
   HOOK_ZOOM_Y  y the hook zoom centres on (default FLOOR-350)
+  HOOK_3D    dict -> render the hook as a 3D Blender clip in a blue grid room (see hook3d.py for keys,
+             e.g. {"projectile": "bullet", "target": "watermelon"}); hook() then only draws text on top
+             (use hook_label). Set HOOK_HITS to the impact time (impact_frame / 30).
 
 The voice is synthesised first; each caption's slot is stretched/compressed to the length of its
 line, and the design timeline is warped to match, so visuals stay in sync with the voice.
@@ -171,6 +174,19 @@ def hook_title(d, t, lines):
             d.arc([W / 2 - hw, y - size * 0.75, W / 2 + hw, y + size * 0.75], -100, -100 + 360 * ease(ps),
                   fill=rgba(RED, 0.95), width=6)
 
+def hook_label(d, t, t0, text, y=1380, col=RED, size=120, small=None):
+    """big word over a 3D hook (e.g. 'OVERTHINKING'), with dark outline so it reads on bright scenes"""
+    if t < t0: return
+    p = pr(t, t0, 0.2); s = 1 + 0.45 * (1 - ease(p))
+    f = font(F900, size * s)
+    while f.getlength(text) > 1000 and size > 50:
+        size -= 6; f = font(F900, size * s)
+    d.text((W / 2, y), text, font=f, fill=rgba(col, ease(p)), anchor="mm",
+           stroke_width=6, stroke_fill=rgba((20, 0, 0), ease(p)))
+    if small:
+        d.text((W / 2, y - size * 0.95), small, font=font(F800, 52), fill=rgba(WHITE, ease(p)), anchor="mm",
+               stroke_width=4, stroke_fill=rgba((0, 0, 0), ease(p)))
+
 # ---------------------------------------------------------------- captions
 def draw_caption(V, d, t):
     caps = V.CAPS
@@ -233,11 +249,12 @@ def dust(d, t):
         a = 0.25 + 0.35 * (0.5 + 0.5 * math.sin(t * 1.5 + ph * 10)); r = 1.5 + 2 * s
         d.ellipse([px - r, py - r, px + r, py + r], fill=rgba(WHITE, a))
 
-def compose(fg):
+def compose(fg, base=None):
     small = fg.resize((W // 4, H // 4), Image.BILINEAR).filter(ImageFilter.GaussianBlur(5))
     g = np.asarray(small.resize((W, H), Image.BILINEAR)).astype(np.float32)
     add = g[..., :3] * (g[..., 3:4] / 255.0) * 0.9
-    arr = np.clip(BG.astype(np.float32) + add, 0, 255).astype(np.uint8)
+    bg = BG.astype(np.float32) if base is None else np.asarray(base).astype(np.float32)
+    arr = np.clip(bg + add, 0, 255).astype(np.uint8)
     out = Image.fromarray(arr).convert("RGBA"); out.alpha_composite(fg)
     return out.convert("RGB")
 
@@ -258,6 +275,7 @@ class Video:
         self.clips = self._synth([V.HOOK_LINE] + list(V.LINES))
         self.durs = [len(c) / SR for c in self.clips]
         self.HOOK = max(3.0, self.durs[0] + 0.35)
+        self.hook_frames = self._hook3d() if getattr(V, "HOOK_3D", None) else None
         self.O = [c[0] for c in V.CAPS] + [V.TOTAL]
         self.N = [0.0]
         for i in range(len(V.CAPS)):
@@ -281,6 +299,22 @@ class Video:
         np.savez(cache, texts=np.array(texts, dtype=object), voice=VOICE, clips=np.array(clips, dtype=object))
         return clips
 
+    def _hook3d(self):
+        """render (or reuse) the Blender hook clip; returns sorted frame paths"""
+        import glob, hashlib
+        spec = dict(self.V.HOOK_3D)
+        spec.setdefault("frames", int(math.ceil(self.HOOK * 30)) + 3)
+        key = hashlib.md5(json.dumps(spec, sort_keys=True).encode()).hexdigest()[:10]
+        d = os.path.join(OUT, f"_{self.slug}_hook3d_{key}")
+        files = sorted(glob.glob(os.path.join(d, "f_*.png")))
+        if len(files) < spec["frames"]:
+            py = os.environ.get("BPY_PYTHON", os.path.join(os.path.dirname(os.path.dirname(ROOT)), "bpyenv", "bin", "python"))
+            print("rendering 3D hook with Blender ...", flush=True)
+            subprocess.run([py, os.path.join(ROOT, "hook3d.py"), json.dumps(spec), d], check=True,
+                           stdout=subprocess.DEVNULL)
+            files = sorted(glob.glob(os.path.join(d, "f_*.png")))
+        return files
+
     def warp(self, T):
         O, N = self.O, self.N
         for i in range(len(N) - 1):
@@ -296,10 +330,15 @@ class Video:
     def render(self, T):
         V = self.V
         fg = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(fg)
-        dust(d, T)
+        if not (T < self.HOOK and self.hook_frames): dust(d, T)
         if T < self.HOOK:
             V.hook(d, T)
-            img = compose(fg)
+            if self.hook_frames:
+                i = min(len(self.hook_frames) - 1, int(T * 30))
+                base = Image.open(self.hook_frames[i]).convert("RGB").resize((W, H), Image.BICUBIC)
+                img = compose(fg, base)
+            else:
+                img = compose(fg)
             for t0, s in V.HOOK_HITS:
                 if t0 <= T < t0 + 0.25:
                     img = Image.blend(img, Image.new("RGB", (W, H), (255, 255, 255)), 0.8 * s * (1 - (T - t0) / 0.25))
