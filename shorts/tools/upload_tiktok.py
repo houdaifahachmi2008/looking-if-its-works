@@ -3,6 +3,8 @@
 python3 tools/upload_tiktok.py video.mp4 meta.json
 Uses meta.json's "tiktok_caption" if present, else title + description hashtags.
 Labels the post as AI-generated (is_aigc). Never re-run for a video already logged as posted.
+While Composio's TikTok app is unaudited, TikTok refuses direct public posts; the script then sends the
+video to the TikTok inbox as a draft and prints the caption, which the user pastes when tapping Post.
 """
 import base64, hashlib, json, os, re, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -23,7 +25,7 @@ def main(video, meta_path):
     if os.path.exists(log):
         for line in open(log):
             e = json.loads(line)
-            if e.get("md5") == md5 and e.get("status") == "posted":
+            if e.get("md5") == md5 and e.get("status") in ("posted", "inbox"):
                 print("already posted:", e.get("publish_id")); return
     c = MCP(); name = os.path.basename(video); remote = f"/home/user/tt_{md5}.mp4"
     wb(c, f"open('{remote}','wb').close(); print('ok')", "STAGING_START")
@@ -42,6 +44,12 @@ args = json.loads({json.dumps(json.dumps(args))})
 args['file_to_upload'] = {{'name': '{name}', 'mimetype': 'video/mp4', 's3key': s3key}}
 r, e = run_composio_tool('TIKTOK_UPLOAD_VIDEO', args)
 print('UPLOAD', json.dumps({{'error': e, 'result': r}})[:1500])
+if e and 'unaudited_client' in str(e):
+    # Composio's TikTok app is not audited: direct public posting is refused, so send it to the
+    # creator's TikTok inbox as a draft instead (the user taps Post in the app)
+    args2 = {{'file_to_upload': args['file_to_upload'], 'publish': False}}
+    r, e = run_composio_tool('TIKTOK_UPLOAD_VIDEO', args2)
+    print('INBOX_UPLOAD', json.dumps({{'error': e, 'result': r}})[:800])
 pid = None
 def find(o):
     global pid
@@ -65,11 +73,14 @@ print('STATUS', (st or '')[:800])
     stdout = json.loads(out)["data"]["stdout"] if out.strip().startswith("{") else out
     print(stdout[-2500:])
     pid = re.search(r"PUBLISH_ID (\S+)", stdout); pid = pid.group(1) if pid else None
-    status = "posted" if "PUBLISH_COMPLETE" in stdout else ("pending" if pid and pid != "None" else "failed")
+    status = ("posted" if "PUBLISH_COMPLETE" in stdout else "inbox" if "SEND_TO_USER_INBOX" in stdout
+              else "pending" if pid and pid != "None" else "failed")
     with open(log, "a") as f:
         f.write(json.dumps({"time": time.strftime("%Y-%m-%d %H:%M:%S"), "file": name, "md5": md5,
                             "status": status, "publish_id": pid}) + "\n")
     print("TIKTOK", status, pid)
+    if status == "inbox":
+        print("TIKTOK_CAPTION_FOR_USER:\n" + caption_for(meta))
 
 if __name__ == "__main__":
     main(sys.argv[1], sys.argv[2])
