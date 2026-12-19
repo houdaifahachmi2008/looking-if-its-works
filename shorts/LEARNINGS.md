@@ -2,17 +2,24 @@
 
 Updated by every scheduled run. Newest conclusions on top. Numbers come from `tools/stats.py`.
 
-## Scoreboard (2026-12-18)
-| video | age | views | views/h | notes |
-|---|---|---|---|---|
-| Why your hard work feels invisible 🧊 (icecube, engine) | 1 h | 44 | 44 | first engine video; too early to judge |
-| Find the Odd Emoji in 5 Seconds 👀 (old quiz, not engine) | 49 h | 1605 | 33 | best old video |
-| Old optical-illusion / quiz Shorts (not engine) | 3–13 days | 350–1100 | 3–17 | baseline from before the engine |
-
-Baseline to beat: old quiz Shorts reach roughly 1,000 views in their first days.
+## Scoreboard (2026-12-19 ~11:30 UTC)
+| video | age | views | notes |
+|---|---|---|---|
+| Why your hard work feels invisible 🧊 (icecube) | 24 h | 984 | best views/h on the whole channel (41/h) |
+| Why nothing you buy keeps you happy 🏃 (treadmill, money) | 24 h | 22 | flopped |
+| Why your new habit keeps failing at day 21 🚀 | 18 h | 14 | flopped |
+| Why your new habits keep failing 🌱 | 3 h | 11 | same topic as the day-21 video (duplicate: titles tool was broken) |
+| Old quiz Shorts (illusions, "spot the odd one") | days | ~1,000 | old baseline; the newest quiz uploads also get 0–200 |
 
 ## Conclusions
-- (none yet: need more engine videos at 24 h+ age)
+- The engine style CAN work (icecube: 984 views in 24 h), but 3 of 4 engine videos got ~10–25 views.
+  So the style alone is not enough: the first seconds and the topic decide whether YouTube pushes it.
+- icecube's hook was a concrete, visual mystery ("THIS ICE CUBE WILL CHANGE YOUR LIFE." + cube falling and
+  shattering). Prefer hooks built around one surprising physical object; avoid abstract hooks.
+- Do NOT repeat topics: two "habit" videos in one day. Always run tools/channel_titles.py (fixed on
+  2026-12-19: it used to show only 2 videos) and avoid any topic already listed.
+- Many uploads per day on a small channel compete with each other; a flop right after a flop is likely.
+  Quality and variety per video matter more than volume.
 
 ## Hypotheses to test
 - Falling / exploding object hook + "THIS <OBJECT> WILL CHANGE YOUR LIFE." beats a calm intro.
