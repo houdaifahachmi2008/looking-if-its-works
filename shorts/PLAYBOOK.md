@@ -11,13 +11,20 @@ upload it **publicly** to the connected channel. Quality over speed.
   seed under ground, bamboo, compound-interest snowball, rubber band, iceberg, dominoes, ...).
 - A real study with author, institution and year, shown as numbers/bars, with `source(d, ...)` at the bottom.
 - Ends with a "Comment <WORD>" call to action and a bouncing arrow.
-- **First 3 seconds = a 3D hook clip** rendered with Blender (`HOOK_3D`, see `hook3d.py` and
-  `videos/icecube3d.py`): a blue grid "test room" where a projectile (bullet, rocket, ball, dart) hits a
-  target (watermelon, egg, glass, balloon, ice cube, piggy bank) in slow motion, with a big word on top
-  (`hook_label`) that names the problem, e.g. "THIS BULLET IS / OVERTHINKING", "THIS PIGGY BANK / IS BROKE".
-  The object stands for the viewer's problem; the impact is the turn. This is what makes people stop
-  scrolling (the reference creator gets 40k+ likes with it). Vary projectile/target/camera between videos.
-  Fallback if Blender fails: the 2D line-art hook
+- **First 3–4 seconds = a 3D hook clip that shows THE VIDEO'S OWN METAPHOR** (Blender, `HOOK_3D`, see
+  `hook3d.py` and `videos/icecube3d.py`). The hook is the opening of the same story, not a random
+  explosion: ice-cube video → a real ice cube next to a rising thermometer that suddenly melts; trampoline
+  video → a rocket launched from a net that stretches; overthinking video → a bullet that "can't decide".
+  Show the metaphor object in a blue grid "test room", let something strange happen to it, and name it
+  with a big label + the voice ("THIS ICE CUBE DID NOTHING FOR 31°. THEN THIS HAPPENED."). The body must
+  then explain exactly that object. Never use a 3D object the body doesn't talk about.
+  - Built-in scenes: `{"scene": "melt"}` (ice cube + thermometer + heat lamp), `{"scene": "impact", ...}`
+    (projectile hits target: only when the metaphor IS about an impact).
+  - For any other metaphor write the scene yourself: `HOOK_3D = {"script": "videos/<slug>_hook3d.py"}` with a
+    `build()` that uses the helpers in hook3d.py (mat, cam_path, key, show_from, light, key_light, ...).
+    Test a few frames first with `{"only_frames": [5, 40, 70]}` and look at them: object fully in frame,
+    readable, nothing cut off, the key moment clearly visible.
+  - Time the impact (`impact_frame`, `HOOK_HITS`) to the word in HOOK_LINE where the twist happens.
 - (old 2D hook) **First 3 seconds = crazy hook animation** (something falls/explodes/shatters/launches/transforms, with
   `HOOK_HITS` for flash + shake + boom) and a clickbait-y but honest line, e.g. "THIS SPRING / EXPLAINS / YOUR LIFE."
 

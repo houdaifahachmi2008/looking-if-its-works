@@ -4,6 +4,10 @@
 
 Renders a 3-second clip (90 frames @30fps, 720x1280) as PNG frames in a blue grid "test room".
 Spec keys (all optional):
+  scene:      "impact" (projectile hits target, default) | "melt" (ice cube + thermometer + heat lamp)
+  script:     path to a .py file that defines build() and makes its own scene with the helpers here
+              (mat, plane, key, show_from, hide_from, cam_path, light, key_light, key_mat_emission,
+              floor_obj, rnd, HIT, NF, SLOW). Use this so the 3D hook shows THE VIDEO'S OWN METAPHOR.
   projectile: "bullet" | "rocket" | "ball" | "dart" | "none"
   target:     "watermelon" | "egg" | "glass" | "balloon" | "cube" | "piggybank" | "none"
   target_mode: "hang" (on a rope) | "stand" (on the floor)
@@ -62,7 +66,7 @@ def mat(name, color, metal=0.0, rough=0.5, emit=None, emit_strength=0.0, trans=0
 def grid_mat(scale):
     m = bpy.data.materials.new("grid"); m.use_nodes = True
     nt = m.node_tree; n = nt.nodes; l = nt.links
-    b = n["Principled BSDF"]; b.inputs["Roughness"].default_value = 0.35
+    b = n["Principled BSDF"]; b.inputs["Roughness"].default_value = 0.6
     tc = n.new("ShaderNodeTexCoord"); br = n.new("ShaderNodeTexBrick")
     br.offset = 0.0; br.squash = 1.0
     br.inputs["Scale"].default_value = scale
@@ -240,22 +244,125 @@ def make_projectile():
         fl.parent = p; fl.location = (0, 0, -1.2); fl.rotation_euler = (math.pi, 0, 0)
     return p
 
-target, _ = make_target()
-proj = make_projectile()
-
-# ---------------------------------------------------------------- camera
+# ---------------------------------------------------------------- camera helpers
 bpy.ops.object.camera_add(); cam = bpy.context.object; sc.camera = cam
 cam.data.lens = 26
-look = TPOS.copy() if TGT != "none" else Vector((0, 4, 3))
-look_mid = (look + Vector((-1.2, -1, 0.65))) / 2
+
 def aim(cam_loc, at):
     d = (at - cam_loc); cam.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
-for f, loc, at in [(1, Vector((-1.4, -6.4, 1.7)), Vector((-1.0, -0.5, 1.4))),
-                   (max(4, HIT - 14), Vector((-1.2, -5.8, 1.9)), Vector((-1.0, -0.5, 1.2))),
-                   (HIT, Vector((0.0, -7.0, 4.0)), look_mid),
-                   (NF, Vector((0.6, -6.0, 4.6)), look)]:
-    cam.location = loc; aim(loc, at)
-    cam.keyframe_insert("location", frame=f); cam.keyframe_insert("rotation_euler", frame=f)
+
+def cam_path(keys, lens=None):
+    """keys: [(frame, (x,y,z) camera position, (x,y,z) look-at point)]"""
+    if lens: cam.data.lens = lens
+    for f, loc, at in keys:
+        loc, at = Vector(loc), Vector(at)
+        cam.location = loc; aim(loc, at)
+        cam.keyframe_insert("location", frame=f); cam.keyframe_insert("rotation_euler", frame=f)
+
+def light(loc, color=(1, 1, 1), energy=500, kind="POINT", size=0.5):
+    bpy.ops.object.light_add(type=kind, location=loc); o = bpy.context.object
+    o.data.color = color; o.data.energy = energy
+    if kind in ("POINT", "SPOT"): o.data.shadow_soft_size = size
+    return o
+
+def key_light(o, f, energy):
+    o.data.energy = energy; o.data.keyframe_insert("energy", frame=f)
+
+def key_mat_emission(m, f, strength):
+    b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Emission Strength"].default_value = strength
+    b.inputs["Emission Strength"].keyframe_insert("default_value", frame=f)
+
+def floor_obj(o):
+    """put an object's lowest point on the floor (z=0)"""
+    bpy.context.view_layer.update()
+    zmin = min((o.matrix_world @ Vector(c)).z for c in o.bound_box)
+    o.location.z -= zmin
+
+# ---------------------------------------------------------------- scenes
+def scene_impact():
+    """projectile hits a target (spec: projectile, target, target_mode)"""
+    make_target(); make_projectile()
+    look = TPOS.copy() if TGT != "none" else Vector((0, 4, 3))
+    look_mid = (look + Vector((-1.2, -1, 0.65))) / 2
+    cam_path([(1, (-1.4, -6.4, 1.7), (-1.0, -0.5, 1.4)),
+              (max(4, HIT - 14), (-1.2, -5.8, 1.9), (-1.0, -0.5, 1.2)),
+              (HIT, (0.0, -7.0, 4.0), look_mid),
+              (NF, (0.6, -6.0, 4.6), look)])
+
+def scene_melt():
+    """ice cube under a heat lamp next to a giant thermometer: nothing happens... then it melts at HIT"""
+    ice = mat("ice", (0.72, 0.9, 1.0), rough=0.22, trans=0.7, emit=(0.6, 0.85, 1.0), emit_strength=0.15)
+    bpy.ops.mesh.primitive_cube_add(size=2.4, location=(-0.6, 2.0, 1.2)); cube = bpy.context.object
+    bv = cube.modifiers.new("bevel", "BEVEL"); bv.width = 0.15; bv.segments = 4
+    cube.data.materials.append(ice)
+    # thermometer
+    tx, ty = 1.9, 2.4
+    glass = mat("tglass", (0.95, 0.97, 1.0), rough=0.05, trans=0.55)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.42, depth=6.0, location=(tx, ty, 3.6)); tube = bpy.context.object
+    tube.data.materials.append(glass); bpy.ops.object.shade_smooth()
+    red = mat("red", (0.9, 0.05, 0.05), rough=0.3, emit=(1, 0.1, 0.05), emit_strength=1.5)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=0.62, location=(tx, ty, 0.62)); bulb = bpy.context.object
+    bulb.data.materials.append(red); bpy.ops.object.shade_smooth()
+    bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=0.24, depth=1.0, location=(tx, ty, 0.6)); liq = bpy.context.object
+    liq.data.materials.append(red)
+    # shift the mesh so its origin is at the bottom: scaling z then grows the column upward
+    for v in liq.data.vertices: v.co.z += 0.5
+    for k in range(10):  # tick marks
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(tx - 0.55, ty, 1.4 + k * 0.5)); tk = bpy.context.object
+        tk.scale = (0.25, 0.04, 0.03 if k != 8 else 0.06)
+        tk.data.materials.append(mat(f"tick{k}", (1, 1, 1) if k != 8 else (1, 0.8, 0.1), emit=(1, 1, 1), emit_strength=0.5))
+    # liquid rises in steps (25 -> 31), then jumps to 32 at HIT
+    steps = 7
+    for k in range(steps):
+        f = 1 + int(k * (HIT - 6) / steps)
+        h = 0.9 + k * 0.5
+        liq.scale = (1, 1, h); liq.keyframe_insert("scale", frame=f)
+        liq.scale = (1, 1, h); liq.keyframe_insert("scale", frame=max(1, f + int((HIT - 6) / steps) - 2))
+    liq.scale = (1, 1, 0.9 + 3.5 + 0.5); liq.keyframe_insert("scale", frame=HIT)
+    key_mat_emission(red, HIT - 1, 1.5); key_mat_emission(red, HIT + 2, 8.0)
+    # heat lamp above the cube
+    bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=1.4, radius2=0.5, depth=1.0, location=(-0.6, 2.0, 6.0))
+    shade = bpy.context.object; shade.data.materials.append(mat("shade", (0.15, 0.15, 0.17), metal=0.8, rough=0.3))
+    bulbm = mat("lampbulb", (1, 0.6, 0.2), emit=(1, 0.5, 0.15), emit_strength=2.0)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.45, location=(-0.6, 2.0, 5.4)); lb = bpy.context.object; lb.data.materials.append(bulbm)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=0.04, depth=8, location=(-0.6, 2.0, 11.5)); bpy.context.object.data.materials.append(mat("cord", (0.1, 0.1, 0.1)))
+    heat = light((-0.6, 2.0, 4.8), color=(1, 0.55, 0.2), energy=300, size=1.0)
+    key_light(heat, 1, 200); key_light(heat, HIT - 2, 700); key_light(heat, HIT + 2, 1400)
+    key_mat_emission(bulbm, 1, 2.0); key_mat_emission(bulbm, HIT, 12.0)
+    # melt: cube shrinks into a puddle that spreads
+    cube.scale = (1, 1, 1); cube.keyframe_insert("scale", frame=HIT); cube.location.z = 1.2; cube.keyframe_insert("location", frame=HIT)
+    end = min(NF, HIT + 30)
+    for f, zs, xs in [(HIT + 8, 0.55, 1.12), (HIT + 18, 0.22, 1.3), (end, 0.02, 1.45)]:
+        cube.scale = (xs, xs, zs); cube.keyframe_insert("scale", frame=f)
+        cube.location.z = 1.2 * zs; cube.keyframe_insert("location", frame=f)
+    water = mat("water", (0.55, 0.8, 1.0), rough=0.02, trans=0.95)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=1.0, depth=0.05, location=(-0.6, 2.0, 0.03)); pud = bpy.context.object
+    pud.data.materials.append(water)
+    pud.scale = (0.01, 0.01, 1); pud.keyframe_insert("scale", frame=HIT)
+    pud.scale = (2.2, 1.9, 1); pud.keyframe_insert("scale", frame=HIT + 18)
+    pud.scale = (3.4, 2.8, 1); pud.keyframe_insert("scale", frame=end)
+    # drops flying off at the moment it gives way
+    for i in range(24):
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=rnd.uniform(0.06, 0.16)); dr = bpy.context.object
+        dr.data.materials.append(water); show_from(dr, HIT + 1)
+        d = Vector((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(0.3, 1))).normalized()
+        c0 = Vector((-0.6, 2.0, 1.6))
+        for f in range(HIT + 1, NF + 1, 3):
+            tt = (f - HIT) / 30 * SLOW * 1.6
+            p = c0 + d * 6 * tt + Vector((0, 0, -9.8 * tt * tt / 2)); p.z = max(0.05, p.z)
+            dr.location = p; dr.keyframe_insert("location", frame=f)
+    cam_path([(1, (0.4, -7.4, 2.6), (0.5, 2.0, 2.6)),
+              (HIT - 4, (0.5, -6.6, 2.8), (0.5, 2.0, 2.5)),
+              (HIT + 4, (0.5, -7.2, 3.8), (0.4, 2.0, 1.6)),
+              (NF, (0.5, -8.0, 4.6), (0.4, 2.0, 1.2))], lens=24)
+
+SCENES = {"impact": scene_impact, "melt": scene_melt}
+if spec.get("script"):
+    # a video can bring its own scene: a .py file defining build(), using the helpers in this module
+    ns = dict(globals()); exec(open(spec["script"]).read(), ns); ns["build"]()
+else:
+    SCENES[spec.get("scene", "impact")]()
 
 frames = [int(x) for x in spec["only_frames"]] if "only_frames" in spec else None
 if frames:

@@ -304,6 +304,8 @@ class Video:
         import glob, hashlib
         spec = dict(self.V.HOOK_3D)
         spec.setdefault("frames", int(math.ceil(self.HOOK * 30)) + 3)
+        if spec.get("script") and not os.path.isabs(spec["script"]):
+            spec["script"] = os.path.join(ROOT, spec["script"])
         key = hashlib.md5(json.dumps(spec, sort_keys=True).encode()).hexdigest()[:10]
         d = os.path.join(OUT, f"_{self.slug}_hook3d_{key}")
         files = sorted(glob.glob(os.path.join(d, "f_*.png")))
