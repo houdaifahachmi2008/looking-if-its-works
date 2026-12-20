@@ -60,7 +60,7 @@ else:
     s3key = d.get('s3key') or (d.get('uploaded_file') or {{}}).get('s3key')
     args = json.loads({json.dumps(json.dumps(args))})
     args['videoFile'] = {{'name': '{name}', 'mimetype': 'video/mp4', 's3key': s3key}}
-    r, e = run_composio_tool('YOUTUBE_MULTIPART_UPLOAD_VIDEO', args)
+    r, e = run_composio_tool('YOUTUBE_MULTIPART_UPLOAD_VIDEO', args, account='youtube_peaked-papist')
     print('UPLOAD_RESULT', json.dumps({{'error': e, 'result': r}})[:3000])
 """
     out = wb(c, code, "UPLOADING_VIDEO")

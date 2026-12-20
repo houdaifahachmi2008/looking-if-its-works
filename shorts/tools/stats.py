@@ -43,7 +43,7 @@ ids, token = [], None
 for _ in range(10):
     a = {"mine": True, "maxResults": 50, "part": "snippet"}
     if token: a["pageToken"] = token
-    r, e = run_composio_tool("YOUTUBE_LIST_CHANNEL_VIDEOS", a)
+    r, e = run_composio_tool("YOUTUBE_LIST_CHANNEL_VIDEOS", a, account="youtube_peaked-papist")
     if e: raise RuntimeError(e)
     d = r.get("data", r)
     for it in d.get("items", []):
@@ -53,7 +53,7 @@ for _ in range(10):
     if not token: break
 ids = list(dict.fromkeys(ids)); rows = []
 for i in range(0, len(ids), 50):
-    r, e = run_composio_tool("YOUTUBE_GET_VIDEO_DETAILS_BATCH", {"id": ids[i:i+50], "parts": ["snippet", "statistics"]})
+    r, e = run_composio_tool("YOUTUBE_GET_VIDEO_DETAILS_BATCH", {"id": ids[i:i+50], "parts": ["snippet", "statistics"]}, account="youtube_peaked-papist")
     if e: raise RuntimeError(e)
     for it in r.get("data", r).get("items", []):
         s = it.get("statistics", {})
