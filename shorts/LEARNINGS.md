@@ -28,3 +28,14 @@ Updated by every scheduled run. Newest conclusions on top. Numbers come from `to
 - 40–45 s vs 55–60 s length.
 - Curiosity from the old channel: optical illusions / "test your brain" did well; a psychology video
   framed as "your brain can't help doing this" may bridge the old audience and the new style.
+
+## 2026-12-21 – retention is the bottleneck
+- YouTube Analytics: "hard work feels invisible" (56 s) avg watched 28 s = 51.6%; "nothing you buy" 45.1%;
+  "habit day 21" 42.5%. Half the viewers leave before the end.
+- Pattern in views: the good videos climb to ~600–1100 views in the first day and then stall; weak ones stop
+  under ~150. Stalling at ~1000 = YouTube's next test batch is not passed because of low watch-through.
+- Best views/h so far: "one mistake makes people like you more" (social-psych, curiosity claim),
+  "everyone is watching you" (spotlight effect), "24 options" (choice overload). Social/self-image topics
+  that the viewer recognises in themselves win; money/consumption and habit topics lose.
+- Hypothesis to test next: 25–35 s videos with an immediate voice hook and a loop ending raise watched %
+  above 70% and break the ~1000-view ceiling.

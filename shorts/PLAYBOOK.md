@@ -1,9 +1,26 @@
 # Daily Shorts playbook (for the scheduled Claude session)
 
-Goal of one run: learn from the channel's numbers, then make **one** new English YouTube Short (45–60 s, 1080x1920) in the house style and
+Goal of one run: learn from the channel's numbers, then make **one** new English YouTube Short (**25–35 s**, 1080x1920) in the house style and
 upload it **publicly** to the connected channel. Quality over speed.
 
-## House style (copy `videos/icecube.py`)
+## Retention first (the #1 reason for low views, measured 2026-12-21)
+Viewers watched only 42–52% of our 56-second videos. Shorts only get pushed past ~1000 views when most
+viewers watch to the end (and rewatch). So every video must be built for watch-through:
+- **Length 25–35 s.** Cut everything that is not the hook, the metaphor, the one study number and the
+  payoff. One idea per video. Fewer, shorter voice lines (aim for ~70–90 words total).
+- **Second 0 already says something:** the voice starts on frame 0 with the hook line and the big label is
+  on screen from frame 0. No silent build-up, no logo, no slow zoom. The 3D hook is at most ~2.5 s.
+- **Open a loop in the first line, close it in the last seconds** ("…then this happened" → payoff at the end),
+  and a mid-video re-hook around 40–60% ("but here's the weird part").
+- **Seamless loop:** the last line should lead back into the first frame (end on the same object/shot as the
+  hook, or a sentence that the opening line completes), so viewers rewatch.
+- Change something on screen at least every ~1.5 s (new word, object motion, zoom, colour flash).
+- **Titles:** vary the pattern (not every title "Why …"): a surprising claim, a number, a "you" question,
+  "Stop doing X", etc. Max ~50 characters. Title must match the hook.
+- Judge videos by `watched %` (tools/stats.py, YouTube Analytics, ~2 days delay) as well as views/h.
+  Target: watched % above 70%. Record what pushes it up in LEARNINGS.md.
+
+## House style (copy `videos/icecube.py`, but shorter)
 - Black background, floating dust, glowing thin line art, white stick figure, floor line at `FLOOR`.
 - Small lowercase "lead" line + big UPPERCASE caption revealed word by word (white / YEL / RED),
   red scribble circle on key words (5th field of a caption = True).
@@ -11,7 +28,7 @@ upload it **publicly** to the connected channel. Quality over speed.
   seed under ground, bamboo, compound-interest snowball, rubber band, iceberg, dominoes, ...).
 - A real study with author, institution and year, shown as numbers/bars, with `source(d, ...)` at the bottom.
 - Ends with a "Comment <WORD>" call to action and a bouncing arrow.
-- **First 3–4 seconds = a 3D hook clip that shows THE VIDEO'S OWN METAPHOR** (Blender, `HOOK_3D`, see
+- **First ~2–2.5 seconds = a 3D hook clip that shows THE VIDEO'S OWN METAPHOR** (Blender, `HOOK_3D`, see
   `hook3d.py` and `videos/icecube3d.py`). The hook is the opening of the same story, not a random
   explosion: ice-cube video → a real ice cube next to a rising thermometer that suddenly melts; trampoline
   video → a rocket launched from a net that stretches; overthinking video → a bullet that "can't decide".

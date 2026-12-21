@@ -1,7 +1,7 @@
 """Performance report for the channel's videos, joined with each video's STYLE tags.
 
 python3 tools/stats.py   -> prints a markdown table (best first) and writes out/stats.json
-Metrics: views, views per hour since publish (first 48h matter most for Shorts), like rate, comment rate.
+Metrics (YouTube Analytics lags ~2 days, so watched % is blank for new videos): views, views per hour since publish (first 48h matter most for Shorts), like rate, comment rate.
 """
 import datetime as dt, glob, importlib.util, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -59,6 +59,14 @@ for i in range(0, len(ids), 50):
         s = it.get("statistics", {})
         rows.append([it["id"], it["snippet"]["title"], it["snippet"]["publishedAt"], int(s.get("viewCount", 0)),
                      int(s.get("likeCount", 0)), int(s.get("commentCount", 0))])
+import datetime as _dt
+ret = {}
+r, e = run_composio_tool("YOUTUBE_QUERY_ANALYTICS", {"ids": "channel==MINE", "startDate": "2026-12-01",
+    "endDate": _dt.date.today().isoformat(), "metrics": "views,averageViewDuration,averageViewPercentage",
+    "dimensions": "video", "sort": "-views", "maxResults": 200}, account="youtube_peaked-papist")
+if not e:
+    for row in (r.get("data", r).get("rows") or []): ret[row[0]] = [row[2], row[3]]
+print("RET" + json.dumps(ret))
 print("ROWS" + json.dumps(rows, ensure_ascii=False))
 """
 
@@ -69,6 +77,7 @@ def main():
     txt = "\n".join(x.get("text", "") for x in r["content"])
     stdout = json.loads(txt)["data"]["stdout"]
     raw = json.loads(stdout.split("ROWS", 1)[1].strip())
+    ret = json.loads(stdout.split("RET", 1)[1].split("\n", 1)[0]) if "RET" in stdout else {}
     now = dt.datetime.now(dt.timezone.utc)
     st = styles(); rows = []
     for vid, title, published, v, l, cm in raw:
@@ -77,14 +86,15 @@ def main():
         rows.append({"id": vid, "title": title, "published": published[:16], "age_h": round(age, 1),
                      "views": v, "views_per_h": round(v / age, 2), "like_rate": round(l / v, 4) if v else 0,
                      "comment_rate": round(cm / v, 4) if v else 0, "likes": l, "comments": cm,
+                     "avg_view_s": (ret.get(vid) or [None, None])[0], "avg_view_pct": (ret.get(vid) or [None, None])[1],
                      "style": st.get(title.strip(), {"slug": "(not made by the engine)"})})
     rows.sort(key=lambda r: r["views_per_h"], reverse=True)
     os.makedirs(os.path.join(HERE, "..", "out"), exist_ok=True)
     json.dump(rows, open(os.path.join(HERE, "..", "out", "stats.json"), "w"), indent=1, ensure_ascii=False)
-    print("| title | age h | views | views/h | like % | comment % | style |\n|---|---|---|---|---|---|---|")
+    print("| title | age h | views | views/h | watched % (avg s) | like % | comment % | style |\n|---|---|---|---|---|---|---|---|")
     for r in rows:
         sty = ", ".join(f"{k}={v}" for k, v in r["style"].items())
-        print(f"| {r['title'][:60]} | {r['age_h']} | {r['views']} | {r['views_per_h']} | {r['like_rate']*100:.1f} | "
+        print(f"| {r['title'][:60]} | {r['age_h']} | {r['views']} | {r['views_per_h']} | {r['avg_view_pct'] if r['avg_view_pct'] is not None else '-'} ({r['avg_view_s'] if r['avg_view_s'] is not None else '-'}s) | {r['like_rate']*100:.1f} | "
               f"{r['comment_rate']*100:.2f} | {sty} |")
 
 if __name__ == "__main__":
